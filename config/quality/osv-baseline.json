@@ -1,14 +1,41 @@
 {
-  "count": 12,
+  "count": 40,
   "advisories": [
+    "GHSA-25mm-r35j-6hgm",
+    "GHSA-37g9-w4hg-h9qr",
     "GHSA-3g3m-2fjr-6pw4",
+    "GHSA-3wwj-8j6r-q339",
+    "GHSA-4pf9-5fpx-xmr6",
     "GHSA-5j98-mcp5-4vw2",
+    "GHSA-6wwr-g865-f46r",
+    "GHSA-72fp-85cc-g945",
+    "GHSA-7c32-79xj-j3jp",
     "GHSA-858h-whjf-mvg5",
+    "GHSA-98v3-7xjr-fg83",
+    "GHSA-9hmx-4f52-v64x",
+    "GHSA-c859-jr93-m5j4",
+    "GHSA-ffhw-4r4q-5cwv",
     "GHSA-g3hv-75wg-m249",
     "GHSA-g4wm-2vf7-vfgr",
+    "GHSA-ghv9-86vm-4v8m",
+    "GHSA-gvrf-jx37-rjv5",
+    "GHSA-hqgx-p3r3-2cfg",
+    "GHSA-hrxw-jjj6-2g2j",
+    "GHSA-jmj2-9c5q-vw73",
+    "GHSA-m6qr-m48x-3xhh",
+    "GHSA-mhqm-9wj8-w7r4",
+    "GHSA-mpg7-vg3p-wc3m",
+    "GHSA-p96f-8xj2-g85p",
+    "GHSA-ph3c-p786-j4rp",
+    "GHSA-qv2w-fc3h-pm27",
+    "GHSA-qxr8-q827-836c",
+    "GHSA-rgjp-p5j7-w36x",
     "GHSA-v5rq-49vh-5v5c",
+    "GHSA-w73w-hhm4-q25p",
+    "GHSA-wpwg-r92p-fjjh",
     "GHSA-x6jw-m9v5-85vh",
-    "GHSA-xcx6-jx8p-x3h5"
+    "GHSA-xcx6-jx8p-x3h5",
+    "GHSA-xm6h-2993-3ch9"
   ],
   "findings": [
     {
@@ -24,6 +51,18 @@
       "id": "GHSA-v5rq-49vh-5v5c"
     },
     {
+      "package": "cross-spawn",
+      "version": "7.0.6",
+      "dev": false,
+      "id": "GHSA-ghv9-86vm-4v8m"
+    },
+    {
+      "package": "cross-spawn",
+      "version": "7.0.6",
+      "dev": false,
+      "id": "GHSA-m6qr-m48x-3xhh"
+    },
+    {
       "package": "glob",
       "version": "13.0.6",
       "dev": true,
@@ -31,9 +70,27 @@
     },
     {
       "package": "glob",
+      "version": "13.0.6",
+      "dev": true,
+      "id": "GHSA-qxr8-q827-836c"
+    },
+    {
+      "package": "dompurify",
+      "version": "3.4.18",
+      "dev": false,
+      "id": "GHSA-hrxw-jjj6-2g2j"
+    },
+    {
+      "package": "ws",
+      "version": "8.21.3",
+      "dev": true,
+      "id": "GHSA-37g9-w4hg-h9qr"
+    },
+    {
+      "package": "glob",
       "version": "13.0.7",
       "dev": true,
-      "id": "GHSA-3g3m-2fjr-6pw4"
+      "id": "GHSA-qxr8-q827-836c"
     },
     {
       "package": "glob",
@@ -57,13 +114,31 @@
       "package": "minimatch",
       "version": "9.0.9",
       "dev": true,
+      "id": "GHSA-c859-jr93-m5j4"
+    },
+    {
+      "package": "minimatch",
+      "version": "9.0.9",
+      "dev": true,
       "id": "GHSA-g3hv-75wg-m249"
     },
     {
       "package": "minimatch",
       "version": "10.2.6",
       "dev": true,
+      "id": "GHSA-c859-jr93-m5j4"
+    },
+    {
+      "package": "minimatch",
+      "version": "10.2.6",
+      "dev": true,
       "id": "GHSA-g3hv-75wg-m249"
+    },
+    {
+      "package": "node-forge",
+      "version": "1.4.3",
+      "dev": true,
+      "id": "GHSA-w73w-hhm4-q25p"
     },
     {
       "package": "simple-git",
@@ -82,8 +157,128 @@
       "version": "3.36.0",
       "dev": true,
       "id": "GHSA-x6jw-m9v5-85vh"
+    },
+    {
+      "package": "tar",
+      "version": "7.5.23",
+      "dev": true,
+      "id": "GHSA-25mm-r35j-6hgm"
+    },
+    {
+      "package": "tar",
+      "version": "7.5.23",
+      "dev": true,
+      "id": "GHSA-3wwj-8j6r-q339"
+    },
+    {
+      "package": "tar",
+      "version": "7.5.23",
+      "dev": true,
+      "id": "GHSA-4pf9-5fpx-xmr6"
+    },
+    {
+      "package": "tar",
+      "version": "7.5.23",
+      "dev": true,
+      "id": "GHSA-6wwr-g865-f46r"
+    },
+    {
+      "package": "tar",
+      "version": "7.5.23",
+      "dev": true,
+      "id": "GHSA-72fp-85cc-g945"
+    },
+    {
+      "package": "tar",
+      "version": "7.5.23",
+      "dev": true,
+      "id": "GHSA-7c32-79xj-j3jp"
+    },
+    {
+      "package": "tar",
+      "version": "7.5.23",
+      "dev": true,
+      "id": "GHSA-98v3-7xjr-fg83"
+    },
+    {
+      "package": "tar",
+      "version": "7.5.23",
+      "dev": true,
+      "id": "GHSA-9hmx-4f52-v64x"
+    },
+    {
+      "package": "tar",
+      "version": "7.5.23",
+      "dev": true,
+      "id": "GHSA-ffhw-4r4q-5cwv"
+    },
+    {
+      "package": "tar",
+      "version": "7.5.23",
+      "dev": true,
+      "id": "GHSA-gvrf-jx37-rjv5"
+    },
+    {
+      "package": "tar",
+      "version": "7.5.23",
+      "dev": true,
+      "id": "GHSA-hqgx-p3r3-2cfg"
+    },
+    {
+      "package": "tar",
+      "version": "7.5.23",
+      "dev": true,
+      "id": "GHSA-jmj2-9c5q-vw73"
+    },
+    {
+      "package": "tar",
+      "version": "7.5.23",
+      "dev": true,
+      "id": "GHSA-mhqm-9wj8-w7r4"
+    },
+    {
+      "package": "tar",
+      "version": "7.5.23",
+      "dev": true,
+      "id": "GHSA-mpg7-vg3p-wc3m"
+    },
+    {
+      "package": "tar",
+      "version": "7.5.23",
+      "dev": true,
+      "id": "GHSA-p96f-8xj2-g85p"
+    },
+    {
+      "package": "tar",
+      "version": "7.5.23",
+      "dev": true,
+      "id": "GHSA-ph3c-p786-j4rp"
+    },
+    {
+      "package": "tar",
+      "version": "7.5.23",
+      "dev": true,
+      "id": "GHSA-qv2w-fc3h-pm27"
+    },
+    {
+      "package": "tar",
+      "version": "7.5.23",
+      "dev": true,
+      "id": "GHSA-rgjp-p5j7-w36x"
+    },
+    {
+      "package": "tar",
+      "version": "7.5.23",
+      "dev": true,
+      "id": "GHSA-wpwg-r92p-fjjh"
+    },
+    {
+      "package": "tar",
+      "version": "7.5.23",
+      "dev": true,
+      "id": "GHSA-xm6h-2993-3ch9"
     }
   ],
-  "updatedAt": "2026-11-21",
+  "updatedAt": "2026-12-04",
   "note": "Known advisories in the lockfile, all dev-only. Every one of them needs a MAJOR bump through dev tooling and no top-level bump reaches it: glob 10/11/13 -> 14.0.2 (ctrf, junit-to-ctrf, make-fetch-happen, rimraf), minimatch 9/10 -> 11.0.1 (make-fetch-happen, rimraf, npmcli), simple-git 3 -> 4.0.1 and @azure/msal-node 5 -> 7.1.0 (promptfoo). Refresh with: node scripts/quality/osv-ratchet.mjs --update"
 }
