@@ -4,6 +4,12 @@
 
 ---
 
+## [3.8.63] — 2026-12-04
+
+### 🐛 Bug Fixes
+- **fix(providers):** `volcengine-agent` API keys were rejected by the dashboard with `Invalid API key` even when valid — the shared validator probes `GET /api/plan/v3/models`, which the Plan API answers with `401 Required authenticated query context is missing`, and the validator short-circuits on that 401 instead of falling through to its chat probe. The registry entry now sets `testKeyModelsUrl` to the chat path so validation reaches a real chat request
+- **fix(providers):** `volcengine-agent` catalog refreshed from a live probe (2026-12-04): adds `doubao-seed-2.1-turbo` / `-pro` / `-lite`, `kimi-k2.8-preview`, `kimi-k3.1`, `glm-5.2`, `glm-5.3-flashx`, `glm-5.3-flash-lite`; drops `doubao-seed-2.0-lite` and `minimax-m3` (upstream `404 UnsupportedModel` on the Agent Plan). `doubao-seed-2.1-turbo` is now `models[0]` because key validation chat-probes that row
+
 ## [3.8.62] — 2026-11-21
 
 ### ✨ New Features

@@ -15,9 +15,29 @@ import type { RegistryEntry, RegistryModel } from "../../../shared.ts";
  * glm-5-2-260617) were dropped.
  */
 export const VOLCENGINE_AGENT_PLAN_MODELS: RegistryModel[] = [
+  // Ordered by live probe (2026-12-04, Agent Plan, account chendong.zhu), not by name:
+  // the validator chat-probes `models[0]`, so the first entry must be a model this
+  // plan edition actually serves.
   {
-    id: "doubao-seed-2.0-lite",
-    name: "Doubao Seed 2.0 Lite (Agent Plan)",
+    id: "doubao-seed-2.1-turbo",
+    name: "Doubao Seed 2.1 Turbo (Agent Plan)",
+    aliases: ["doubao-seed-2.1-turbo"],
+    contextLength: 262144,
+    toolCalling: true,
+    supportsVision: true,
+    supportsReasoning: true,
+  },
+  {
+    id: "doubao-seed-2.1-pro",
+    name: "Doubao Seed 2.1 Pro (Agent Plan)",
+    contextLength: 262144,
+    toolCalling: true,
+    supportsVision: true,
+    supportsReasoning: true,
+  },
+  {
+    id: "doubao-seed-2.1-lite",
+    name: "Doubao Seed 2.1 Lite (Agent Plan)",
     contextLength: 262144,
     toolCalling: true,
     supportsVision: true,
@@ -32,6 +52,14 @@ export const VOLCENGINE_AGENT_PLAN_MODELS: RegistryModel[] = [
     supportsReasoning: true,
   },
   {
+    id: "doubao-seed-evolving",
+    name: "Doubao Seed Evolving (Agent Plan)",
+    contextLength: 1048576,
+    toolCalling: true,
+    supportsVision: true,
+    supportsReasoning: true,
+  },
+  {
     id: "kimi-k2.7-code",
     name: "Kimi K2.7 Code (Agent Plan)",
     contextLength: 1048576,
@@ -40,19 +68,10 @@ export const VOLCENGINE_AGENT_PLAN_MODELS: RegistryModel[] = [
     supportsReasoning: true,
   },
   {
-    id: "minimax-m3",
-    name: "MiniMax M3 (Agent Plan)",
+    id: "kimi-k2.8-preview",
+    name: "Kimi K2.8 Preview (Agent Plan)",
     contextLength: 1048576,
     toolCalling: true,
-    supportsVision: true,
-    supportsReasoning: true,
-  },
-  {
-    id: "doubao-seed-evolving",
-    name: "Doubao Seed Evolving (Agent Plan)",
-    contextLength: 1048576,
-    toolCalling: true,
-    supportsVision: true,
     supportsReasoning: true,
   },
   {
@@ -64,16 +83,44 @@ export const VOLCENGINE_AGENT_PLAN_MODELS: RegistryModel[] = [
     supportsReasoning: true,
   },
   {
-    id: "doubao-seed-2.1-turbo",
-    name: "Doubao Seed 2.1 Turbo (Agent Plan)",
-    contextLength: 262144,
+    id: "kimi-k3.1",
+    name: "Kimi K3.1 (Agent Plan)",
+    contextLength: 1048576,
     toolCalling: true,
-    supportsVision: true,
     supportsReasoning: true,
   },
   {
     id: "deepseek-v4-flash",
     name: "DeepSeek V4 Flash (Agent Plan)",
+    contextLength: 1048576,
+    toolCalling: true,
+    supportsReasoning: true,
+  },
+  {
+    id: "deepseek-v4.1-flash",
+    name: "DeepSeek V4.1 Flash (Agent Plan)",
+    aliases: ["deepseek-v4-1-flash"],
+    contextLength: 1048576,
+    toolCalling: true,
+    supportsReasoning: true,
+  },
+  {
+    id: "deepseek-v4-1-flash-economy-261017",
+    name: "DeepSeek V4.1 Flash Economy (Agent Plan)",
+    contextLength: 1048576,
+    toolCalling: true,
+    supportsReasoning: true,
+  },
+  {
+    id: "deepseek-v4-pro",
+    name: "DeepSeek V4 Pro (Agent Plan)",
+    contextLength: 1048576,
+    toolCalling: true,
+    supportsReasoning: true,
+  },
+  {
+    id: "glm-5.2",
+    name: "GLM 5.2 (Agent Plan)",
     contextLength: 1048576,
     toolCalling: true,
     supportsReasoning: true,
@@ -90,13 +137,6 @@ export const VOLCENGINE_AGENT_PLAN_MODELS: RegistryModel[] = [
     supportsReasoning: true,
   },
   {
-    id: "deepseek-v4-pro",
-    name: "DeepSeek V4 Pro (Agent Plan)",
-    contextLength: 1048576,
-    toolCalling: true,
-    supportsReasoning: true,
-  },
-  {
     id: "glm-5.3-flash",
     name: "GLM 5.3 Flash (Agent Plan)",
     contextLength: 1048576,
@@ -104,18 +144,16 @@ export const VOLCENGINE_AGENT_PLAN_MODELS: RegistryModel[] = [
     supportsVision: true,
     supportsReasoning: true,
   },
-  // ── Added 2026-11-20: DeepSeek V4.1 (1M) — the routed generation ──
   {
-    id: "deepseek-v4.1-flash",
-    name: "DeepSeek V4.1 Flash (Agent Plan)",
-    aliases: ["deepseek-v4-1-flash"],
+    id: "glm-5.3-flashx",
+    name: "GLM 5.3 FlashX (Agent Plan)",
     contextLength: 1048576,
     toolCalling: true,
     supportsReasoning: true,
   },
   {
-    id: "deepseek-v4-1-flash-economy-261017",
-    name: "DeepSeek V4.1 Flash Economy (Agent Plan)",
+    id: "glm-5.3-flash-lite",
+    name: "GLM 5.3 Flash Lite (Agent Plan)",
     contextLength: 1048576,
     toolCalling: true,
     supportsReasoning: true,
@@ -129,5 +167,10 @@ export const volcengine_agentProvider: RegistryEntry = {
   baseUrl: "https://ark.cn-beijing.volces.com/api/plan/v3/chat/completions",
   authType: "apikey",
   authHeader: "bearer",
+  // The Plan API answers `GET /api/plan/v3/models` with 401 "Required authenticated
+  // query context is missing", which the shared validator reads as a bad key and
+  // never falls through to its chat probe. Point the validation probe at the chat
+  // path instead (404 on GET), so validation lands on a real chat request.
+  testKeyModelsUrl: "https://ark.cn-beijing.volces.com/api/plan/v3/chat/completions",
   models: VOLCENGINE_AGENT_PLAN_MODELS,
 };
