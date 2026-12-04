@@ -23,8 +23,29 @@ test("volcengine agent-plan: the routed current generation is advertised with wi
   }
   // Additive policy: rows for models the Plan API still serves stay in the catalog
   // so they resolve real windows instead of the 128K fallback.
-  for (const stillServed of ["minimax-m3", "kimi-k2.7-code", "deepseek-v4-flash"]) {
+  for (const stillServed of ["kimi-k2.7-code", "deepseek-v4-flash", "doubao-seed-2.0-mini"]) {
     assert.ok(ids.has(stillServed), `"${stillServed}" is still served and must keep its row`);
+  }
+});
+
+test("volcengine agent-plan: the first row is the one the key validator chat-probes", () => {
+  // validateProviderApiKey probes `models[0]` on the chat endpoint. If that row is a
+  // model the plan edition rejects (404 UnsupportedModel), every valid key reads as
+  // "Invalid API key" in the dashboard and can never be added through the UI.
+  assert.equal(
+    VOLCENGINE_AGENT_PLAN_MODELS[0]?.id,
+    "doubao-seed-2.1-turbo",
+    "models[0] must be a model the Agent Plan serves (2026-12-04 live probe)"
+  );
+});
+
+test("volcengine agent-plan: models this plan edition rejects are not advertised", () => {
+  // The Agent Plan API answers 404 UnsupportedModel ("does not support the agent plan
+  // feature") for these on every edition probed so far (2026-12-04). Advertising them
+  // sends routed traffic into a hard 404.
+  const ids = new Set(VOLCENGINE_AGENT_PLAN_MODELS.map((m) => m.id));
+  for (const rejected of ["doubao-seed-2.0-lite", "minimax-m3"]) {
+    assert.equal(ids.has(rejected), false, `"${rejected}" is not served by the Agent Plan`);
   }
 });
 
