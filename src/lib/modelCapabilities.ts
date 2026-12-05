@@ -521,6 +521,28 @@ function isKnownTextOnlyDespiteSync(modelId: string | null | undefined): boolean
   return KNOWN_TEXT_ONLY_DESPITE_SYNC.some((pattern) => pattern.test(id));
 }
 
+/**
+ * Live-verified vision-capable models whose synced catalog row is wrong.
+ * b.ai's `/v1/models` reports text-only attachment data for Claude and Gemini,
+ * but the upstream accepts images (2026-12-05 probe: each answered "4 7 2" from
+ * a test image). Without this the combo vision filter drops every bai target,
+ * and image requests fall back to the Vision Bridge or die with
+ * capability_mismatch.
+ *
+ * Scoped by provider prefix: the same model name served by a different reseller
+ * keeps its own verdict.
+ */
+const KNOWN_VISION_CAPABLE_DESPITE_SYNC: readonly RegExp[] = [
+  /^bai\/claude-(?:sonnet-5\.5|opus-5\.5|haiku-5\.5)$/i,
+  /^bai\/gemini-3\.5-flash$/i,
+];
+
+function isKnownVisionCapableDespiteSync(modelId: string | null | undefined): boolean {
+  if (!modelId) return false;
+  const id = String(modelId);
+  return KNOWN_VISION_CAPABLE_DESPITE_SYNC.some((pattern) => pattern.test(id));
+}
+
 /** True when a modality list declares image and/or video input/output. */
 function modalitiesDeclareVision(modalities: readonly string[]): boolean {
   return modalities.some((entry) => {
@@ -549,6 +571,11 @@ function resolveVisionCapability(
   if (typeof customVisionOverride === "boolean") {
     return customVisionOverride;
   }
+
+  // Operator-verified vision list: a synced `attachment:false` / text-only modality
+  // row must not hide a model that demonstrably reads images. Checked before the
+  // text-only deny-list so the two cannot contradict each other silently.
+  if (isKnownVisionCapableDespiteSync(modelId)) return true;
 
   // Hard override FIRST: a wrong synced `attachment:true` (or image modality) must not
   // win for models the vendor documents as text-only. Beats every branch below so an

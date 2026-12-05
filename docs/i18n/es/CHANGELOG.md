@@ -4,6 +4,13 @@
 
 ---
 
+## [3.8.65] — 2026-12-05
+
+### 🐛 Bug Fixes
+- **fix(guardrails):** a mixed combo (some vision targets, some text-only) no longer describes its images before dispatch. Skipping the Vision Bridge lets the raw pixels reach the vision-capable target while the combo capability filter drops the text-only steps; the old describe path rewrote the request into text, so a target that does accept images answered "I cannot see the image", and every image cost an extra VLM round-trip
+- **fix(capabilities):** `bai/claude-sonnet-5.5`, `bai/claude-opus-5.5`, `bai/claude-haiku-5.5` and `bai/gemini-3.5-flash` are vision-capable. b.ai's catalog metadata reports text-only attachment data for them, which removed every bai target from image requests (live probe 2026-12-05: each answered "4 7 2" from a test image)
+- **fix(providers):** `opencode-go/deepseek-v4.1-flash` and `opencode-go/mimo-v2.6-flash` read images natively (live probe) — flag them so image requests stay on the provider instead of the bridge
+
 ## [3.8.64] — 2026-12-05
 
 ### 🐛 Bug Fixes

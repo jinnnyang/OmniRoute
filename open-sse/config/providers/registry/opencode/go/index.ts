@@ -285,6 +285,7 @@ export const opencode_goProvider: RegistryEntry = {
       id: "deepseek-v4.1-flash",
       name: "DeepSeek V4.1 Flash",
       contextLength: 1000000,
+      supportsVision: true,
       supportsReasoning: true,
       supportedThinkingEfforts: ["none", "low", "high", "max"],
       targetFormat: "openai-responses",
@@ -328,7 +329,13 @@ export const opencode_goProvider: RegistryEntry = {
       supportsReasoning: true,
       supportedThinkingEfforts: ["low", "medium", "high"],
     },
-    { id: "mimo-v2.6-flash", name: "MiMo V2.6 Flash", contextLength: 1048576 },
+    {
+      id: "mimo-v2.6-flash",
+      name: "MiMo V2.6 Flash",
+      contextLength: 1048576,
+      // Live-verified 2026-12-05: reads a test image and answers "472".
+      supportsVision: true,
+    },
     { id: "mimo-v2.6-pro", name: "MiMo V2.6 Pro", contextLength: 1048576 },
   ],
 };
