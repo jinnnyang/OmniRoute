@@ -144,12 +144,15 @@ test("decision: combo with all vision-capable targets returns 'skip'", async () 
   assert.equal(await getComboVisionBridgeDecision("vision-combo"), "skip");
 });
 
-test("decision: mixed combo (some vision, some not) returns 'process'", async () => {
+test("decision: mixed combo (some vision, some not) returns 'skip' so the raw image reaches the vision target", async () => {
   await createCombo("mixed-combo", [
     { provider: "openai", model: VISION_MODEL },
     { provider: "google", model: TEXT_MODEL_A },
   ]);
-  assert.equal(await getComboVisionBridgeDecision("mixed-combo"), "process");
+  // Describing a mixed combo rewrote the request into text-only, so the target
+  // that does read images answered "I cannot see the image". Skip the bridge:
+  // the combo capability filter removes the text-only steps on image requests.
+  assert.equal(await getComboVisionBridgeDecision("mixed-combo"), "skip");
 });
 
 test("decision: unknown model returns 'not-combo'", async () => {
@@ -273,7 +276,7 @@ test("preCall: all-vision combo still skips the bridge entirely", async () => {
   assert.equal(visionCallCount, 0);
 });
 
-test("preCall: mixed combo keeps the describe path (no reroute, model unchanged)", async () => {
+test("preCall: mixed combo leaves the image untouched for its vision target", async () => {
   resetGuardrailsForTests({ registerDefaults: false });
   await createCombo("mixed-combo", [
     { provider: "openai", model: VISION_MODEL },
@@ -284,9 +287,11 @@ test("preCall: mixed combo keeps the describe path (no reroute, model unchanged)
   const result = await guardrail.preCall({ ...IMAGE_PAYLOAD, model: "mixed-combo" }, {});
 
   assert.equal(result.block, false);
-  // Mixed combo is NOT reroute-eligible: model stays, images described.
-  assert.equal(result.meta.rerouted, undefined);
-  assert.equal(asModifiedBody(result).model, "mixed-combo");
-  assert.equal(hasImagePart(asModifiedBody(result).messages), false);
-  assert.equal(visionCallCount, 1);
+  // A mixed combo is skipped: the raw image reaches the vision-capable target and
+  // the combo capability filter drops the text-only steps. Describing here turned
+  // the request into a text-only prompt, so the vision target answered
+  // "I cannot see the image", and it cost an extra VLM round-trip per request.
+  assert.equal(result.modifiedPayload, undefined);
+  assert.equal(result.meta?.rerouted, undefined);
+  assert.equal(visionCallCount, 0);
 });
