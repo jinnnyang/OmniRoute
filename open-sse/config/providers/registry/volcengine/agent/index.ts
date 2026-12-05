@@ -72,6 +72,7 @@ export const VOLCENGINE_AGENT_PLAN_MODELS: RegistryModel[] = [
     name: "Kimi K2.8 Preview (Agent Plan)",
     contextLength: 1048576,
     toolCalling: true,
+    supportsVision: true,
     supportsReasoning: true,
   },
   {
@@ -87,13 +88,7 @@ export const VOLCENGINE_AGENT_PLAN_MODELS: RegistryModel[] = [
     name: "Kimi K3.1 (Agent Plan)",
     contextLength: 1048576,
     toolCalling: true,
-    supportsReasoning: true,
-  },
-  {
-    id: "deepseek-v4-flash",
-    name: "DeepSeek V4 Flash (Agent Plan)",
-    contextLength: 1048576,
-    toolCalling: true,
+    supportsVision: true,
     supportsReasoning: true,
   },
   {
@@ -102,6 +97,9 @@ export const VOLCENGINE_AGENT_PLAN_MODELS: RegistryModel[] = [
     aliases: ["deepseek-v4-1-flash"],
     contextLength: 1048576,
     toolCalling: true,
+    // Live-verified 2026-12-04 on /api/plan/v3: the model reads a test image and
+    // answers "472" — native vision, no bridge needed.
+    supportsVision: true,
     supportsReasoning: true,
   },
   {
@@ -109,6 +107,8 @@ export const VOLCENGINE_AGENT_PLAN_MODELS: RegistryModel[] = [
     name: "DeepSeek V4.1 Flash Economy (Agent Plan)",
     contextLength: 1048576,
     toolCalling: true,
+    // Same upstream family as deepseek-v4.1-flash — live-verified native vision.
+    supportsVision: true,
     supportsReasoning: true,
   },
   {
@@ -149,6 +149,7 @@ export const VOLCENGINE_AGENT_PLAN_MODELS: RegistryModel[] = [
     name: "GLM 5.3 FlashX (Agent Plan)",
     contextLength: 1048576,
     toolCalling: true,
+    supportsVision: true,
     supportsReasoning: true,
   },
   {
@@ -156,6 +157,7 @@ export const VOLCENGINE_AGENT_PLAN_MODELS: RegistryModel[] = [
     name: "GLM 5.3 Flash Lite (Agent Plan)",
     contextLength: 1048576,
     toolCalling: true,
+    supportsVision: true,
     supportsReasoning: true,
   },
 ];
