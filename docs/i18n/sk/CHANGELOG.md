@@ -4,6 +4,13 @@
 
 ---
 
+## [3.8.64] — 2026-12-05
+
+### 🐛 Bug Fixes
+- **fix(providers):** `volcengine-agent` vision capability flags now match a 2026-12-04 live probe: `deepseek-v4.1-flash` and `deepseek-v4-1-flash-economy-261017` read images natively, as do `kimi-k2.8-preview`, `kimi-k3.1`, `glm-5.3-flashx` and `glm-5.3-flash-lite`. Every one of them was routed through the Vision Bridge — or rejected outright when the bridge model was unavailable — because the registry advertised them as text-only
+- **fix(providers):** `volcengine-agent` text-only models stay unflagged (`glm-5.2`, `glm-5.3`, `deepseek-v4-pro` all answer "Model only support text input" or claim they cannot see images)
+- **chore(providers):** drop `deepseek-v4-flash` from the Agent Plan catalog — an image request hangs until the client times out
+
 ## [3.8.63] — 2026-12-04
 
 ### 🐛 Bug Fixes

@@ -23,7 +23,7 @@ test("volcengine agent-plan: the routed current generation is advertised with wi
   }
   // Additive policy: rows for models the Plan API still serves stay in the catalog
   // so they resolve real windows instead of the 128K fallback.
-  for (const stillServed of ["kimi-k2.7-code", "deepseek-v4-flash", "doubao-seed-2.0-mini"]) {
+  for (const stillServed of ["kimi-k2.7-code", "deepseek-v4-pro", "doubao-seed-2.0-mini"]) {
     assert.ok(ids.has(stillServed), `"${stillServed}" is still served and must keep its row`);
   }
 });
@@ -44,7 +44,7 @@ test("volcengine agent-plan: models this plan edition rejects are not advertised
   // feature") for these on every edition probed so far (2026-12-04). Advertising them
   // sends routed traffic into a hard 404.
   const ids = new Set(VOLCENGINE_AGENT_PLAN_MODELS.map((m) => m.id));
-  for (const rejected of ["doubao-seed-2.0-lite", "minimax-m3"]) {
+  for (const rejected of ["doubao-seed-2.0-lite", "minimax-m3", "deepseek-v4-flash"]) {
     assert.equal(ids.has(rejected), false, `"${rejected}" is not served by the Agent Plan`);
   }
 });
@@ -59,19 +59,39 @@ test("volcengine agent-plan: every advertised model declares a context window", 
   }
 });
 
-test("volcengine agent-plan: GLM-5.3 vision flags match live upstream behavior", () => {
-  const glm53 = VOLCENGINE_AGENT_PLAN_MODELS.find((m) => m.id === "glm-5.3");
-  assert.ok(glm53, "glm-5.3 entry must exist");
-  assert.equal(
-    glm53.supportsVision,
-    false,
-    "glm-5.3 upstream rejects images (live-verified) — the explicit false stops name " +
-      "heuristics from advertising vision"
-  );
+test("volcengine agent-plan: vision flags match live upstream behavior (2026-12-04 probe)", () => {
+  // Probed with a "4 7 2" test image. Models that answer the digits read the image
+  // natively; models that answer "Model only support text input" (400) or claim they
+  // cannot see images are text-only. A wrong flag either routes images into a hard 400
+  // or pays for a Vision Bridge round-trip that is not needed.
+  const withVision = [
+    "doubao-seed-2.1-turbo",
+    "doubao-seed-2.1-pro",
+    "doubao-seed-2.1-lite",
+    "doubao-seed-2.0-mini",
+    "doubao-seed-evolving",
+    "kimi-k2.7-code",
+    "kimi-k2.8-preview",
+    "kimi-k3",
+    "kimi-k3.1",
+    "deepseek-v4.1-flash",
+    "deepseek-v4-1-flash-economy-261017",
+    "glm-5.3-flash",
+    "glm-5.3-flashx",
+    "glm-5.3-flash-lite",
+  ];
+  for (const id of withVision) {
+    const entry = VOLCENGINE_AGENT_PLAN_MODELS.find((m) => m.id === id);
+    assert.ok(entry, `${id} entry must exist`);
+    assert.equal(entry.supportsVision, true, `${id} reads images natively — flag it`);
+  }
 
-  const glm53Flash = VOLCENGINE_AGENT_PLAN_MODELS.find((m) => m.id === "glm-5.3-flash");
-  assert.ok(glm53Flash, "glm-5.3-flash entry must exist");
-  assert.equal(glm53Flash.supportsVision, true, "glm-5.3-flash accepts images");
+  const textOnly = ["glm-5.2", "glm-5.3", "deepseek-v4-pro"];
+  for (const id of textOnly) {
+    const entry = VOLCENGINE_AGENT_PLAN_MODELS.find((m) => m.id === id);
+    assert.ok(entry, `${id} entry must exist`);
+    assert.notEqual(entry.supportsVision, true, `${id} rejects images — never advertise vision`);
+  }
 });
 
 test("volcengine agent-plan: DeepSeek V4.1 entries carry a 1M window", () => {
@@ -81,3 +101,4 @@ test("volcengine agent-plan: DeepSeek V4.1 entries carry a 1M window", () => {
     assert.equal(entry.contextLength, 1048576, `${id} must advertise 1M context`);
   }
 });
+
