@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.8.67] — 2026-12-06
+
+### 🐛 Bug Fixes
+- **fix(build):** fetch the `tls-client-node` native binary from the public release page instead of the GitHub REST API. The upstream postinstall resolves `/releases/latest` through `api.github.com`, which allows 60 unauthenticated calls per hour per IP — shared CI runners exhaust it, so `docker-smoke` and the release build both failed with an empty `node_modules/tls-client-node/bin/`. The release page redirect carries the tag and serves the asset directly, so the download is no longer API-rated
+
 ## [3.8.66] — 2026-12-06
 
 ### ✨ Features
