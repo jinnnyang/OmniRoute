@@ -99,7 +99,14 @@ test("warns without throwing when every retry leaves bin/ empty (still rate-limi
     try {
       const { log } = collectLogs();
       await assert.doesNotReject(
-        fixTlsClientNodeBinary({ rootDir, log, retryDelaysMs: [1, 1] })
+        // Keep the release-page fallback out: it would perform a real GitHub
+        // download and turn a simulated permanent failure into a success.
+        fixTlsClientNodeBinary({
+          rootDir,
+          log,
+          retryDelaysMs: [1, 1],
+          downloadReleasePage: async () => false,
+        })
       );
     } finally {
       console.warn = originalWarn;

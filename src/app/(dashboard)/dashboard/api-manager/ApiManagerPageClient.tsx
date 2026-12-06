@@ -13,7 +13,6 @@ import {
   isExpired,
   isRestricted as isKeyRestricted,
   buildModelAccessSavePayload,
-  classifyKeyStatus,
   computeApiKeyCounts,
   formatProviderModelPermissionSummary,
   formatUsdCost,
@@ -492,7 +491,6 @@ export default function ApiManagerPageClient() {
   }, [nameError, showAddModal]);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage hydration, runs once
     setActiveOnly(readActiveOnlyPreference());
   }, []);
 

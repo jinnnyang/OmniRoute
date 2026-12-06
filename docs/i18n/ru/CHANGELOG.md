@@ -4,6 +4,13 @@
 
 ---
 
+## [3.8.67] — 2026-12-06
+
+### 🐛 Bug Fixes
+- **fix(build):** `npm ci` inside the Docker image refused the `cross-spawn@7.1.2` override because its lockfile entry resolved to a `registry.npmmirror.com` tarball (`EALLOWREMOTE: Fetching packages of type "remote" have been disabled`), which broke `docker-smoke` and the release build. The lockfile now pins the canonical `registry.npmjs.org` URL (identical integrity hash)
+- **fix(api):** `cx/*` and `codex/*` API-key model permissions are interchangeable again. The runtime alias tables only know providers that already loaded a connection, so a key restricted with `cx/…` denied the same model requested as `codex/…` (four failing tests in `db-apiKeys-crud`). The static registry map now supplies the equivalent prefixes
+- **fix(build):** fetch the `tls-client-node` native binary from the public release page before falling back to the GitHub REST API. `api.github.com` allows 60 unauthenticated calls per hour per IP, and shared runners exhaust it; the `/releases/latest` redirect and `/releases/download/<tag>/<asset>` are not API-rated
+
 ## [3.8.66] — 2026-12-06
 
 ### ✨ Features

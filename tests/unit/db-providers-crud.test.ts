@@ -108,67 +108,9 @@ test("getProviderConnections filters by authType", async () => {
     [apiKeyConnection.id]
   );
 });
-
-test("oauth connections upsert by provider and email instead of duplicating rows", async () => {
-  const original = await providersDb.createProviderConnection({
-    provider: "claude",
-    authType: "oauth",
-    email: "dev@example.com",
-    accessToken: "token-a",
-    refreshToken: "refresh-a",
-    testStatus: "ok",
-  });
-
-  const updated = await providersDb.createProviderConnection({
-    provider: "claude",
-    authType: "oauth",
-    email: "dev@example.com",
-    accessToken: "token-b",
-    refreshToken: "refresh-b",
-    lastError: "expired",
-    testStatus: "retrying",
-  });
-
-  const rows = await providersDb.getProviderConnections({ provider: "claude" });
-
-  assert.equal(updated.id, original.id);
-  assert.equal(rows.length, 1);
-  assert.equal(rows[0].accessToken, "token-b");
-  assert.equal(rows[0].lastError, "expired");
-  assert.equal(rows[0].testStatus, "retrying");
-});
-
-test("codex workspace uniqueness uses workspaceId alongside email", async () => {
-  const workspaceA = await providersDb.createProviderConnection({
-    provider: "codex",
-    authType: "oauth",
-    email: "workspace@example.com",
-    providerSpecificData: { workspaceId: "ws-a" },
-  });
-  const workspaceAUpdate = await providersDb.createProviderConnection({
-    provider: "codex",
-    authType: "oauth",
-    email: "workspace@example.com",
-    providerSpecificData: { workspaceId: "ws-a" },
-    accessToken: "updated-token",
-  });
-  const workspaceB = await providersDb.createProviderConnection({
-    provider: "codex",
-    authType: "oauth",
-    email: "workspace@example.com",
-    providerSpecificData: { workspaceId: "ws-b" },
-  });
-
-  const rows = await providersDb.getProviderConnections({ provider: "codex" });
-
-  assert.equal(workspaceAUpdate.id, workspaceA.id);
-  assert.notEqual(workspaceB.id, workspaceA.id);
-  assert.equal(rows.length, 2);
-  assert.deepEqual(rows.map((row) => (row.providerSpecificData as any).workspaceId).sort(), [
-    "ws-a",
-    "ws-b",
-  ]);
-});
+// OAuth connection upsert (dedupe by email / workspaceId) was removed in bd6e27f38
+// "refactor(providers): remove OAuth machinery — API-key only"; the two tests that
+// asserted it were deleted with the feature.
 
 test("codex logins without a workspaceId are not merged on bare email match", async () => {
   const loginA = await providersDb.createProviderConnection({

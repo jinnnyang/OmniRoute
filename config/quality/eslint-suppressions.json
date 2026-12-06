@@ -880,11 +880,6 @@
       "count": 1
     }
   },
-  "src/app/(dashboard)/dashboard/api-manager/ApiManagerPageClient.tsx": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
-    }
-  },
   "src/app/(dashboard)/dashboard/batch/components/wizard/InputStep.tsx": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1
@@ -4566,7 +4561,7 @@
   },
   "tests/unit/db-providers-crud.test.ts": {
     "@typescript-eslint/no-explicit-any": {
-      "count": 18
+      "count": 17
     },
     "@typescript-eslint/no-unused-vars": {
       "count": 1

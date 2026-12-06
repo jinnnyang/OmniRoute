@@ -32,29 +32,32 @@ test("canonical owned_by grouping: oc prefix with opencode owned_by stays contig
   assert.equal(keys.lastIndexOf("openai") - keys.indexOf("openai"), 1);
 });
 
-test("registry precedence over code-unit: qoder before agy (both oauth)", () => {
-  // oauth.ts key order: qoder (idx 3) before agy (idx 4); code-unit: agy < qoder.
+test("providers without a canonical slot fall back to code-unit order (agy before qoder)", () => {
+  // Both providers lost their canonical registry slot when the OAuth tier was
+  // removed (bd6e27f38), so they are not in NOAUTH_PROVIDERS/APIKEY_PROVIDERS any
+  // more and the code-unit fallback decides: 'a' < 'q'.
   const input = [
-    { id: "agy/gemini", owned_by: "agy" },
     { id: "qoder/model", owned_by: "qoder" },
+    { id: "agy/gemini", owned_by: "agy" },
   ];
   const out = sortCatalogModelsProviderGrouped(input);
   assert.deepEqual(
     out.map((m) => m.owned_by),
-    ["qoder", "agy"]
+    ["agy", "qoder"]
   );
 });
 
-test("registry precedence over code-unit: zed (oauth) before openai (apikey)", () => {
-  // oauth tier precedes apikey tier; code-unit: openai < zed.
+test("an apikey-tier provider keeps its canonical slot ahead of an unknown one", () => {
+  // With the OAuth tier gone, zed has no canonical slot; openai still does, and
+  // canonical providers always outrank the code-unit fallback.
   const input = [
-    { id: "openai/gpt-4", owned_by: "openai" },
     { id: "zed/model", owned_by: "zed" },
+    { id: "openai/gpt-4", owned_by: "openai" },
   ];
   const out = sortCatalogModelsProviderGrouped(input);
   assert.deepEqual(
     out.map((m) => m.owned_by),
-    ["zed", "openai"]
+    ["openai", "zed"]
   );
 });
 

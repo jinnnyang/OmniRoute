@@ -31,7 +31,7 @@
  * rather than an opaque crash.
  */
 
-import { copyFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const DEFAULT_RETRY_DELAYS_MS = [1_000, 3_000, 8_000];
@@ -63,6 +63,70 @@ async function sleep(ms) {
  * only warns, so "still empty after running it" is the only failure signal
  * available).
  */
+const RELEASE_LATEST_URL = "https://github.com/bogdanfinn/tls-client/releases/latest";
+const RELEASE_DOWNLOAD_BASE = "https://github.com/bogdanfinn/tls-client/releases/download";
+
+/** Mirrors tls-client-node's own asset naming (its postinstall.js map). */
+function releaseAssetName(version, platform = process.platform, arch = process.arch) {
+  const table = {
+    "darwin/arm64": ["tls-client-darwin-arm64-", ".dylib"],
+    "darwin/x64": ["tls-client-darwin-amd64-", ".dylib"],
+    "linux/x64": ["tls-client-linux-ubuntu-amd64-", ".so"],
+    "linux/arm64": ["tls-client-linux-arm64-", ".so"],
+    "win32/x64": ["tls-client-windows-64-", ".dll"],
+    "win32/ia32": ["tls-client-windows-32-", ".dll"],
+  };
+  const entry = table[`${platform}/${arch}`];
+  return entry ? `${entry[0]}${version}${entry[1]}` : null;
+}
+
+/**
+ * Fetch the binary without touching api.github.com.
+ *
+ * tls-client-node's postinstall resolves the latest release through the GitHub
+ * REST API, which allows only 60 unauthenticated calls per hour per IP — shared
+ * CI runners exhaust that within minutes, so every build then fails with an
+ * empty bin/. The public release pages are not API-rated: the /releases/latest
+ * redirect carries the tag, and the asset downloads straight from
+ * /releases/download/<tag>/<asset>.
+ */
+async function downloadViaReleasePage(binDir, log) {
+  const requested = (process.env.TLS_CLIENT_VERSION || "").replace(/^v/i, "");
+  let version = requested;
+
+  try {
+    if (!version) {
+      const res = await fetch(RELEASE_LATEST_URL, {
+        redirect: "manual",
+        headers: { "User-Agent": "omniroute-build" },
+      });
+      const location = res.headers.get("location") ?? "";
+      const match = location.match(/\/releases\/tag\/v?([0-9][^/]*)$/);
+      if (!match) return false;
+      version = match[1];
+    }
+
+    const asset = releaseAssetName(version);
+    if (!asset) return false;
+
+    const res = await fetch(`${RELEASE_DOWNLOAD_BASE}/v${version}/${asset}`, {
+      headers: { "User-Agent": "omniroute-build" },
+    });
+    if (!res.ok) return false;
+
+    const bytes = Buffer.from(await res.arrayBuffer());
+    if (bytes.length === 0) return false;
+
+    mkdirSync(binDir, { recursive: true });
+    writeFileSync(join(binDir, asset), bytes, { mode: 0o755 });
+    log(`  ⬇️  tls-client-node ${asset} (v${version}) downloaded from the release page.`);
+    return true;
+  } catch (err) {
+    log(`  ⚠️  tls-client-node release-page download failed: ${err.message}`);
+    return false;
+  }
+}
+
 async function downloadWithRetry(rootTlsClientDir, retryDelaysMs, log) {
   const postinstallScript = join(rootTlsClientDir, "scripts", "postinstall.js");
   const binDir = join(rootTlsClientDir, "bin");
@@ -104,6 +168,9 @@ export async function fixTlsClientNodeBinary({
   rootDir,
   log = (m) => console.log(m),
   retryDelaysMs = DEFAULT_RETRY_DELAYS_MS,
+  // Injectable so tests can keep the release-page download out of a simulated
+  // permanent failure (it would perform real network I/O).
+  downloadReleasePage = downloadViaReleasePage,
 } = {}) {
   const rootTlsClientDir = join(rootDir, "node_modules", "tls-client-node");
   const rootBinDir = join(rootTlsClientDir, "bin");
@@ -116,7 +183,12 @@ export async function fixTlsClientNodeBinary({
       "\n  🔧 tls-client-node native binary missing (blocked by --ignore-scripts or a " +
         "failed fetch) — attempting repair...\n"
     );
-    const recovered = await downloadWithRetry(rootTlsClientDir, retryDelaysMs, log);
+    // The upstream script retries first (its own backoff), then the release page
+    // — that path is not subject to the GitHub API's 60/hour-per-IP
+    // unauthenticated limit that breaks shared CI runners.
+    const recovered =
+      (await downloadWithRetry(rootTlsClientDir, retryDelaysMs, log)) ||
+      (await downloadReleasePage(rootBinDir, log));
     if (!recovered) {
       console.warn(
         "\n  ⚠️  Could not fetch tls-client-node's native binary " +
