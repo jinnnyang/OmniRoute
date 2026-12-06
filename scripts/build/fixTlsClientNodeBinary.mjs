@@ -180,11 +180,14 @@ export async function fixTlsClientNodeBinary({
       "\n  🔧 tls-client-node native binary missing (blocked by --ignore-scripts or a " +
         "failed fetch) — attempting repair...\n"
     );
-    // Prefer the release page: it is not subject to the GitHub API's
-    // 60/hour-per-IP unauthenticated limit that breaks shared CI runners.
+    // The upstream script retries first (its own backoff), then the release page
+    // — that path is not subject to the GitHub API's 60/hour-per-IP
+    // unauthenticated limit that breaks shared CI runners.
     const recovered =
-      (await downloadViaReleasePage(rootBinDir, log)) ||
-      (await downloadWithRetry(rootTlsClientDir, retryDelaysMs, log));
+      (await downloadWithRetry(rootTlsClientDir, retryDelaysMs, log)) ||
+      (process.env.OMNIROUTE_SKIP_TLS_CLIENT_RELEASE_FETCH === "1"
+        ? false
+        : await downloadViaReleasePage(rootBinDir, log));
     if (!recovered) {
       console.warn(
         "\n  ⚠️  Could not fetch tls-client-node's native binary " +
