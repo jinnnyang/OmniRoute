@@ -501,6 +501,7 @@
     "eslint-plugin-react-hooks": "7.0.1",
     "monaco-editor": {
       "dompurify": "^3.4.13"
-    }
+    },
+    "cross-spawn": "^7.1.1"
   }
 }
