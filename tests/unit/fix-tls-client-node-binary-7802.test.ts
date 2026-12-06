@@ -96,19 +96,20 @@ test("warns without throwing when every retry leaves bin/ empty (still rate-limi
     const originalWarn = console.warn;
     const warnings: string[] = [];
     console.warn = (m: string) => warnings.push(m);
-    // Keep the release-page fallback out of this test: it would perform a real
-    // GitHub download and turn a simulated permanent failure into a success.
-    const originalSkipFlag = process.env.OMNIROUTE_SKIP_TLS_CLIENT_RELEASE_FETCH;
-    process.env.OMNIROUTE_SKIP_TLS_CLIENT_RELEASE_FETCH = "1";
     try {
       const { log } = collectLogs();
       await assert.doesNotReject(
-        fixTlsClientNodeBinary({ rootDir, log, retryDelaysMs: [1, 1] })
+        // Keep the release-page fallback out: it would perform a real GitHub
+        // download and turn a simulated permanent failure into a success.
+        fixTlsClientNodeBinary({
+          rootDir,
+          log,
+          retryDelaysMs: [1, 1],
+          downloadReleasePage: async () => false,
+        })
       );
     } finally {
       console.warn = originalWarn;
-      if (originalSkipFlag === undefined) delete process.env.OMNIROUTE_SKIP_TLS_CLIENT_RELEASE_FETCH;
-      else process.env.OMNIROUTE_SKIP_TLS_CLIENT_RELEASE_FETCH = originalSkipFlag;
     }
 
     assert.ok(

@@ -168,6 +168,9 @@ export async function fixTlsClientNodeBinary({
   rootDir,
   log = (m) => console.log(m),
   retryDelaysMs = DEFAULT_RETRY_DELAYS_MS,
+  // Injectable so tests can keep the release-page download out of a simulated
+  // permanent failure (it would perform real network I/O).
+  downloadReleasePage = downloadViaReleasePage,
 } = {}) {
   const rootTlsClientDir = join(rootDir, "node_modules", "tls-client-node");
   const rootBinDir = join(rootTlsClientDir, "bin");
@@ -185,9 +188,7 @@ export async function fixTlsClientNodeBinary({
     // unauthenticated limit that breaks shared CI runners.
     const recovered =
       (await downloadWithRetry(rootTlsClientDir, retryDelaysMs, log)) ||
-      (process.env.OMNIROUTE_SKIP_TLS_CLIENT_RELEASE_FETCH === "1"
-        ? false
-        : await downloadViaReleasePage(rootBinDir, log));
+      (await downloadReleasePage(rootBinDir, log));
     if (!recovered) {
       console.warn(
         "\n  ⚠️  Could not fetch tls-client-node's native binary " +
