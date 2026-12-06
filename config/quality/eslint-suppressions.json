@@ -4561,7 +4561,7 @@
   },
   "tests/unit/db-providers-crud.test.ts": {
     "@typescript-eslint/no-explicit-any": {
-      "count": 18
+      "count": 17
     },
     "@typescript-eslint/no-unused-vars": {
       "count": 1
