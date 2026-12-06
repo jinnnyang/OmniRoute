@@ -3,7 +3,8 @@
 ## [3.8.67] — 2026-12-06
 
 ### 🐛 Bug Fixes
-- **fix(build):** fetch the `tls-client-node` native binary from the public release page instead of the GitHub REST API. The upstream postinstall resolves `/releases/latest` through `api.github.com`, which allows 60 unauthenticated calls per hour per IP — shared CI runners exhaust it, so `docker-smoke` and the release build both failed with an empty `node_modules/tls-client-node/bin/`. The release page redirect carries the tag and serves the asset directly, so the download is no longer API-rated
+- **fix(build):** `npm ci` inside the Docker image refused the `cross-spawn@7.1.2` override because its lockfile entry resolved to a `registry.npmmirror.com` tarball (`EALLOWREMOTE: Fetching packages of type "remote" have been disabled`), which broke `docker-smoke` and the release build. The lockfile now pins the canonical `registry.npmjs.org` URL (identical integrity hash)
+- **fix(build):** fetch the `tls-client-node` native binary from the public release page before falling back to the GitHub REST API. `api.github.com` allows 60 unauthenticated calls per hour per IP, and shared runners exhaust it; the `/releases/latest` redirect and `/releases/download/<tag>/<asset>` are not API-rated
 
 ## [3.8.66] — 2026-12-06
 
