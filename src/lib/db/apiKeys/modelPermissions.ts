@@ -2,6 +2,8 @@
 // matching used to decide whether a model is permitted for a key. Pure logic (no DB) extracted from
 // db/apiKeys.ts (god-file decomposition); behavior is byte-identical to the original inline defs.
 
+import { PROVIDER_ID_TO_ALIAS } from "@omniroute/open-sse/config/providerModels.ts";
+
 export const CLAUDE_CODE_PROVIDER_PREFIXES = new Set(["cc", "claude"]);
 
 export const CLAUDE_CODE_SHORT_ALIASES = new Set(["sonnet", "opus", "haiku", "fable"]);
@@ -44,6 +46,27 @@ export function addModelCandidate(candidates: Set<string>, modelId: string): voi
  * (e.g. codex/gpt-5.6-terra ↔ cx/gpt-5.6-terra) so API-key allow/block patterns match
  * dashboard restrictions regardless of which prefix the client sends.
  */
+/**
+ * Every other prefix the same provider answers to.
+ *
+ * The runtime alias tables only know providers that have already loaded a
+ * connection or catalog entry, so a permission check running earlier (a unit
+ * test, a cold start, a key restricted before any provider is registered) sees
+ * `cx` and `codex` as unrelated strings and denies a model the operator
+ * explicitly allowed. The static registry map always has both directions, so
+ * consult it for the prefix as written, not only for the resolved canonical id.
+ */
+export function providerPrefixEquivalents(providerOrAlias: string): string[] {
+  const equivalents = new Set<string>();
+  const alias = PROVIDER_ID_TO_ALIAS[providerOrAlias];
+  if (typeof alias === "string" && alias) equivalents.add(alias);
+  for (const [providerId, providerAlias] of Object.entries(PROVIDER_ID_TO_ALIAS)) {
+    if (providerAlias === providerOrAlias) equivalents.add(providerId);
+  }
+  equivalents.delete(providerOrAlias);
+  return Array.from(equivalents);
+}
+
 export function addProviderAliasScopedCandidates(
   candidates: Set<string>,
   providerOrAlias: string,
@@ -52,6 +75,9 @@ export function addProviderAliasScopedCandidates(
   getProviderAlias: (providerId: string) => string
 ): void {
   if (!providerScopedModel) return;
+  for (const equivalent of providerPrefixEquivalents(providerOrAlias)) {
+    addModelCandidate(candidates, `${equivalent}/${providerScopedModel}`);
+  }
   const canonicalId = resolveProviderId(providerOrAlias);
   const alias = getProviderAlias(canonicalId);
   if (canonicalId !== providerOrAlias) {
