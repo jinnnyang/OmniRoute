@@ -121,3 +121,23 @@ test("nvidia embedding and rerank parsing preserves provider-prefixed upstream m
   assert.equal(parsedDoublePrefixedRerank.provider, "nvidia");
   assert.equal(parsedDoublePrefixedRerank.model, "nvidia/nv-rerankqa-mistral-4b-v3");
 });
+
+// SiliconFlow: the provider's /v1/models omits its embedding catalog, so the
+// registry carries a curated list. Without an entry every SiliconFlow embedding
+// request failed with "Unknown embedding provider".
+test("siliconflow embedding registry exposes bge-m3 and the Qwen3 embedding family", () => {
+  const provider = getEmbeddingProvider("siliconflow");
+  assert.ok(provider);
+  assert.equal(provider.baseUrl, "https://api.siliconflow.cn/v1/embeddings");
+  assert.equal(provider.authType, "apikey");
+
+  const bgeM3 = provider.models.find((model) => model.id === "BAAI/bge-m3");
+  assert.ok(bgeM3);
+  assert.equal(bgeM3.dimensions, 1024);
+
+  const parsed = parseEmbeddingModel("siliconflow/BAAI/bge-m3");
+  assert.equal(parsed.provider, "siliconflow");
+  assert.equal(parsed.model, "BAAI/bge-m3");
+
+  assert.ok(provider.models.some((model) => model.id === "Qwen/Qwen3-Embedding-8B"));
+});

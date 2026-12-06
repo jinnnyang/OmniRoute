@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.8.66] — 2026-12-06
+
+### ✨ Features
+- **feat(embeddings):** add SiliconFlow (硅基流动) to the embedding provider registry — `BAAI/bge-m3`, the Qwen3-Embedding family (8B/4B/0.6B) and `BAAI/bge-large-zh-v1.5`. The provider serves `/v1/embeddings` in OpenAI format but omits its embedding catalog from `/v1/models`, so formerly every SiliconFlow embedding request died with `Unknown embedding provider`. `BAAI/bge-m3` verified live: 1024 dimensions
+
 ## [3.8.65] — 2026-12-05
 
 ### 🐛 Bug Fixes
