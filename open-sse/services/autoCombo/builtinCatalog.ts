@@ -2,7 +2,11 @@ import type { ModelCapabilityResolutionSnapshot } from "@/lib/modelCapabilities"
 
 import type { AutoVariant } from "./autoPrefix";
 import { VALID_VARIANTS } from "./autoPrefix";
-import type { AutoComboSpec, PreparedVirtualAutoComboInputs } from "./virtualFactory";
+import type {
+  AutoComboSpec,
+  PreparedVirtualAutoComboInputs,
+  VirtualComboVisionOptions,
+} from "./virtualFactory";
 import { parseAutoSuffix, type AutoCategory, type AutoTier } from "./suffixComposition";
 import { isValidModelFamily, AUTO_FAMILY_IDS, type ModelFamily } from "./modelFamily";
 
@@ -271,7 +275,8 @@ export type BuiltinAutoComboPreparedSource =
 export async function createBuiltinAutoCombo(
   modelStr: string,
   suffix: string,
-  prepared?: BuiltinAutoComboPreparedSource
+  prepared?: BuiltinAutoComboPreparedSource,
+  visionOpts?: VirtualComboVisionOptions
 ) {
   const materialization = resolveBuiltinAutoMaterialization(modelStr, suffix);
   if (!materialization) {
@@ -287,8 +292,16 @@ export async function createBuiltinAutoCombo(
       ? await prepared()
       : prepared;
   const virtualCombo = inputs
-    ? await createVirtualAutoComboFromPrepared(inputs, variant, spec)
-    : await createVirtualAutoCombo(variant, spec);
+    ? await createVirtualAutoComboFromPrepared(
+        inputs,
+        variant,
+        spec,
+        undefined,
+        undefined,
+        undefined,
+        visionOpts
+      )
+    : await createVirtualAutoCombo(variant, spec, undefined, undefined, undefined, undefined, visionOpts);
   virtualCombo.name = modelStr;
   virtualCombo.id = modelStr;
   return virtualCombo;

@@ -18,7 +18,7 @@
  */
 import type { AutoVariant } from "./autoPrefix";
 import { classifyTier } from "../tierResolver";
-import { getResolvedModelCapabilities } from "@/lib/modelCapabilities";
+import { getResolvedModelCapabilities, hasVisionCapability } from "@/lib/modelCapabilities";
 import { isTextOnlyChatTransport, isVisionModelId } from "@/shared/constants/visionModels";
 import { isVisionBridgeForcedModel } from "@/shared/constants/visionBridgeDefaults";
 
@@ -133,11 +133,14 @@ export function buildAutoCandidateFilter(
     checks.push((c) => {
       if (isTextOnlyChatTransport(c.provider)) return false;
       if (c.resolvedSupportsVision !== undefined) {
-        // #vision-pool: same bridge exclusion as the on-demand path below —
-        // registry entries whose catalog overstates vision support are forced
-        // through the vision bridge and must never be picked as vision-capable.
-        const capable = c.resolvedSupportsVision || isVisionModelId(c.model);
-        if (!capable) return false;
+        // Resolved values come from full capability resolution, which already
+        // folds the #4072 id-fragment heuristic in. An explicit false therefore
+        // wins: re-applying the name list here would flip known text-only models
+        // back into vision pools (the flip bug).
+        if (!c.resolvedSupportsVision) return false;
+        // Same bridge exclusion as the on-demand path below — registry entries
+        // whose catalog overstates vision support are forced through the vision
+        // bridge and must never be picked as vision-capable themselves.
         return !isVisionBridgeForcedModel(`${c.provider}/${c.model}`);
       }
       try {
@@ -150,7 +153,11 @@ export function buildAutoCandidateFilter(
         // They must never be selected as the vision-capable candidate itself.
         return !isVisionBridgeForcedModel(`${c.provider}/${c.model}`);
       } catch {
-        return isVisionModelId(c.model) && !isVisionBridgeForcedModel(`${c.provider}/${c.model}`);
+        // hasVisionCapability never throws (fail-open to the id heuristic).
+        return (
+          hasVisionCapability(c.provider, c.model) &&
+          !isVisionBridgeForcedModel(`${c.provider}/${c.model}`)
+        );
       }
     });
   }

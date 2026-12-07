@@ -18,6 +18,7 @@ import { maybeReactivateAfterExplicitProbe } from "../services/explicitInactiveP
 import { connectionHasExtraKeys } from "@omniroute/open-sse/services/apiKeyRotator.ts";
 import { clearRequestRejectedStreak } from "@omniroute/open-sse/services/requestRejectedStreak.ts";
 import { clearAntigravityVerificationUrl } from "@omniroute/open-sse/handlers/chatCore/antigravityVerificationState.ts";
+import { requestHasImageContent } from "@/lib/guardrails/visionBridgeHelpers";
 import {
   createBuiltinAutoCombo,
   isBuiltInAutoRoute,
@@ -235,6 +236,11 @@ export async function resolveModelOrError(
     const suffix = isReservedModel ? modelStr.slice("auto/".length) : modelInfo.model || "";
     const fuzzyCandidates = [`auto/best-${suffix}`, `auto/${suffix}`];
 
+    // Image-request flag for virtual auto-combo scoring (vision models first,
+    // text-only strongly demoted). Computed only on the auto path; the vision
+    // bridge re-uses the same extraction contract.
+    const visionOpts = { requestHasVision: requestHasImageContent(body) };
+
     if (!isReservedModel) {
       const combo = await getComboForModel(modelStr);
       if (combo) return { combo, provider: "auto", model: suffix, isVirtualAutoCombo: false };
@@ -252,7 +258,7 @@ export async function resolveModelOrError(
       }));
 
     try {
-      const virtualCombo = await createBuiltinAutoCombo(modelStr, suffix, loadPrepared);
+      const virtualCombo = await createBuiltinAutoCombo(modelStr, suffix, loadPrepared, visionOpts);
       const poolSize = virtualCombo.candidatePool?.length || 0;
       log.info(
         "AUTO",
@@ -278,7 +284,8 @@ export async function resolveModelOrError(
         const virtualCombo = await createBuiltinAutoCombo(
           candidate,
           candidate.replace(/^auto\/?/, ""),
-          loadPrepared
+          loadPrepared,
+          visionOpts
         );
         log.info(
           "AUTO",

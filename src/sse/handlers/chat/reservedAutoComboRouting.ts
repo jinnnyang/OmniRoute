@@ -23,7 +23,8 @@ export async function resolveChatCombo(
   request: Request,
   apiKeyInfo: ApiKeyMetadata | null,
   autoRouting: AutoRoutingState,
-  routing: { modelStr: string; reasoningDecision: ReasoningRuleDecision | null }
+  routing: { modelStr: string; reasoningDecision: ReasoningRuleDecision | null },
+  visionOpts?: { requestHasVision?: boolean; visionBoost?: number; visionPenalty?: number }
 ) {
   const { modelStr, reasoningDecision } = routing;
   const isVirtualAutoCombo = autoRouting.recognizedBuiltInAuto;
@@ -32,7 +33,7 @@ export async function resolveChatCombo(
     ? null
     : (routingCombo ?? (await getComboForModel(modelStr)));
 
-  const combo = await createVirtualAutoCombo(autoRouting, storedCombo, apiKeyInfo?.id);
+  const combo = await createVirtualAutoCombo(autoRouting, storedCombo, apiKeyInfo?.id, visionOpts);
   if (combo instanceof Response) return combo;
   if (combo) {
     const rejection = validateResolvedAutoComboAccess(request, apiKeyInfo, modelStr, combo.name);

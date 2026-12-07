@@ -150,6 +150,7 @@ import {
   withConversationId,
 } from "./chatHelpers";
 import { buildModalityBridgeResponseHeaders } from "@/lib/guardrails/modalityBridge/bridgeResponseHeaders";
+import { requestHasImageContent } from "@/lib/guardrails/visionBridgeHelpers";
 import { type VideoBridgeLog, deriveVideoBridgeLog } from "./chat/videoBridgeLog.ts";
 import { discardServerOnlyBodyFields } from "./chat/serverOnlyBodyFields.ts";
 import {
@@ -1098,7 +1099,9 @@ async function handleAdmittedChat(
 
   // Check if model is a combo (has multiple models with fallback)
   telemetry.startPhase("resolve");
-  const comboRouting = await resolveChatCombo(request, apiKeyInfo, autoRouting, reasoningRouting);
+  const comboRouting = await resolveChatCombo(request, apiKeyInfo, autoRouting, reasoningRouting, {
+    requestHasVision: requestHasImageContent(body),
+  });
   if (comboRouting instanceof Response) return comboRouting;
   let { combo } = comboRouting;
   if (combo) {

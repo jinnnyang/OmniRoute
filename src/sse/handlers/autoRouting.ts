@@ -137,7 +137,12 @@ export function unknownAutoComboResponse(model: string): Response {
 export async function createVirtualAutoCombo(
   state: AutoRoutingState,
   combo: any,
-  apiKeyId?: string
+  apiKeyId?: string,
+  visionOpts?: {
+    requestHasVision?: boolean;
+    visionBoost?: number;
+    visionPenalty?: number;
+  }
 ): Promise<any | Response> {
   if (!state.isAutoRouting) return combo;
   if (!state.recognizedBuiltInAuto) return combo ?? unknownAutoComboResponse(state.model);
@@ -158,7 +163,8 @@ export async function createVirtualAutoCombo(
       state.model,
       invocationId,
       // #16419 opt-in: resolved capabilities also feed the snapshot weights.
-      isAutoRequestResolvedCapabilitiesEnabled()
+      isAutoRequestResolvedCapabilitiesEnabled(),
+      visionOpts
     );
     virtualCombo.name = state.model;
     virtualCombo.id = state.model;
