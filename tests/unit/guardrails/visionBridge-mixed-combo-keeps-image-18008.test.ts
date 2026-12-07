@@ -48,7 +48,7 @@ async function run(name: string, describe: "fail" | "ok") {
   return JSON.stringify(out.messages[0].content);
 }
 
-test("mixed combo (vision head + text-only tail), describe fails", async () => {
+test("mixed combo (vision head + text-only tail) is skipped, raw image survives", async () => {
   await combos.createCombo({
     name: "mixed-18008",
     strategy: "priority",
@@ -60,7 +60,9 @@ test("mixed combo (vision head + text-only tail), describe fails", async () => {
   const decision = await getComboVisionBridgeDecision("mixed-18008");
   const content = await run("mixed-18008", "fail");
   console.log(`[probe] mixed decision=${decision} content=${content.slice(0, 260)}`);
-  assert.equal(decision, "process");
+  // Fork decision: mixed combos skip the bridge, so pixels reach the vision
+  // head untouched regardless of the describer's health.
+  assert.equal(decision, "skip");
   assert.ok(content.includes("image_url"), "vision-capable head target lost the raw image");
 });
 

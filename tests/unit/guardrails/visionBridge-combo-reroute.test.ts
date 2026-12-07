@@ -149,12 +149,15 @@ test("decision: explicit combo/ prefix resolves the stored bare combo name", asy
   assert.equal(await getComboVisionBridgeDecision("combo/prefixed-vision-combo"), "skip");
 });
 
-test("decision: mixed combo (some vision, some not) returns 'process'", async () => {
+test("decision: mixed combo (some vision, some not) returns 'skip'", async () => {
+  // Fork decision: a mixed combo never describes the image — the pixels go to
+  // the vision-capable target as-is and the text-only target simply fails or
+  // falls through, instead of every target receiving a described surrogate.
   await createCombo("mixed-combo", [
     { provider: "openai", model: VISION_MODEL },
     { provider: "google", model: TEXT_MODEL_A },
   ]);
-  assert.equal(await getComboVisionBridgeDecision("mixed-combo"), "process");
+  assert.equal(await getComboVisionBridgeDecision("mixed-combo"), "skip");
 });
 
 test("decision: unknown model returns 'not-combo'", async () => {
