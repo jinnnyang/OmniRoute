@@ -11,6 +11,7 @@ import {
   hasUsableCredentialsForModel,
   getUsableConnectionsForModel,
   isBlockedNoAuthProvider,
+  isModelProviderDurablyUnhealthy,
 } from "./visionBridgeCredentials";
 import { isVisionBridgeForcedModel } from "@/shared/constants/visionBridgeDefaults";
 import { resolveProviderId } from "@/shared/constants/providers";
@@ -165,6 +166,20 @@ export interface VisionBridgeRouterDeps {
    * `hasUsableCredentials`: `node:test` has no supported ESM module-mocking.
    */
   isBlockedNoAuthProvider?: (provider: string) => Promise<boolean>;
+  /**
+   * Provider health gate (#vision-bridge-health): true when the candidate's
+   * provider is DURABLY down (circuit OPEN, terminal statuses, repeated
+   * backoff, long rate-limit). Defaults to the shared predicate; hermetic unit
+   * tests that inject other deps should stub it.
+   */
+  isProviderUnhealthy?: (model: string) => Promise<boolean>;
+  /**
+   * Credential verdict per candidate model ("keyed" | "noauth" | "unusable" |
+   * "unknown"). Injectable so hermetic tests can describe the credential
+   * landscape without a database; the real path keeps using
+   * `hasUsableCredentialsForModel`.
+   */
+  classifyCredentials?: (model: string) => Promise<"keyed" | "noauth" | "unusable" | "unknown">;
 }
 
 export interface VisionModelCatalog {
@@ -316,6 +331,10 @@ async function getVisionCapableModels(
 ): Promise<VisionModelCandidate[]> {
   const checkCreds = deps.hasUsableCredentials ?? hasUsableCredentialsForModel;
   const isBlockedNoAuth = deps.isBlockedNoAuthProvider ?? isBlockedNoAuthProvider;
+  // Health gate (#vision-bridge-health): never build the bridge on a provider
+  // whose circuit is open or whose connections are all durably failing. The
+  // gate reads live connection state, so hermetic tests inject their own.
+  const isProviderUnhealthy = deps.isProviderUnhealthy ?? isModelProviderDurablyUnhealthy;
   const candidatesByProvider = await Promise.all(
     Object.entries(PROVIDER_MODELS).map(async ([providerAlias, models]) => {
       if (!Array.isArray(models)) return [];
@@ -333,14 +352,37 @@ async function getVisionCapableModels(
       });
       if (visionModels.length === 0) return [];
 
+      const classify = deps.classifyCredentials;
       const credentialedModels = (
         await Promise.all(
-          visionModels.map(async (model) =>
-            (await checkCreds(`${providerAlias}/${model.id}`)) === false ? null : model
-          )
+          visionModels.map(async (model) => {
+            const fullModelId = `${providerAlias}/${model.id}`;
+            if (classify) {
+              const verdict = await classify(fullModelId);
+              return verdict === "keyed" || verdict === "noauth" ? model : null;
+            }
+            return (await checkCreds(fullModelId)) === false ? null : model;
+          })
         )
       ).filter((model): model is (typeof visionModels)[number] => model !== null);
       if (credentialedModels.length === 0) return [];
+
+      // Health gate (#vision-bridge-health): drop the models whose provider is
+      // durably down. Fail OPEN — a health lookup that throws must not remove a
+      // candidate that could still answer.
+      const healthyModels = (
+        await Promise.all(
+          credentialedModels.map(async (model) => {
+            try {
+              const unhealthy = await isProviderUnhealthy(`${providerAlias}/${model.id}`);
+              return unhealthy ? null : model;
+            } catch {
+              return model;
+            }
+          })
+        )
+      ).filter((model): model is (typeof credentialedModels)[number] => model !== null);
+      if (healthyModels.length === 0) return [];
 
       // (#12111) A healthy provider connection does not mean every model on
       // it is servable: chatCore.ts locks one specific model for 120s on a
@@ -349,11 +391,11 @@ async function getVisionCapableModels(
       // connection for this provider.
       const usableModels = (
         await Promise.all(
-          credentialedModels.map(async (model) =>
+          healthyModels.map(async (model) =>
             (await isModelUsableGivenLockouts(providerAlias, model.id, deps)) ? model : null
           )
         )
-      ).filter((model): model is (typeof credentialedModels)[number] => model !== null);
+      ).filter((model): model is (typeof healthyModels)[number] => model !== null);
       if (usableModels.length === 0) return [];
 
       const catalog = await readActiveCatalog(providerAlias, deps);
@@ -395,7 +437,26 @@ async function getVisionCapableModels(
 }
 
 /**
- * Select the best vision model based on latency, priority, and success rate.
+ * Candidate score — lower is better.
+ *
+ * Reliability dominates (#vision-bridge-health): the describe call is the
+ * foundation the bridge is built on, so a candidate's recent success rate
+ * (last 50 describe attempts, including bridge failures recorded via
+ * recordLatency) must outweigh latency and credential-tier preferences:
+ *   * every 1% of failure rate costs 100 points (total failure = 10_000);
+ *   * latency contributes at most 1_000 points (10s+ ≈ a 10% failure rate);
+ *   * credential priority (keyed 30 / unknown 75 / noauth 95) is only a
+ *     final tie-breaker (~130-point spread).
+ */
+const RELIABILITY_WEIGHT = 10_000;
+const LATENCY_SCORE_CAP = 1_000;
+export function scoreCandidate(c: VisionModelCandidate): number {
+  const latencyScore = Math.min(c.averageLatencyMs / 10, LATENCY_SCORE_CAP);
+  return (1 - c.successRate) * RELIABILITY_WEIGHT + latencyScore + c.priority * 2;
+}
+
+/**
+ * Select the best vision model based on success rate, latency, and priority.
  */
 function selectBestModel(
   candidates: VisionModelCandidate[],
@@ -414,13 +475,7 @@ function selectBestModel(
 
   if (filtered.length === 0) return null;
 
-  // Score each candidate: lower is better
-  // Score = priority * 1000 + averageLatencyMs
-  // This prioritizes local models, then fastest latency
-  const scored = filtered.map((c) => ({
-    ...c,
-    score: c.priority * 1000 + (c.averageLatencyMs === Infinity ? 10000 : c.averageLatencyMs),
-  }));
+  const scored = filtered.map((c) => ({ ...c, score: scoreCandidate(c) }));
 
   scored.sort((a, b) => a.score - b.score);
 
@@ -576,11 +631,8 @@ export async function getFallbackModels(
       c.successRate >= 0.5
   );
 
-  // Sort by score
-  const scored = filtered.map((c) => ({
-    ...c,
-    score: c.priority * 1000 + (c.averageLatencyMs === Infinity ? 10000 : c.averageLatencyMs),
-  }));
+  // Same reliability-dominant ordering as selectBestModel (#vision-bridge-health)
+  const scored = filtered.map((c) => ({ ...c, score: scoreCandidate(c) }));
 
   scored.sort((a, b) => a.score - b.score);
 
