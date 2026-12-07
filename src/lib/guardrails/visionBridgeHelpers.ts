@@ -8,6 +8,7 @@ import { getGuardedDispatcher } from "@omniroute/open-sse/utils/connectGuardDisp
 import { getRuntimePorts } from "@/lib/runtime/ports";
 import { resolveSelfLoopBearer } from "@/shared/middleware/chatBodyAdmission";
 import { ownListenerSelfHopToken, SELF_HOP_HEADER } from "@omniroute/open-sse/utils/selfHop";
+import { resolveProviderId } from "@/shared/constants/providers";
 import { getBestVisionModel, getFallbackModels, recordLatency } from "./visionBridgeRouter";
 import { combineCredentialChecks } from "./visionBridgeKeyScope";
 import { REGISTRY } from "@omniroute/open-sse/config/providers";
@@ -383,6 +384,24 @@ export interface VisionModelConfig {
    * id so the key's connection/model policy is enforced on the sub-request.
    */
   keyScope?: import("./visionBridgeKeyScope").VisionBridgeKeyScope;
+  /**
+   * Persist one describe attempt into usage_history (#vision-bridge-health).
+   * Defaults to saveRequestUsage so bridge failures land in the same rolling
+   * stats (getModelLatencyStats) auto-combo routing consumes; tests inject a
+   * collector. Failures of the writer itself are swallowed by the default.
+   */
+  persistUsage?: (entry: VisionBridgeUsageEntry) => Promise<void> | void;
+}
+
+/** One persisted vision-bridge describe attempt (usage_history row shape). */
+export interface VisionBridgeUsageEntry {
+  /** Canonical provider id (public prefix resolved via resolveProviderId). */
+  provider: string;
+  /** Model name without the provider prefix. */
+  model: string;
+  latencyMs: number;
+  success: boolean;
+  errorCode?: string | null;
 }
 
 /** Self-loop header that scopes an internal describe call to the caller's API key. */
@@ -431,6 +450,30 @@ function applyVisionKeyScope(
  * Supports both OpenAI-compatible and Anthropic API formats.
  * Uses auto-routing to select the fastest available model.
  */
+/**
+ * Default usage_history writer for bridge describe attempts
+ * (#vision-bridge-health): provider is stored CANONICALLY (vecp ->
+ * volcengine-coding-plan) so the rows join the same `${provider}/${model}`
+ * keys getModelLatencyStats aggregates for auto-combo routing. Best-effort:
+ * a persistence failure must never fail (or slow down) a describe result.
+ */
+async function defaultPersistVisionBridgeUsage(entry: VisionBridgeUsageEntry): Promise<void> {
+  try {
+    const { saveRequestUsage } = await import("@/lib/usage/usageHistory");
+    await saveRequestUsage({
+      provider: entry.provider,
+      model: entry.model,
+      success: entry.success,
+      latencyMs: entry.latencyMs,
+      errorCode: entry.errorCode ?? null,
+      status: entry.success ? "vision_bridge" : "error",
+      endpoint: "vision-bridge",
+    });
+  } catch {
+    // Observability only — never propagate.
+  }
+}
+
 export async function callVisionModel(
   imageDataUri: string,
   config: VisionModelConfig,
@@ -441,9 +484,23 @@ export async function callVisionModel(
   if (config.signal?.aborted) {
     throw new Error("Vision model call aborted");
   }
-
   ({ routerConfig, deps } = applyVisionKeyScope(config.keyScope, routerConfig, deps));
 
+  const persistUsage = config.persistUsage ?? defaultPersistVisionBridgeUsage;
+  const persist = (model: string, latencyMs: number, success: boolean, errorCode?: string) => {
+    const sep = model.indexOf("/");
+    void Promise.resolve(
+      persistUsage({
+        provider: sep > 0 ? resolveProviderId(model.slice(0, sep)) : model,
+        model: sep > 0 ? model.slice(sep + 1) : model,
+        latencyMs,
+        success,
+        errorCode: errorCode ?? null,
+      })
+    ).catch(() => {
+      // The injected/default writer already guards; this is belt-and-braces.
+    });
+  };
   // Auto-select the best vision model. `deps` is the router's existing
   // injectable credential-check seam — without forwarding it, tests (and any
   // embedder) cannot keep model selection away from the live connections DB.
@@ -478,7 +535,22 @@ export async function callVisionModel(
         { ...config, model: currentModel },
         apiKey
       );
-      recordLatency(currentModel, Date.now() - attemptStart, true);
+      const successLatency = Date.now() - attemptStart;
+      recordLatency(currentModel, successLatency, true);
+      // Meta-response guard: a narration/refusal ("I will analyze the image…")
+      // is NOT a description. Treating it as success would splice meta text into
+      // "[Image 1]: …" and poison every text-only downstream target — record
+      // the attempt as failed and continue down the fallback chain.
+      if (isMetaVisionDescription(result)) {
+        const metaLatency = Date.now() - attemptStart;
+        recordLatency(currentModel, metaLatency, false);
+        persist(currentModel, metaLatency, false, "vision_bridge_meta_response");
+        lastError = new Error(
+          `Vision model returned a meta response instead of a description: ${result.slice(0, 80)}`
+        );
+        continue;
+      }
+      persist(currentModel, successLatency, true);
       try {
         config.onModelUsed?.(currentModel);
       } catch {
@@ -486,7 +558,10 @@ export async function callVisionModel(
       }
       return result;
     } catch (error) {
-      recordLatency(currentModel, Date.now() - attemptStart, false);
+      const failureLatency = Date.now() - attemptStart;
+      recordLatency(currentModel, failureLatency, false);
+      const message = error instanceof Error ? error.message : String(error);
+      persist(currentModel, failureLatency, false, message.slice(0, 120));
       lastError = error instanceof Error ? error : new Error(String(error));
       if (config.signal?.aborted) {
         throw lastError;
@@ -665,6 +740,51 @@ async function readVisionResponseBody(response: Response): Promise<unknown> {
     throw new Error("Vision API returned empty or invalid response");
   }
   return parsed;
+}
+
+/**
+ * Detect a "meta" describe response: narration ABOUT the task instead of the
+ * image description itself ("I will analyze the image…", "Let me examine…",
+ * refusals, identity disclaimers). Observed live: a free-relay describer
+ * returned "I will analyze the image..." and the bridge spliced that into
+ * "[Image 1]: I will analyze…", so the text-only combo target hallucinated a
+ * tool call around a description that never existed.
+ *
+ * Conservative on purpose — a REAL description that merely contains one of
+ * these words deeper in the sentence is not flagged. Only leading-position
+ * narration patterns, pure refusal/identity statements, or responses too
+ * short to carry any visual content are rejected.
+ */
+const META_VISION_PATTERNS: readonly RegExp[] = [
+  /^(i\s+(will|'ll|would|am going to|cannot|can't|'m unable)\b)/i,
+  /^(let me\b)/i,
+  /^(sure!|sure\b[,!?]?)\s*(here|below|as)?/i,
+  /^(as an ai\b)/i,
+  /^(i'm sorry|i am sorry|sorry,? (i|but))/i,
+  /^(to (answer|describe|analyze|analyse|assess|evaluate)\b[^.]{0,80}\b(i|need|would|must)\b)/i,
+  /^(here (is|'s) (my|the) (analysis|description|answer))/i,
+];
+
+const MIN_DESCRIPTION_CHARS = 4;
+/** CJK characters carry ~3× the information density of Latin text — weight them. */
+const CJK_CHAR_WEIGHT = 3;
+
+function descriptionWeight(text: string): number {
+  let weight = 0;
+  for (const ch of text) {
+    weight += ch.codePointAt(0)! > 0x2e80 ? CJK_CHAR_WEIGHT : 1;
+  }
+  return weight;
+}
+
+export function isMetaVisionDescription(text: string | null | undefined): boolean {
+  if (typeof text !== "string") return false;
+  const trimmed = text.trim();
+  if (!trimmed) return false;
+  // Strip a wrapping quote some models add around the whole answer.
+  const unwrapped = trimmed.replace(/^"(.*)"$/s, "$1").trim();
+  if (descriptionWeight(unwrapped) < MIN_DESCRIPTION_CHARS) return true;
+  return META_VISION_PATTERNS.some((pattern) => pattern.test(unwrapped));
 }
 
 /**
