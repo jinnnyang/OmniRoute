@@ -61,7 +61,7 @@ export interface ScoringWeights {
 
 export const DEFAULT_WEIGHTS: ScoringWeights = {
   quota: 0.1429,
-  health: 0.1605,
+  health: 0.09,
   costInv: 0.1429,
   latencyInv: 0.1143,
   taskFit: 0.0762,
@@ -74,17 +74,18 @@ export const DEFAULT_WEIGHTS: ScoringWeights = {
   sessionAvailability: 0.0476,
   resetWindowAffinity: 0,
   connectionDensity: 0.0476,
-  // Shifted from `health` (0.1905 → 0.1605): availability stays dominant, and
-  // the new quality signal (observed output quality over time) gets a real,
-  // if smaller, vote. Sum remains exactly 1.0.
+  // Shifted from `health` (0.1905 → 0.1605 → 0.09): availability stays a top
+  // signal, and the new quality signal gets a real, if smaller, vote.
+  // The declared weights now sum above 1.0; `normalizeScoringWeights` divides
+  // by the total, so relative shares are what count.
   quality: 0.03,
-  // Declared but silent in DEFAULT (like `cacheAffinity`/`resetWindowAffinity`):
-  // every candidate already carries a measured failure rate (24h of usage
-  // history behind a ten-sample floor, real-time metrics otherwise) and the
-  // scorer had no way to read it. Which weight it deserves is a product call
-  // backed by measurement, so DEFAULT ships at 0 and leaves the ranking as
-  // it was; `reliability-first` ships at 0.04 and generic packs at 0.03.
-  reliability: 0,
+  // (#vision-bridge-health) Observed-request reliability — 1 - errorRate from
+  // the usage_history rolling stats, including the vision-bridge describe
+  // failures the bridge now persists. Availability alone cannot express a
+  // candidate that answers but fails often, so it ships with a real vote
+  // instead of the silent 0; the breaker factor stays for the circuit state a
+  // short-window error rate cannot show.
+  reliability: 0.0705,
 };
 
 /** Normalize independently configured UI weights into a scoring distribution. */

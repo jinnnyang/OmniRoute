@@ -9,7 +9,7 @@ flowchart TB
 
   subgraph Factors["16-factor scoring weights (sum = 1.0)"]
     f1["quota (0.1429)"]
-    f2["health (0.1605)"]
+    f2["health (0.0900)"]
     f3["costInv (0.1429)"]
     f4["latencyInv (0.1143)"]
     f5["taskFit (0.0762)"]
@@ -23,7 +23,7 @@ flowchart TB
     f13["resetWindowAffinity (0.0000)"]
     f14["connectionDensity (0.0476)"]
     f15["quality (0.0300)"]
-    f16["reliability (0.0000 DEFAULT, 0.03 packs, 0.04 reliable)"]
+    f16["reliability (0.0705)"]
   end
 
   Score --> Factors
