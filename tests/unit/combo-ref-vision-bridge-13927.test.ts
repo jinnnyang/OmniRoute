@@ -57,8 +57,11 @@ test("#13927: nested combo-ref to an all-vision-capable inner combo should resol
   );
 });
 
-test("#13927: combo-ref to a mixed-capability inner combo resolves to process", async () => {
-  // Inner combo mixes one vision-capable and one non-vision-capable leaf.
+test("#13927: combo-ref to a mixed-capability inner combo resolves to skip", async () => {
+  // Inner combo mixes one vision-capable and one non-vision-capable leaf. The
+  // image travels raw: the resolver drops the text-only member for image
+  // requests, so describing here only wasted a call and produced "I can't see
+  // the image" answers from the blind member.
   await combosDb.createCombo({
     name: "inner-mixed-combo-13927",
     models: [
@@ -75,9 +78,9 @@ test("#13927: combo-ref to a mixed-capability inner combo resolves to process", 
   const decision = await getComboVisionBridgeDecision("outer-mixed-ref-combo-13927");
   assert.equal(
     decision,
-    "process",
-    "a combo-ref to a mixed inner combo must resolve real leaf capabilities and still " +
-      "describe images (some real leaves cannot see them)"
+    "skip",
+    "a combo-ref whose inner combo has a vision-capable leaf must send the image raw; " +
+      "incompatible leaves are filtered from the request instead"
   );
 });
 
@@ -123,10 +126,10 @@ test("#13927: circular combo-ref chain falls back safely and never throws", asyn
   });
 });
 
-test("#13927: circular combo-ref mixed with a real vision-capable leaf resolves to process", async () => {
+test("#13927: circular combo-ref mixed with a real vision-capable leaf resolves to skip", async () => {
   // A real vision-capable leaf plus an unresolvable circular combo-ref: the
-  // circular hop still contributes a conservative non-vision leaf, so the
-  // combo is "mixed" and must describe images, not skip.
+  // combo has a leaf that reads images, so the image travels raw (the
+  // unresolvable hop contributes no selectable target for an image request).
   await combosDb.createCombo({
     name: "circular-c-13927",
     models: [{ kind: "combo-ref", comboName: "circular-d-13927" }],
@@ -144,5 +147,5 @@ test("#13927: circular combo-ref mixed with a real vision-capable leaf resolves 
   });
 
   const decision = await getComboVisionBridgeDecision("outer-circular-mixed-combo-13927");
-  assert.equal(decision, "process");
+  assert.equal(decision, "skip");
 });
