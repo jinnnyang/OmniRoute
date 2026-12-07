@@ -481,6 +481,9 @@ export const opencode_goProvider: RegistryEntry = {
       contextLength: 1000000,
       maxOutputTokens: 384000,
       supportsReasoning: true,
+      // Live-verified on the routed upstream: it reads a test image and answers
+      // the digits, so advertising vision keeps image turns off the bridge.
+      supportsVision: true,
       supportedThinkingEfforts: ["low", "high", "max"],
     },
     // Go exposes deepseek-flash as an alias of the same 1M DeepSeek V4.1 Flash.
@@ -491,6 +494,7 @@ export const opencode_goProvider: RegistryEntry = {
       contextLength: 1000000,
       maxOutputTokens: 384000,
       supportsReasoning: true,
+      supportsVision: true,
       supportedThinkingEfforts: ["low", "high", "max"],
     },
     {
@@ -535,6 +539,8 @@ export const opencode_goProvider: RegistryEntry = {
       name: "MiMo V2.6 Flash",
       contextLength: 1048576,
       maxOutputTokens: 131072,
+      // Live-verified native vision (reads the test image without a bridge).
+      supportsVision: true,
     },
     {
       id: "mimo-v2.6-pro",

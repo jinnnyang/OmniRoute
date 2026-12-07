@@ -263,8 +263,13 @@ export async function getComboVisionBridgeDecision(
     if (!hasModelStep) return "not-combo";
     // Every model step is proven vision-capable — safe to skip
     if (hasVisionCapableStep && !hasNonVisionStep) return "skip";
-    // Mixed combo: some targets lack vision — describe so the combo still answers
-    if (hasVisionCapableStep) return "process";
+    // Mixed combo: at least one target reads images natively. Send the original
+    // image through instead of spending an extra VLM describe call: the combo
+    // resolver drops text-only members from image requests
+    // (`filterTargetsByRequestCompatibility`), so the image reaches a model that
+    // can actually use it. Describing here produced "I can't see the image"
+    // answers from the vision member plus a wasted bridge call.
+    if (hasVisionCapableStep) return "skip";
     // Combo exists but NO target can handle images: equivalent to a text-only
     // model, so the whole request may be rerouted to a vision-capable model.
     return "no-vision";

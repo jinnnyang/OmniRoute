@@ -347,6 +347,23 @@ export const EMBEDDING_PROVIDERS: Record<string, EmbeddingProvider> = {
     ],
   },
 
+  // SiliconFlow (硅基流动) — OpenAI-compatible /v1/embeddings. Its /v1/models
+  // response omits the embedding catalog, so ids are curated from the provider's
+  // docs (verified live 2026-12-06: BAAI/bge-m3 returns 1024 dimensions).
+  siliconflow: {
+    id: "siliconflow",
+    baseUrl: "https://api.siliconflow.cn/v1/embeddings",
+    authType: "apikey",
+    authHeader: "bearer",
+    models: [
+      { id: "BAAI/bge-m3", name: "BGE-M3", dimensions: 1024 },
+      { id: "Qwen/Qwen3-Embedding-8B", name: "Qwen3 Embedding 8B", dimensions: 4096 },
+      { id: "Qwen/Qwen3-Embedding-4B", name: "Qwen3 Embedding 4B", dimensions: 2560 },
+      { id: "Qwen/Qwen3-Embedding-0.6B", name: "Qwen3 Embedding 0.6B", dimensions: 1024 },
+      { id: "BAAI/bge-large-zh-v1.5", name: "BGE Large ZH v1.5", dimensions: 1024 },
+    ],
+  },
+
   // #6976 — OpenRouter serves embeddings via a dedicated OpenAI-compatible
   // /api/v1/embeddings endpoint (omitted from /v1/models, so this catalog is
   // curated rather than live-discovered). Ids verified against the API

@@ -1,6 +1,7 @@
 // Pure model-permission matching. Runtime settings and storage are resolved by callers.
 
 import { getProviderByAlias, resolveProviderId } from "@/shared/constants/providers";
+import { PROVIDER_ID_TO_ALIAS } from "@/shared/constants/models";
 
 export const CLAUDE_CODE_PROVIDER_PREFIXES = new Set(["cc", "claude"]);
 
@@ -23,6 +24,24 @@ export function addModelCandidate(candidates: Set<string>, modelId: string): voi
 }
 
 /**
+ * Every other prefix the same provider answers to, read from the static registry
+ * map (id → alias). The runtime resolvers only know providers that have already
+ * loaded a connection or catalog entry, so a permission check that runs earlier
+ * (a cold start, a unit test, a key restricted before any provider is used) sees
+ * `cx` and `codex` as unrelated strings and denies a model the operator allowed.
+ */
+export function providerPrefixEquivalents(providerOrAlias: string): string[] {
+  const equivalents = new Set<string>();
+  const alias = PROVIDER_ID_TO_ALIAS[providerOrAlias];
+  if (typeof alias === "string" && alias) equivalents.add(alias);
+  for (const [providerId, providerAlias] of Object.entries(PROVIDER_ID_TO_ALIAS)) {
+    if (providerAlias === providerOrAlias) equivalents.add(providerId);
+  }
+  equivalents.delete(providerOrAlias);
+  return Array.from(equivalents);
+}
+
+/**
  * Expand provider-scoped model ids with canonical provider id + public alias forms
  * (e.g. codex/gpt-5.6-terra ↔ cx/gpt-5.6-terra) so API-key allow/block patterns match
  * dashboard restrictions regardless of which prefix the client sends.
@@ -35,6 +54,9 @@ export function addProviderAliasScopedCandidates(
   getProviderAlias: (providerId: string) => string
 ): void {
   if (!providerScopedModel) return;
+  for (const equivalent of providerPrefixEquivalents(providerOrAlias)) {
+    addModelCandidate(candidates, `${equivalent}/${providerScopedModel}`);
+  }
   const canonicalId = resolveProviderId(providerOrAlias);
   const alias = getProviderAlias(canonicalId);
   if (canonicalId !== providerOrAlias) {

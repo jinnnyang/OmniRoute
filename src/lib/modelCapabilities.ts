@@ -619,6 +619,28 @@ function isKnownTextOnlyDespiteSync(modelId: string | null | undefined): boolean
   return KNOWN_TEXT_ONLY_DESPITE_SYNC.some((pattern) => pattern.test(id));
 }
 
+/**
+ * Models this deployment serves as vision-capable even though the synced catalog
+ * cannot prove it. `bai` is a passthrough provider (`passthroughModels: true`),
+ * so its registry ships no model list and the synced catalog has no attachment
+ * flag to read; without an allow-list the guardrail rejects image turns for
+ * models that answer them natively.
+ *
+ * Verified live against the routed upstream: each model reads a test image and
+ * answers the digits. Keep this list scoped to `bai/` so the same model id on a
+ * different provider is unaffected.
+ */
+const KNOWN_VISION_CAPABLE_DESPITE_SYNC: readonly RegExp[] = [
+  /^bai\/claude-(?:sonnet-5\.5|opus-5\.5|haiku-5\.5)$/i,
+  /^bai\/gemini-3\.5-flash$/i,
+];
+
+function isKnownVisionCapableDespiteSync(modelId: string | null | undefined): boolean {
+  if (!modelId) return false;
+  const id = String(modelId);
+  return KNOWN_VISION_CAPABLE_DESPITE_SYNC.some((pattern) => pattern.test(id));
+}
+
 /** True when a modality list declares image and/or video input/output. */
 function modalitiesDeclareVision(modalities: readonly string[]): boolean {
   return modalities.some((entry) => {
@@ -663,7 +685,12 @@ function resolveVisionCapability(
     return capabilityVisionOverride;
   }
 
-  // Hard override FIRST: a wrong synced `attachment:true` (or image modality) must not
+  // Operator-verified vision models on passthrough providers: the synced catalog
+  // carries no attachment flag for them at all, so the allow-list must sit ahead
+  // of every catalog-derived branch.
+  if (isKnownVisionCapableDespiteSync(modelId)) return true;
+
+  // Hard override next: a wrong synced `attachment:true` (or image modality) must not
   // win for models the vendor documents as text-only. Beats every branch below so an
   // image request can never be routed to a blind model (#4071).
   if (isKnownTextOnlyDespiteSync(modelId)) return false;
