@@ -965,6 +965,32 @@ export const IMAGE_PROVIDERS: Record<string, ImageProviderConfig> = {
     supportedSizes: ["1024x1024", "2048x2048"],
   },
   aihorde: AI_HORDE_IMAGE_PROVIDER,
+  // Volcengine Agent Plan 视觉模型（图片生成）。端点 /api/plan/v3/images/generations 为
+  // OpenAI 兼容形态，但图生图输入用 `image` 字段（单图字符串/多图数组）而非 image_url，
+  // 且带火山专属 output_format/watermark 控制，故用专属 volcengine-image format
+  // （见 imageGeneration.ts 的 handleVolcengineImageGeneration）。凭据复用
+  // volcengine-agent chat 连接（Agent Plan 专属 API Key）。
+  "volcengine-agent": {
+    id: "volcengine-agent",
+    baseUrl: "https://ark.cn-beijing.volces.com/api/plan/v3/images/generations",
+    authType: "apikey",
+    authHeader: "bearer",
+    format: "volcengine-image",
+    models: [
+      {
+        id: "doubao-seedream-5.0-pro",
+        name: "Seedream 5.0 Pro (Agent Plan)",
+        inputModalities: ["text", "image"],
+      },
+      {
+        id: "doubao-seedream-5.0-lite",
+        name: "Seedream 5.0 Lite (Agent Plan)",
+        inputModalities: ["text", "image"],
+        description: "官方标注即将下线",
+      },
+    ],
+    supportedSizes: ["2K", "3K", "4K"],
+  },
 
   // Keep UC after every existing image provider because parseImageModel() resolves
   // bare duplicate ids by first match. Explicit `uc/` routes remain available while
