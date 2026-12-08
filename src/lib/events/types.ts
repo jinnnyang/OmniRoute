@@ -145,8 +145,8 @@ export interface CompressionCompletedPayload {
 /**
  * Mid-pipeline per-engine progress for a stacked compression run (F3.3). Emitted once per
  * engine as it completes, before the final `compression.completed`. The studio accumulates
- * these into a live in-flight run so engines appear as they finish (meaningful for slow async
- * engines like LLMLingua); for sub-ms sync engines they arrive as a burst.
+ * these into a live in-flight run so engines appear as they finish; for sub-ms sync engines
+ * they arrive as a burst.
  */
 export interface CompressionStepPayload {
   requestId: string;

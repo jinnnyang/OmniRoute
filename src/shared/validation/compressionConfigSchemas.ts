@@ -148,8 +148,6 @@ export const ultraConfigSchema = z
     enabled: z.boolean().optional(),
     compressionRate: z.number().min(0).max(1).optional(),
     minScoreThreshold: z.number().min(0).max(1).optional(),
-    slmFallbackToAggressive: z.boolean().optional(),
-    modelPath: z.string().trim().min(1).optional(),
     maxTokensPerMessage: z.number().int().min(0).max(32768).optional(),
     preserveSystemPrompt: z.boolean().optional(),
   })
@@ -183,7 +181,7 @@ export const ccrConfigSchema = z
 
 const noConfigSchema = z.object({}).strict();
 
-// Structural engines (session-dedup / ccr / headroom / relevance / llmlingua) do not
+// Structural engines (session-dedup / ccr / headroom / relevance / lean-ctx) do not
 // expose a fixed intensity enum in ENGINE_CATALOG — accept optional free-form intensity
 // and a loose config bag so GET→PUT round-trips of stackedPipeline succeed (#6747).
 const structuralStepConfigSchema = z.record(z.string(), z.unknown()).optional();
@@ -193,7 +191,7 @@ const structuralStepConfigSchema = z.record(z.string(), z.unknown()).optional();
  * PUT /api/context/combos/[id]. MUST accept every engine id in ENGINE_CATALOG /
  * GET /api/compression/engines and every engine the DB normalizer keeps
  * (src/lib/db/compression.ts STACKED_PIPELINE_ENGINE_IDS). Issue #6747: a 5-engine
- * discriminator rejected session-dedup/ccr/headroom/relevance/llmlingua on write even
+ * discriminator rejected session-dedup/ccr/headroom/relevance/lean-ctx on write even
  * though GET returned them.
  */
 export const stackedPipelineStepSchema = z.discriminatedUnion("engine", [
@@ -270,13 +268,6 @@ export const stackedPipelineStepSchema = z.discriminatedUnion("engine", [
     .strict(),
   z
     .object({
-      engine: z.literal("llmlingua"),
-      intensity: z.string().optional(),
-      config: structuralStepConfigSchema,
-    })
-    .strict(),
-  z
-    .object({
       engine: z.literal("lean-ctx"),
       intensity: z.string().optional(),
       config: structuralStepConfigSchema,
@@ -313,7 +304,6 @@ export const STACKED_PIPELINE_ENGINE_INTENSITIES: Record<string, readonly string
   relevance: [],
   caveman: ["lite", "full", "ultra"],
   aggressive: ["standard", "ultra"],
-  llmlingua: [],
   "lean-ctx": [],
   omniglyph: [],
   ultra: ["ultra"],
@@ -403,8 +393,7 @@ export const compressionSettingsUpdateSchema = z
     engines: z.record(z.string(), engineToggleSchema).optional(),
     enginesExplicit: z.boolean().optional(),
     activeComboId: z.string().nullable().optional(),
-    ultraEngine: z.enum(["heuristic", "slm"]).optional(),
-    ultraSlmPrewarm: z.boolean().optional(),
+    ultraEngine: z.literal("heuristic").optional(),
     // #8034 — per-model/endpoint compression exclusion patterns. Bounded length/size so a
     // pathological PUT body can't blow up the per-request matcher; normalizeCompressionExclusions
     // (open-sse/services/compression/exclusions.ts) is the authoritative post-read normalizer.

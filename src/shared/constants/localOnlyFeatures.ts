@@ -24,7 +24,6 @@ export const LOCAL_ONLY_DASHBOARD_PATHS = [
   "/api/services/bifrost/status",
   "/api/services/dario/status",
   "/api/services/openwa/status",
-  "/api/services/llmlingua/status",
   "/api/services/opencode-server/status",
   "/api/services/singbox/status",
 ] as const;

@@ -104,7 +104,6 @@ const BREADCRUMB_LABEL_KEYS: Readonly<Record<string, string>> = {
   ccr: "ccr",
   headroom: "headroom",
   lite: "lite",
-  llmlingua: "llmlingua",
   omniglyph: "omniglyph",
   rtk: "rtk",
   "session-dedup": "sessionDedup",

@@ -54,14 +54,6 @@ function EngineOptions({
             onChange={() => onToggleActive(engine)}
           />
         ))}
-        <Checkbox
-          disabled
-          label={
-            <>
-              llmlingua <span className="text-3xs">({t("requiresOnnx")})</span>
-            </>
-          }
-        />
       </CheckboxGroup>
     </div>
   );

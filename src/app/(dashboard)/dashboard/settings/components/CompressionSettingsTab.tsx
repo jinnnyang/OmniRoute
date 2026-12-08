@@ -4,7 +4,6 @@ import { useState, useEffect, useRef } from "react";
 import { Card, Button } from "@/shared/components";
 // Direct adapter imports (not the barrel): the tab's tests stub the barrel with Card/Button only.
 import Icon from "@/shared/components/Icon";
-import Input from "@/shared/components/Input";
 import Select from "@/shared/components/Select";
 import Textarea from "@/shared/components/Textarea";
 import Toggle from "@/shared/components/Toggle";
@@ -69,8 +68,6 @@ interface UltraConfig {
   enabled: boolean;
   compressionRate: number;
   minScoreThreshold: number;
-  slmFallbackToAggressive: boolean;
-  modelPath?: string;
   maxTokensPerMessage: number;
 }
 
@@ -224,7 +221,6 @@ export default function CompressionSettingsTab() {
       enabled: false,
       compressionRate: 0.5,
       minScoreThreshold: 0.3,
-      slmFallbackToAggressive: true,
       maxTokensPerMessage: 0,
     },
   });
@@ -752,33 +748,6 @@ export default function CompressionSettingsTab() {
                 onSave={(value) => save({ ultra: { maxTokensPerMessage: value } })}
               />
             </div>
-
-            <Toggle
-              label={t("compressionUltraSlmFallback")}
-              checked={config.ultra.slmFallbackToAggressive}
-              onChange={() =>
-                save({
-                  ultra: {
-                    slmFallbackToAggressive: !config.ultra!.slmFallbackToAggressive,
-                  },
-                })
-              }
-            />
-
-            <Input
-              label={t("compressionUltraModelPath")}
-              type="text"
-              value={config.ultra.modelPath ?? ""}
-              onChange={(e) =>
-                save({
-                  ultra: {
-                    modelPath: e.target.value.trim() || undefined,
-                  },
-                })
-              }
-              placeholder="/path/to/model.onnx"
-              mono
-            />
           </div>
         )}
       </div>

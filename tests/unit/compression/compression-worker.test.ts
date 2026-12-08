@@ -62,30 +62,15 @@ function comparable<T extends { stats: { durationMs?: number; timestamp: number 
 after(() => closeCompressionWorkerPoolForTests());
 
 describe("compression worker eligibility", () => {
-  it("accepts standard, rtk, heuristic ultra, and approved rtk+caveman stacks", () => {
+  it("accepts standard, rtk, ultra, and approved rtk+caveman stacks", () => {
     assert.equal(isCompressionWorkerEligible(body, "standard", { config }), true);
     assert.equal(isCompressionWorkerEligible(body, "rtk", { config }), true);
     assert.equal(isCompressionWorkerEligible(body, "stacked", { config }), true);
     assert.equal(isCompressionWorkerEligible(body, "ultra", { config }), true);
-    assert.equal(
-      isCompressionWorkerEligible(body, "ultra", {
-        config: { ...config, ultraEngine: "slm" } as CompressionConfig,
-      }),
-      false
-    );
-    assert.equal(
-      isCompressionWorkerEligible(body, "ultra", {
-        config: {
-          ...config,
-          ultra: { ...(config.ultra ?? {}), modelPath: "/tmp/model.onnx" },
-        } as CompressionConfig,
-      }),
-      false
-    );
     for (const mode of ["off", "lite", "aggressive", "omniglyph"] as const) {
       assert.equal(isCompressionWorkerEligible(body, mode, { config }), false);
     }
-    for (const engine of ["llmlingua", "omniglyph", "ccr", "session-dedup", "ultra"]) {
+    for (const engine of ["omniglyph", "ccr", "session-dedup", "ultra"]) {
       assert.equal(
         isCompressionWorkerEligible(body, "stacked", {
           config: { ...config, stackedPipeline: [{ engine }] } as CompressionConfig,

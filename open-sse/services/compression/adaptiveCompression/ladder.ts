@@ -2,9 +2,8 @@ import type { LadderStage } from "./types.ts";
 
 /**
  * Default escalation ladder (design D-C2): cheapest/most-lossless → most aggressive.
- * Ordered by the engine catalog's stackPriority. `ccr` and `llmlingua` are intentionally
- * excluded from the AUTOMATIC ladder (ccr = retrieval markers, llmlingua = optional ONNX
- * SLM tier wired through `ultra`); an operator can still add them via ladderOverride.
+ * Ordered by the engine catalog's stackPriority. `ccr` is intentionally excluded from the
+ * AUTOMATIC ladder (retrieval markers); an operator can still add it via ladderOverride.
  */
 export const DEFAULT_LADDER: LadderStage[] = [
   { engine: "session-dedup" }, // lossless cross-turn dedup (catalog pri 3)
@@ -23,7 +22,7 @@ export const DEFAULT_LADDER: LadderStage[] = [
  *
  * Rescaled ×10 vs the original 7-entry scale (#6533) to make room for the novel catalog
  * engines that ship in `open-sse/services/compression/engines/index.ts` but are not part
- * of DEFAULT_LADDER: `ccr` and `llmlingua` are intentionally excluded from the AUTOMATIC
+ * of DEFAULT_LADDER: `ccr` is intentionally excluded from the AUTOMATIC
  * ladder (see DEFAULT_LADDER doc comment) yet must still rank correctly when an operator
  * adds them via `ladderOverride` — same for `ionizer`, `relevance`, `llm`, `read-lifecycle`,
  * and `codex-responses`. Placement follows each engine's documented `stackPriority` in
@@ -46,8 +45,7 @@ const AGGRESSIVENESS: Record<string, number> = {
   standard: 50, // mode-name alias for caveman
   stacked: 50, // a derived/stacked base plan sits at the prose tier; floor escalates past it
   aggressive: 60,
-  llmlingua: 65, // stackPriority 35 — semantic pruning (ONNX), after aggressive, before ultra/llm
-  "lean-ctx": 66, // stackPriority 36 — optional local sidecar, after llmlingua, before llm
+  "lean-ctx": 66, // stackPriority 36 — optional local sidecar, after aggressive, before llm
   llm: 68, // stackPriority 38 — full LLM-tier compressor, opt-in default-off
   ultra: 70,
   omniglyph: 80, // stackPriority 90 — context-as-image (lossy render), runs after every text engine
@@ -75,9 +73,8 @@ const REDUCTION_FACTOR: Record<string, number> = {
   caveman: 0.7,
   standard: 0.7,
   aggressive: 0.55,
-  llmlingua: 0.5, // semantic pruning (ONNX)
   "lean-ctx": 0.48, // optional sidecar; tool-output heavy, kept conservative for the estimator
-  llm: 0.45, // full LLM-tier compressor, stronger than llmlingua
+  llm: 0.45, // full LLM-tier compressor, stronger than lean-ctx
   ultra: 0.4,
   omniglyph: 0.35, // measured 0.23-0.33 on converted blocks (254->84 tokens); 0.35 stays conservative
 };
