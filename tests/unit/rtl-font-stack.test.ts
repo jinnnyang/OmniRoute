@@ -145,7 +145,10 @@ test("no other stylesheet or source file can pull Vazirmatn into an LTR page", (
       const rel = path.join(dir, entry.name);
       if (entry.isDirectory()) {
         if (entry.name !== "node_modules") walk(rel);
-      } else if (/\.(css|scss|tsx?|jsx?|mjs)$/.test(entry.name) && rel !== "src/app/globals.css") {
+      } else if (
+        /\.(css|scss|tsx?|jsx?|mjs)$/.test(entry.name) &&
+        rel !== path.join("src", "app", "globals.css")
+      ) {
         if (/vazirmatn/i.test(read(rel))) offenders.push(rel);
       }
     }
@@ -174,7 +177,9 @@ test("the imported @fontsource files only declare faces, with the Arabic face ra
 
 test("dir=rtl is only emitted for the RTL locales", () => {
   const i18n = JSON.parse(read("config/i18n.json")) as { rtl: string[] };
-  assert.deepEqual([...i18n.rtl].sort(), ["ar", "fa", "he", "ur"]);
+  // This fork ships en + zh-CN only, so no locale declares an RTL script. The stack below stays
+  // wired for the day an RTL locale comes back; the list must still match config/i18n.json.
+  assert.deepEqual([...i18n.rtl].sort(), []);
   const layout = read("src/app/layout.tsx");
   assert.match(layout, /const isRtl = RTL_LOCALES\.includes\(/);
   assert.match(layout, /dir=\{isRtl \? "rtl" : "ltr"\}/);

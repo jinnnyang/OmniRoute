@@ -89,30 +89,3 @@ test("#12561 all canonical locales define the 7 usage.kilo* keys without untrans
     });
   }
 });
-
-test("#12561 pt.json defines featureFlagOmnirouteDisableThinkingLevelVariantsDescription", () => {
-  const ptPath = path.join(MESSAGES_DIR, "pt.json");
-  assert.ok(fs.existsSync(ptPath), `Catalog file missing: ${ptPath}`);
-
-  const pt = readCatalog(ptPath, "pt.json");
-  assert.ok(
-    pt && typeof pt === "object" && !Array.isArray(pt),
-    "pt.json must be a valid object"
-  );
-  const ptObj = pt as Record<string, unknown>;
-
-  const key = "featureFlagOmnirouteDisableThinkingLevelVariantsDescription";
-  assert.ok(key in ptObj, `pt.json missing ${key}`);
-  const rawVal = ptObj[key];
-  assert.equal(
-    typeof rawVal,
-    "string",
-    `pt.json ${key} must be a string, got ${typeof rawVal}`
-  );
-  const val = rawVal as string;
-  assert.ok(val.trim().length > 0, `pt.json has empty ${key}`);
-  assert.ok(
-    !val.trim().startsWith(UNTRANSLATED_SENTINEL),
-    `pt.json has untranslated sentinel for ${key}: ${val}`
-  );
-});

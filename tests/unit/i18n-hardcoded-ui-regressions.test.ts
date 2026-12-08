@@ -41,20 +41,10 @@ const residualKeys = [
 ];
 
 test("hardcoded UI residual keys exist in required catalogs", () => {
-  for (const locale of ["en", "fr", "vi", "pt-BR"]) {
+  for (const locale of ["en", "zh-CN"]) {
     const messages = readMessages(locale);
     for (const key of residualKeys) {
       assert.equal(typeof getMessage(messages, key), "string", `${locale}.${key} must exist`);
-    }
-  }
-});
-
-test("French and Vietnamese residual translations are complete", () => {
-  for (const locale of ["fr", "vi"]) {
-    const messages = readMessages(locale);
-    for (const key of residualKeys) {
-      const value = getMessage(messages, key) as string;
-      assert.ok(!value.startsWith("__MISSING__:"), `${locale}.${key} must be translated`);
     }
   }
 });
