@@ -8,7 +8,6 @@ import {
 } from "@/lib/db/models";
 import type { VertexModelMetadataProvenance } from "@/lib/providerModels/vertexModelMetadata";
 import { CANONICAL_EFFORT_VALUES } from "@/shared/reasoning/effortStandardization";
-import { isObsoleteKiroModelAlias } from "@omniroute/open-sse/services/kiroModels.ts";
 import { filterSelectableModels } from "@omniroute/open-sse/services/modelLifecycle.ts";
 import { getEmbeddingProvider } from "@omniroute/open-sse/config/embeddingRegistry.ts";
 import { isCompatibleFreeImportProvider } from "@/shared/utils/freeModels";
@@ -814,10 +813,7 @@ export async function getCachedDiscoveredModels(
   providerId: string,
   connectionId: string
 ): Promise<SyncedAvailableModel[]> {
-  const models = await getSyncedAvailableModelsForConnection(providerId, connectionId);
-  return providerId === "kiro"
-    ? models.filter((model) => !isObsoleteKiroModelAlias(model.id))
-    : models;
+  return getSyncedAvailableModelsForConnection(providerId, connectionId);
 }
 
 export function prepareDiscoveredModels(providerId: string, models: unknown) {

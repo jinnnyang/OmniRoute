@@ -40,7 +40,6 @@ const providersDb = await import("../../src/lib/db/providers.ts");
 const apiKeysDb = await import("../../src/lib/db/apiKeys.ts");
 const settingsDb = await import("../../src/lib/db/settings.ts");
 const v1ModelsCatalog = await import("../../src/app/api/v1/models/catalog.ts");
-const { aiHordeImageCatalog } = await import("../../open-sse/services/aihordeImageCatalog.ts");
 const { isCatalogModelAllowedForKey } =
   await import("../../src/app/api/v1/models/catalogKeyFilter.ts");
 
@@ -54,9 +53,6 @@ async function resetStorage() {
 
 test.beforeEach(async (t) => {
   await resetStorage();
-  // Claude key permissions do not depend on live anonymous image-worker discovery.
-  // The test context restores this mock after each test.
-  t.mock.method(aiHordeImageCatalog, "ensureFresh", async () => {});
 });
 
 test.after(() => {

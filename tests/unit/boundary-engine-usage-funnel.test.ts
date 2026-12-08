@@ -8,7 +8,6 @@ import { readFileSync } from "node:fs";
 // saveCallLog from it instead of each importing @/lib/usageDb, so they add no edge of their own.
 
 const VIA_IMAGE_RESULT: Array<[file: string, specifier: string]> = [
-  ["open-sse/handlers/imageGeneration/providers/aihorde.ts", "../../imageResult.ts"],
   ["open-sse/handlers/imageGeneration/providers/cloudflareAi.ts", "../../imageResult.ts"],
   ["open-sse/handlers/imageGeneration/providers/comfyUI.ts", "../../imageResult.ts"],
   ["open-sse/handlers/imageGeneration/providers/haiper.ts", "../../imageResult.ts"],

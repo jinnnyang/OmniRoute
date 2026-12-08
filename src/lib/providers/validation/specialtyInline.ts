@@ -5,17 +5,11 @@
 // construction + dispatch — these are just the leaf validator bodies.
 import { sanitizeErrorMessage } from "@omniroute/open-sse/utils/errorSanitization.ts";
 import { validateQoderCliPat } from "@omniroute/open-sse/services/qoderCli.ts";
-import {
-  resolveKiroApiKeyRegion,
-  resolveKiroRuntimeRegion,
-} from "@omniroute/open-sse/services/kiroRegion.ts";
-import { KiroService } from "@/lib/oauth/services/kiro";
 import { resolveNvidiaValidationModel } from "@/lib/providers/nvidiaValidationModel";
 import { normalizeBaseUrl } from "./urlHelpers";
 import { resolveXiaomiTokenPlanBaseUrl } from "@/shared/constants/xiaomiTokenPlanRegions";
 import { buildBearerHeaders, directHttpsRequest } from "./headers";
 import { toValidationErrorResult, validationRead, validationWrite } from "./transport";
-import { validateKiroApiKeyRuntimeProbe } from "./kiro";
 
 export async function validateV0VercelProvider({ apiKey, providerSpecificData, isLocal }: any) {
   try {
@@ -151,28 +145,6 @@ export async function validateQoderProvider({
     return { valid: true, error: null };
   } catch (err: unknown) {
     return toValidationErrorResult(err);
-  }
-}
-
-export async function validateKiroProvider({ apiKey, providerSpecificData }: any) {
-  try {
-    // Validate in the exact region the executor will route this connection to.
-    const region = resolveKiroApiKeyRegion(resolveKiroRuntimeRegion(providerSpecificData));
-    const credential = await new KiroService().validateApiKey(apiKey, region);
-    if (!credential.profileArn) {
-      return await validateKiroApiKeyRuntimeProbe({
-        apiKey: credential.accessToken,
-        region: credential.region,
-        profileArn: providerSpecificData?.profileArn,
-      });
-    }
-    return {
-      valid: true,
-      error: null,
-      method: "kiro_list_available_profiles",
-    };
-  } catch (error: any) {
-    return toValidationErrorResult(error);
   }
 }
 

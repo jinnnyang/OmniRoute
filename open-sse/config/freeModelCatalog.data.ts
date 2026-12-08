@@ -647,14 +647,6 @@ export const FREE_MODEL_BUDGETS: FreeModelBudget[] = [
   { provider: "navy", modelId: "deepseek-v4-flash", displayName: "DeepSeek V4 Flash", monthlyTokens: 0, creditTokens: 0, freeType: "recurring-daily", poolKey: "navy-free", tos: "caution", gates: ["discord"] },
   { provider: "navy", modelId: "deepseek-chat", displayName: "DeepSeek Chat", monthlyTokens: 0, creditTokens: 0, freeType: "recurring-daily", poolKey: "navy-free", tos: "caution", gates: ["discord"] },
   { provider: "navy", modelId: "mistral-small-latest", displayName: "Mistral Small", monthlyTokens: 0, creditTokens: 0, freeType: "recurring-daily", poolKey: "navy-free", tos: "caution", gates: ["discord"] },
-  // evidence: api-public https://oai.aihorde.net/v1/models (2026-12-02)
-  // The current volunteer worker feed replaces the three formerly listed IDs.
-  { provider: "aihorde", modelId: "aphrodite/TheDrummer/Cydonia-24B-v4.3", displayName: "Cydonia 24B (AI Horde)", monthlyTokens: 0, creditTokens: 0, freeType: "discontinued", poolKey: "aihorde-anon", tos: "ok" },
-  { provider: "aihorde", modelId: "aphrodite/TheDrummer/Skyfall-31B-v4.2", displayName: "Skyfall 31B (AI Horde)", monthlyTokens: 0, creditTokens: 0, freeType: "discontinued", poolKey: "aihorde-anon", tos: "ok" },
-  { provider: "aihorde", modelId: "google/gemma-4-31b", displayName: "Gemma 4 31B (AI Horde)", monthlyTokens: 0, creditTokens: 0, freeType: "discontinued", poolKey: "aihorde-anon", tos: "ok" },
-  { provider: "aihorde", modelId: "koboldcpp/Apertus-v1.5-8B", displayName: "Apertus v1.5 8B (AI Horde)", monthlyTokens: 0, creditTokens: 0, freeType: "keyless", poolKey: "aihorde-anon", tos: "ok" },
-  { provider: "aihorde", modelId: "koboldcpp/Llama-3.2-3B-Instruct-Q4_K_M", displayName: "Llama 3.2 3B Instruct (AI Horde)", monthlyTokens: 0, creditTokens: 0, freeType: "keyless", poolKey: "aihorde-anon", tos: "ok" },
-  { provider: "aihorde", modelId: "Qwen/Qwen3.8-Flash-Next", displayName: "Qwen3.8 Flash Next (AI Horde)", monthlyTokens: 0, creditTokens: 0, freeType: "keyless", poolKey: "aihorde-anon", tos: "ok" },
   // evidence: public-page https://ainative.studio/pricing (2026-11-23) — "Start the Hobbyist plan — 3-day trial,
   // then $5/mo". Retired on 2026-11-23 (uncapped, so no ledger row).
   { provider: "ainative", modelId: "qwen3-235b-cerebras", displayName: "Qwen3 235B (Cerebras)", monthlyTokens: 0, creditTokens: 0, freeType: "discontinued", poolKey: "ainative-free", tos: "caution" },

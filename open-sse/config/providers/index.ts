@@ -170,7 +170,6 @@ import { arceeAiProvider } from "./registry/arcee-ai/index.ts";
 import { deepinfraProvider } from "./registry/deepinfra/index.ts";
 import { agyProvider } from "./registry/agy/index.ts";
 import { agnesProvider } from "./registry/agnes/index.ts";
-import { aihordeProvider } from "./registry/aihorde/index.ts";
 import { ainativeProvider } from "./registry/ainative/index.ts";
 import { aionProvider } from "./registry/aion/index.ts";
 import { udioProvider } from "./registry/udio/index.ts";
@@ -482,7 +481,6 @@ export const REGISTRY: Record<string, RegistryEntry> = {
   agy: agyProvider,
   agnes: agnesProvider,
   "agnes-cn": agnes_cnProvider,
-  aihorde: aihordeProvider,
   ainative: ainativeProvider,
   aion: aionProvider,
   udio: udioProvider,

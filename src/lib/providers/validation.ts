@@ -117,7 +117,6 @@ import {
   bytezValidationResultFromStatus,
   validateBytezProvider,
 } from "./validation/webCookie";
-import { validateAiHordeProvider } from "./validation/aihorde";
 import { validateDifyProvider } from "./validation/dify";
 import { validateZyloApiProvider } from "./validation/zylo";
 import { validateDotHooshProvider } from "./validation/dothoosh";
@@ -134,7 +133,6 @@ import {
   validateAuggieProvider,
   validateCursorApiProvider,
   validateQoderProvider,
-  validateKiroProvider,
   validateGitlabProvider,
   validateVertexProvider,
   validateVertexPartnerProvider,
@@ -157,8 +155,8 @@ export { isRetryableProxyTarget, isSecurityBlockError } from "./validation/trans
 // the web-cookie fallback suites) — re-export to preserve the historical public surface.
 export { validateWebCookieProvider, bytezValidationResultFromStatus };
 
-// validateWebCookieProvider, bytezValidationResultFromStatus, validateBytezProvider, and
-// validateKiroApiKeyRuntimeProbe now live in ./validation/webCookie and ./validation/kiro.
+// validateWebCookieProvider, bytezValidationResultFromStatus, and validateBytezProvider now
+// live in ./validation/webCookie.
 // They are re-exported above to preserve the historical public surface.
 
 export async function validateFreebuffProvider({ apiKey }: { apiKey: string }) {
@@ -287,14 +285,12 @@ export async function validateProviderApiKey({
       validateDevinCloudAgentProvider({ apiKey, allowLocalSpawn }),
     auggie: validateAuggieProvider,
     "cursor-api": validateCursorApiProvider,
-    aihorde: validateAiHordeProvider,
     // #10522: registered under both the canonical id and the short alias — Firefly
     // connections are commonly stored as "firefly" (same prefix as firefly/<model>
     // routing ids), not the canonical "adobe-firefly" WEB_COOKIE_PROVIDERS key.
     "adobe-firefly": validateAdobeFireflyProvider,
     firefly: validateAdobeFireflyProvider,
     qoder: validateQoderProvider,
-    kiro: validateKiroProvider,
     freebuff: validateFreebuffProvider,
     "command-code": validateCommandCodeProvider,
     huggingface: validateHuggingFaceProvider,

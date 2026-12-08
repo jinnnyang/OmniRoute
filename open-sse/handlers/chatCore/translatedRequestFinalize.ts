@@ -3,7 +3,7 @@
  * design after #15709).
  *
  * Extracted byte-identically from handleChatCore, right after translation: capture the request
- * tool metadata, apply the OpenRouter / Kiro / Claude tool-schema dispatch fixes, resolve the response
+ * tool metadata, apply the OpenRouter / Claude tool-schema dispatch fixes, resolve the response
  * tool-name map, strip the translator side channels, set the upstream model id, apply the
  * Responses `previous_response_id` policy and the Codex effort-suffix guard. Mutates the
  * translated body in place where the inline block did, and returns the (possibly rebound) body
@@ -12,7 +12,6 @@
 
 import { aliasMuseToolNames } from "../../executors/museToolNameAliases.ts";
 import { applyResponsesPreviousResponseIdPolicy } from "../../utils/responsesStatePolicy.ts";
-import { sanitizeKiroTools } from "../../utils/kiroSanitizer.ts";
 import { FORMATS } from "../../translator/formats.ts";
 import { enforceResponsesToolHistory } from "../../translator/helpers/responsesToolHistory.ts";
 import { normalizeClaudeToolsForDispatch } from "./claudeToolDefaults.ts";
@@ -27,13 +26,6 @@ import {
 
 type LoggerLike =
   { debug?: (...args: unknown[]) => void; warn?: (...args: unknown[]) => void } | null | undefined;
-
-/** The Kiro wire shape the tool-schema sanitizer reaches into. */
-type KiroToolCarrier = {
-  conversationState: {
-    currentMessage: { userInputMessage: { userInputMessageContext: { tools?: unknown } } };
-  };
-};
 
 /** Finalize provider metadata and continuation policy; strict mode rejects invalid tool history. */
 export function finalizeTranslatedRequest({
@@ -90,30 +82,6 @@ export function finalizeTranslatedRequest({
   // DeepSeek 400s on a repeated tool name (any endpoint); keep the first definition.
   if (Array.isArray(translatedBody?.tools)) {
     translatedBody.tools = dedupeDeepSeekTools(translatedBody.tools, effectiveModel);
-  }
-
-  // Kiro: sanitize tool schemas before dispatch. Kiro returns 400 "Improperly
-  // formed request" for unsupported JSON-Schema keywords (anyOf/$ref/if-then,
-  // etc.) and tool names >64 chars. Strip those keys and hash-truncate long
-  // names; merge the truncated→original nameMap into the existing
-  // `_toolNameMap` so kiro-to-openai maps streamed tool-call names back (#1375).
-  if (targetFormat === FORMATS.KIRO) {
-    const kiroBody = translatedBody as unknown as KiroToolCarrier;
-    const kiroTools =
-      kiroBody?.conversationState?.currentMessage?.userInputMessage?.userInputMessageContext?.tools;
-    if (kiroTools) {
-      const { tools: sanitizedKiroTools, nameMap: kiroNameMap } = sanitizeKiroTools(kiroTools);
-      kiroBody.conversationState.currentMessage.userInputMessage.userInputMessageContext.tools =
-        sanitizedKiroTools;
-      if (kiroNameMap.size > 0) {
-        const existing =
-          translatedBody._toolNameMap instanceof Map
-            ? (translatedBody._toolNameMap as Map<string, string>)
-            : new Map<string, string>();
-        kiroNameMap.forEach((original, truncated) => existing.set(truncated, original));
-        translatedBody._toolNameMap = existing;
-      }
-    }
   }
 
   // Claude: strict Anthropic-compatible gateways (e.g. MiniMax) reject tool

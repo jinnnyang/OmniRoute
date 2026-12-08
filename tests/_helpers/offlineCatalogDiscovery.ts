@@ -6,8 +6,6 @@ import { unexpectedCatalogNetworkRequests } from "./catalogNetworkGuard13389.ts"
 // application modules. Catalog content regressions do not need anonymous image
 // discovery over the internet. Keep the real catalog timeout and cache behavior.
 const guardedFetch = globalThis.fetch;
-const { aiHordeImageCatalog } = await import("../../open-sse/services/aihordeImageCatalog.ts");
-aiHordeImageCatalog.setFetch(async () => Response.json([]));
 
 // Importing the image transport also installs the proxy fetch interceptor. Restore
 // a controlled boundary after that side effect. These listing tests treat the

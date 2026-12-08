@@ -76,7 +76,6 @@ import { handleAdobeFireflyImageGeneration } from "./imageGeneration/providers/a
 import { handleSyntxImageGeneration } from "./imageGeneration/providers/syntx.ts";
 import * as geminiInline from "./imageGeneration/providers/geminiInline.ts";
 import { handleAlibabaImageGeneration } from "./imageGeneration/providers/alibabaImage.ts";
-import { handleAiHordeImageGeneration } from "./imageGeneration/providers/aihorde.ts";
 import { handleCodexImagesApi } from "./imageGeneration/providers/codexImages.ts";
 import { handleZenmuxImageGeneration } from "./imageGeneration/providers/zenmux.ts";
 import { handleMuseImageGeneration } from "./imageGeneration/providers/museImage.ts";
@@ -622,18 +621,6 @@ export async function handleImageGeneration({
         fetchWithTimeout,
         isTimeoutError: (err) => err instanceof FetchTimeoutError,
       },
-    });
-  }
-
-  if (providerConfig.format === "aihorde") {
-    return handleAiHordeImageGeneration({
-      model,
-      provider,
-      providerConfig,
-      body,
-      credentials,
-      log,
-      signal,
     });
   }
 

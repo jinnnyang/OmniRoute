@@ -29,7 +29,6 @@ const readCache = await import("../../src/lib/db/readCache.ts");
 const catalog = await import("../../src/app/api/v1/models/catalog.ts");
 const modelsRoute = await import("../../src/app/api/v1/models/route.ts");
 const healthRoute = await import("../../src/app/api/health/ping/route.ts");
-const { aiHordeImageCatalog } = await import("../../open-sse/services/aihordeImageCatalog.ts");
 
 type Model = { id: string; root?: string; pricing?: unknown };
 type Observation = {
@@ -65,18 +64,6 @@ async function seedFixture() {
   // Model discovery is an explicit external boundary; proxyFetch can select its
   // own dispatcher, so a global fetch mock alone is insufficient. Socket.connect
   // remains closed as a backstop for every unconfigured transport.
-  aiHordeImageCatalog.setFetch(async (input) => {
-    assert.equal(input, "https://aihorde.net/api/v2/status/models?type=image");
-    hordeFetches++;
-    return Response.json(
-      Array.from({ length: 185 }, (_, i) => ({
-        name: `Synthetic Image ${String(i).padStart(3, "0")}`,
-        type: "image",
-        count: 1,
-      }))
-    );
-  });
-  await aiHordeImageCatalog.ensureFresh();
   await settingsDb.updateSettings({
     requireLogin: true,
     requireAuthForModels: true,
