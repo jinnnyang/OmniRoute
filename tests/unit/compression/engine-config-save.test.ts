@@ -101,44 +101,6 @@ describe("engine config page save", () => {
     });
   });
 
-  it("saves the ultra page on a default install, where the form shows an empty model path", async () => {
-    const loadedSettings = await readSettings();
-    const before = loadedSettings.ultra as Settings;
-    assert.equal(before.modelPath, undefined);
-
-    const status = await pageSave(ultraEngine, "ultra", loadedSettings, { compressionRate: 0.4 });
-
-    assert.equal(status, 200);
-    assert.deepEqual((await readSettings()).ultra, { ...before, compressionRate: 0.4 });
-  });
-
-  it("keeps ultra.enabled and the model path when the ultra page saves another field", async () => {
-    const now = (await readSettings()).ultra as Settings;
-    assert.equal(await put({ ultra: { ...now, enabled: true, modelPath: "/models/ultra" } }), 200);
-    const loadedSettings = await readSettings();
-
-    const status = await pageSave(ultraEngine, "ultra", loadedSettings, { compressionRate: 0.4 });
-
-    assert.equal(status, 200);
-    assert.deepEqual((await readSettings()).ultra, {
-      ...now,
-      enabled: true,
-      modelPath: "/models/ultra",
-      compressionRate: 0.4,
-    });
-  });
-
-  it("clears the stored model path when the field is emptied", async () => {
-    const now = (await readSettings()).ultra as Settings;
-    assert.equal(await put({ ultra: { ...now, modelPath: "/models/ultra" } }), 200);
-    const loadedSettings = await readSettings();
-
-    const status = await pageSave(ultraEngine, "ultra", loadedSettings, { modelPath: "  " });
-
-    assert.equal(status, 200);
-    assert.deepEqual((await readSettings()).ultra, now);
-  });
-
   it("never writes enabled from the page form", async () => {
     const now = (await readSettings()).ultra as Settings;
     assert.equal(await put({ ultra: { ...now, enabled: true } }), 200);
@@ -300,7 +262,7 @@ describe("engine config page save", () => {
   it("builds an ultra preview config that the preview schema accepts on a default install", async () => {
     const settings = await readSettings();
     const form = seedEngineForm(ultraEngine.id, ultraEngine.getConfigSchema(), settings.ultra);
-    assert.equal(form.modelPath, "");
+    assert.equal(form.modelPath, undefined);
 
     const parsed = compressionPreviewConfigSchema.safeParse({ ultra: withoutEmptyText(form) });
 

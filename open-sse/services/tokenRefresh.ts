@@ -66,7 +66,6 @@ import { refreshChatGptToken } from "./tokenRefresh/providers/chatgpt.ts";
 import { refreshCursorToken } from "./tokenRefresh/providers/cursor.ts";
 import { refreshOpenferenceToken } from "./tokenRefresh/providers/openference.ts";
 import { refreshRenderhourToken } from "./tokenRefresh/providers/renderhour.ts";
-import { refreshKiroToken } from "./tokenRefresh/providers/kiro.ts";
 import { qwenworkOrigin, refreshQwenworkToken } from "./qwenwork.ts";
 import { refreshQoderToken } from "./tokenRefresh/providers/qoder.ts";
 import { refreshGitHubToken } from "./tokenRefresh/providers/github.ts";
@@ -85,7 +84,6 @@ export {
   refreshCursorToken,
   refreshOpenferenceToken,
   refreshRenderhourToken,
-  refreshKiroToken,
   refreshQoderToken,
   refreshGitHubToken,
   refreshCopilotToken,
@@ -132,7 +130,6 @@ export const REFRESH_LEAD_MS: Record<string, number> = {
   openai: 5 * 60 * 1000, // same Auth0 backend as codex
   claude: 5 * 60 * 1000, // Anthropic OAuth rotates refresh_tokens (user-reported)
   "gitlab-duo": 5 * 60 * 1000, // GitLab token family revocation on misuse
-  kiro: 5 * 60 * 1000, // AWS SSO OIDC issues one-time-use refresh tokens
   "kimi-coding": 5 * 60 * 1000, // Moonshot rotates per-refresh
   // Google OAuth refresh_tokens are permanent (non-rotating) — longer lead
   // is safe and reduces unnecessary upstream chatter.
@@ -477,15 +474,6 @@ async function _getAccessTokenInternal(provider, credentials, log, proxyConfig: 
     case "github":
       return await refreshGitHubToken(credentials.refreshToken, log, proxyConfig);
 
-    case "kiro":
-    case "amazon-q":
-      return await refreshKiroToken(
-        credentials.refreshToken,
-        credentials.providerSpecificData,
-        log,
-        proxyConfig
-      );
-
     case "cline":
     case "clinepass": // reuses the Cline WorkOS refresh flow (clinepass: cline)
       return await refreshClineToken(credentials.refreshToken, log, proxyConfig);
@@ -547,8 +535,6 @@ export function supportsTokenRefresh(provider) {
     "qwenwork",
     "qwenwork-enterprise",
     "github",
-    "kiro",
-    "amazon-q",
     "cline",
     "kimi-coding",
     "muse-code",

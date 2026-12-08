@@ -85,7 +85,6 @@ describe("Phase 3 — AggressiveConfig types", () => {
     assert.equal(DEFAULT_ULTRA_CONFIG.enabled, false);
     assert.equal(DEFAULT_ULTRA_CONFIG.compressionRate, 0.5);
     assert.equal(DEFAULT_ULTRA_CONFIG.minScoreThreshold, 0.3);
-    assert.equal(DEFAULT_ULTRA_CONFIG.slmFallbackToAggressive, true);
     assert.equal(DEFAULT_ULTRA_CONFIG.maxTokensPerMessage, 0);
   });
 

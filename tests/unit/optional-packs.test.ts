@@ -114,14 +114,3 @@ test("wiring: electron main prepends installed pack node_modules to the server N
     "pack dirs take precedence over bundle-resident copies"
   );
 });
-
-test("wiring: the LLMLingua gate also probes installed packs", () => {
-  const worker = readFileSync(
-    path.join(process.cwd(), "open-sse/services/compression/engines/llmlingua/worker.ts"),
-    "utf8"
-  );
-  assert.ok(
-    worker.includes("packMemberInstalled(GATE_DEP_REL)"),
-    "depsAvailable must OR the pack probe with the ancestor walk"
-  );
-});

@@ -50,12 +50,6 @@ vi.mock("../../../src/app/(dashboard)/dashboard/providers/services/tabs/OpenwaSe
   OpenwaServiceTab: () => <div>tab:openwa</div>,
 }));
 vi.mock(
-  "../../../src/app/(dashboard)/dashboard/providers/services/tabs/LlmlinguaServiceTab",
-  () => ({
-    LlmlinguaServiceTab: () => <div>tab:llmlingua</div>,
-  })
-);
-vi.mock(
   "../../../src/app/(dashboard)/dashboard/providers/services/tabs/OpencodeServerServiceTab",
   () => ({
     OpencodeServerServiceTab: () => <div>tab:opencode-server</div>,
@@ -72,7 +66,6 @@ const GATED_SERVICES = [
   "bifrost",
   "dario",
   "openwa",
-  "llmlingua",
   "opencode-server",
   "singbox",
 ];
