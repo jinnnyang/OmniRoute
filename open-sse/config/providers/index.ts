@@ -250,7 +250,6 @@ import { maxaiProvider } from "./registry/maxai/index.ts";
 import { ucProvider } from "./registry/uc/index.ts";
 import { ucDirectProvider } from "./registry/uc-direct/index.ts";
 import { veniceProvider } from "./registry/venice/index.ts";
-import { kiroProvider } from "./registry/kiro/index.ts";
 import { openadapterProvider } from "./registry/openadapter/index.ts";
 import { ditProvider } from "./registry/dit/index.ts";
 import { tokenrouterProvider } from "./registry/tokenrouter/index.ts";
@@ -565,7 +564,6 @@ export const REGISTRY: Record<string, RegistryEntry> = {
   uc: ucProvider,
   "uc-direct": ucDirectProvider,
   venice: veniceProvider,
-  kiro: kiroProvider,
   byteplus: byteplusProvider,
   "cheapllm-shop": cheapllmShopProvider,
   gizmo: gizmoProvider,

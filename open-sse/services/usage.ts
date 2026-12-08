@@ -46,9 +46,6 @@ import { getCodexUsage } from "./usage/codex.ts";
 import { getClaudeUsage, getClaudePlanLabel } from "./usage/claude.ts";
 // Re-exported for the quota saturation cache, which dates Claude plan-window readings.
 export { getClaudeUsageEndpointReadAt } from "./usage/claude.ts";
-import { getKiroUsage, buildKiroUsageResult, discoverKiroProfileArn } from "./usage/kiro.ts";
-// Re-exported para os testes kiro-* (importam de services/usage).
-export { buildKiroUsageResult, discoverKiroProfileArn } from "./usage/kiro.ts";
 import { getAdobeFireflyUsage } from "./usage/adobeFirefly.ts";
 import { getOpenrouterUsage } from "./usage/openrouter.ts";
 import { getOpenAiCompatibleUsage } from "./usage/openaiCompatible.ts";
@@ -186,9 +183,6 @@ export async function getUsageForProvider(
       return await getCodexUsage(accessToken, providerSpecificData, id || "");
     case "cursor":
       return await getCursorUsage(accessToken || "", providerSpecificData, id || "");
-    case "kiro":
-    case "amazon-q":
-      return await getKiroUsage(accessToken, providerSpecificData);
     case "vertex":
     case "vertex-partner":
       return await getVertexUsage(id || "", provider);
@@ -381,6 +375,5 @@ export const __testing = {
   mapCodeAssistTierIdToLabel,
   mapSubscriptionTierStringToPlanLabel,
   toDisplayLabel,
-  getKiroUsage,
   getKilocodeUsage,
 };
