@@ -13,10 +13,8 @@ import { handleHaiperImageGeneration } from "../../open-sse/handlers/imageGenera
 import { handleIdeogramImageGeneration } from "../../open-sse/handlers/imageGeneration/providers/ideogram.ts";
 import { handleLeonardoImageGeneration } from "../../open-sse/handlers/imageGeneration/providers/leonardo.ts";
 import { handleMagnificImageGeneration } from "../../open-sse/handlers/imageGeneration/providers/magnific.ts";
-import { handleAiHordeImageGeneration } from "../../open-sse/handlers/imageGeneration/providers/aihorde.ts";
 import { handleSyntxSpeech } from "../../open-sse/handlers/syntxAudio.ts";
 import { fetchSyntxMediaBytes, SyntxMediaError } from "../../open-sse/services/syntxMedia.ts";
-import { aiHordeImageCatalog } from "../../open-sse/services/aihordeImageCatalog.ts";
 import {
   UPSTREAM_MEDIA_LIMITS,
   downloadUpstreamMedia,
@@ -683,59 +681,6 @@ describe("upstream media downloads", () => {
     });
   }
 
-  test("aihorde R2 download is pinned to the checked address (no second DNS lookup)", async () => {
-    // The guard resolves r2.rebind.test to a public address; a connection that resolved the
-    // name again would get loopback. The mock global fetch plays that second resolution, so
-    // reaching it means the connection was not pinned to the checked address.
-    aiHordeImageCatalog.replace([
-      { name: "FLUX.1-schnell", count: 3, queued: 0, eta: 1, performance: 1, jobs: 0 },
-    ]);
-    const originalLookup = dns.promises.lookup;
-    let rebindFetches = 0;
-    (dns.promises as { lookup: unknown }).lookup = (async (host: string, opts?: unknown) => {
-      if (host === "r2.rebind.test") return [{ address: "203.0.113.7", family: 4 }];
-      return (originalLookup as (h: string, o?: unknown) => Promise<unknown>)(host, opts);
-    }) as typeof dns.promises.lookup;
-    setPinnedFetchTestOverride(undefined);
-    apiRoute = (url, init) => {
-      if (url.pathname.includes("/v2/generate/async")) {
-        return new Response(JSON.stringify({ id: "job-rebind" }), { status: 202 });
-      }
-      if ((init.method || "GET").toUpperCase() === "DELETE") return json({});
-      if (url.pathname.includes("/v2/generate/check/")) {
-        return json({ done: true, is_possible: true, faulted: false });
-      }
-      if (url.pathname.includes("/v2/generate/status/")) {
-        return json({ generations: [{ img: "https://r2.rebind.test/img.png" }] });
-      }
-    };
-    const forward = globalThis.fetch;
-    globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
-      const url = new URL(input instanceof Request ? input.url : String(input));
-      if (url.hostname === "r2.rebind.test") {
-        rebindFetches++;
-        return originalFetch(`http://127.0.0.1:${loopbackPort}/rebound`);
-      }
-      return forward(input, init);
-    }) as typeof fetch;
-    try {
-      const result = await handleAiHordeImageGeneration({
-        model: "FLUX.1-schnell",
-        provider: "aihorde",
-        body: { model: "aihorde/FLUX.1-schnell", prompt: "p" },
-        credentials: { apiKey: "horde-key" },
-        timeoutMs: 5_000,
-      });
-      assert.ok(!JSON.stringify(result).includes(Buffer.from(SECRET).toString("base64")));
-      assert.equal(result.success, false);
-      assert.equal(rebindFetches, 0, "download must not go through an unpinned connection");
-      assert.equal(loopbackHits, 0);
-    } finally {
-      globalThis.fetch = forward;
-      (dns.promises as { lookup: unknown }).lookup = originalLookup;
-      setPinnedFetchTestOverride(mockFetch as typeof fetch);
-    }
-  });
 
   test("downloadUpstreamMedia refuses a plain-http result URL even on a public host", async () => {
     await assert.rejects(

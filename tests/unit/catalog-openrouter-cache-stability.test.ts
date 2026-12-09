@@ -21,7 +21,6 @@ const catalog = await import("../../src/app/api/v1/models/catalog.ts");
 const { upsertSyncedCapabilities, getSyncedCapabilities } =
   await import("../../src/lib/modelsDevSync.ts");
 const { getModelCatalogCacheVersion } = await import("../../src/lib/db/readCache.ts");
-const { aiHordeImageCatalog } = await import("../../open-sse/services/aihordeImageCatalog.ts");
 const { openRouterCapabilityEntry } =
   await import("../../src/app/api/v1/models/catalogOpenrouter.ts");
 
@@ -32,8 +31,6 @@ test.after(() => {
 
 test("unchanged OpenRouter discovery preserves the unified catalog response cache", async () => {
   // Keep unrelated anonymous image discovery deterministic at its HTTP boundary.
-  aiHordeImageCatalog.setFetch(async () => Response.json([]));
-  await aiHordeImageCatalog.ensureFresh();
   await settings.updateSettings({
     requireLogin: false,
     requireAuthForModels: false,

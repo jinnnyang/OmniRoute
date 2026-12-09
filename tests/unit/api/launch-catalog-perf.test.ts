@@ -42,7 +42,6 @@ const { invalidateDbCache } = await import("../../../src/lib/db/readCache.ts");
 const { viewHash } = await import("../../../src/shared/launch/viewSelect.ts");
 const { opaqueTokenFingerprint } =
   await import("../../../open-sse/utils/opaqueTokenFingerprint.ts");
-const { aiHordeImageCatalog } = await import("../../../open-sse/services/aihordeImageCatalog.ts");
 const catalog = await import("../../../src/app/api/v1/models/catalog.ts");
 const cache = await import("../../../src/app/api/v1/models/catalogCache.ts");
 const launchView = await import("../../../src/app/api/v1/models/catalogLaunchView.ts");
@@ -63,8 +62,6 @@ let seeded = false;
 async function seedCatalog() {
   if (seeded) return;
   seeded = true;
-  aiHordeImageCatalog.setFetch(async () => Response.json([]));
-  await aiHordeImageCatalog.ensureFresh();
   await settingsDb.updateSettings({
     password: "launch-catalog-perf-test-password",
     requireLogin: true,

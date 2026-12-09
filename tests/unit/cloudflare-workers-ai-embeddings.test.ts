@@ -12,7 +12,6 @@ process.env.CLOUDFLARE_ACCOUNT_ID = "fallback-account";
 process.env.CATALOG_BUILD_TIMEOUT_MS ??= "180000";
 
 const { handleEmbedding } = await import("../../open-sse/handlers/embeddings.ts");
-const { aiHordeImageCatalog } = await import("../../open-sse/services/aihordeImageCatalog.ts");
 const { resetDbInstance } = await import("../../src/lib/db/core.ts");
 const { createProviderConnection } = await import("../../src/lib/db/providers.ts");
 const { waitForCallLogSaves } = await import("../../src/lib/usage/callLogs.ts");
@@ -50,8 +49,7 @@ function embedding(index: number, value: number, dimensions = width) {
   return { object: "embedding", index, embedding: Array<number>(dimensions).fill(value) };
 }
 
-test("lists the Cloudflare BGE models and widths on GET /v1/embeddings", async (t) => {
-  t.mock.method(aiHordeImageCatalog, "ensureFresh", async () => {});
+test("lists the Cloudflare BGE models and widths on GET /v1/embeddings", async () => {
   const response = await GET(new Request("http://localhost/v1/embeddings"));
   assert.equal(response.status, 200);
   const { data } = (await response.json()) as {

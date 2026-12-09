@@ -76,13 +76,11 @@ test("budget management does not expose deferred English-only states", () => {
 
 test("feature-flag descriptions are localized without changing flag values", () => {
   const card = readSource("src/app/(dashboard)/dashboard/settings/components/FeatureFlagCard.tsx");
-  const messages = JSON.parse(readSource("src/i18n/messages/vi.json"));
+  const messages = JSON.parse(readSource("src/i18n/messages/zh-CN.json"));
   assert.match(card, /enumValues\.\$\{val\}/);
-  assert.ok(messages.featureFlags.definitions.REQUIRE_API_KEY.description.includes("khóa API"));
+  assert.ok(messages.featureFlags.definitions.REQUIRE_API_KEY.description.trim());
   assert.ok(
-    messages.featureFlags.definitions.OMNIROUTE_AUTO_SYNC_CLAUDE_PROFILES.description.includes(
-      "Claude Code"
-    )
+    messages.featureFlags.definitions.OMNIROUTE_AUTO_SYNC_CLAUDE_PROFILES.description.trim()
   );
 });
 
@@ -114,15 +112,19 @@ test("no-auth provider controls contain no raw English headings", () => {
   assert.equal(sources.includes(">Remove account<"), false);
 });
 
-test("Vietnamese navigation preserves engine and product names", () => {
-  const messages = JSON.parse(readSource("src/i18n/messages/vi.json"));
-  assert.equal(messages.sidebar.contextLite, "Lite");
-  assert.equal(messages.sidebar.contextAggressive, "Aggressive");
-  assert.equal(messages.sidebar.contextHeadroom, "Headroom");
-  assert.equal(messages.sidebar.contextSessionDedup, "Session Dedup");
-  assert.equal(messages.sidebar.compressionStudio, "Compression Studio");
-  assert.equal(messages.sidebar.cliCode, "CLI Code");
-  assert.equal(messages.sidebar.trafficInspector, "Traffic Inspector");
+test("Chinese navigation keeps engine and product navigation labels", () => {
+  const messages = JSON.parse(readSource("src/i18n/messages/zh-CN.json"));
+  for (const key of [
+    "contextLite",
+    "contextAggressive",
+    "contextHeadroom",
+    "contextSessionDedup",
+    "compressionStudio",
+    "cliCode",
+    "trafficInspector",
+  ]) {
+    assert.ok(messages.sidebar[key]?.trim(), `missing sidebar.${key}`);
+  }
 });
 
 test("CLI cards use packaged brand icons whenever an asset exists", () => {

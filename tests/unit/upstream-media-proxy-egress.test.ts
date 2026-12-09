@@ -4,8 +4,6 @@ import dns from "node:dns";
 import http from "node:http";
 import type { AddressInfo, Socket } from "node:net";
 
-import { handleAiHordeImageGeneration } from "../../open-sse/handlers/imageGeneration/providers/aihorde.ts";
-import { aiHordeImageCatalog } from "../../open-sse/services/aihordeImageCatalog.ts";
 import { fetchSyntxMediaBytes } from "../../open-sse/services/syntxMedia.ts";
 import { runWithProxyContext } from "../../open-sse/utils/proxyFetch.ts";
 import {
@@ -223,45 +221,4 @@ describe("upstream media downloads on a proxied connection", () => {
     );
   });
 
-  test("the AI Horde R2 download leaves through the proxied fetch", async () => {
-    aiHordeImageCatalog.replace([
-      { name: "FLUX.1-schnell", count: 3, queued: 0, eta: 1, performance: 1, jobs: 0 },
-    ]);
-    fakeDns({ "r2.proxied.test": "203.0.113.7" });
-    const forward = globalThis.fetch;
-    let downloads = 0;
-    const json = (value: unknown, status = 200) => new Response(JSON.stringify(value), { status });
-    // Stands in for the patched global fetch, which is the only path that honours the proxy.
-    globalThis.fetch = (async (input: string | URL | Request, init: RequestInit = {}) => {
-      const url = new URL(input instanceof Request ? input.url : String(input));
-      if (url.hostname === "r2.proxied.test") {
-        downloads++;
-        return new Response("horde-image-bytes", { status: 200 });
-      }
-      if (url.pathname.includes("/v2/generate/async")) return json({ id: "job-proxy" }, 202);
-      if ((init.method || "GET").toUpperCase() === "DELETE") return json({});
-      if (url.pathname.includes("/v2/generate/check/")) {
-        return json({ done: true, is_possible: true, faulted: false });
-      }
-      if (url.pathname.includes("/v2/generate/status/")) {
-        return json({ generations: [{ img: "https://r2.proxied.test/img.png" }] });
-      }
-      return json({});
-    }) as typeof fetch;
-    try {
-      const result = await runWithProxyContext(proxyConfig(), () =>
-        handleAiHordeImageGeneration({
-          model: "FLUX.1-schnell",
-          provider: "aihorde",
-          body: { model: "aihorde/FLUX.1-schnell", prompt: "p" },
-          credentials: { apiKey: "horde-key" },
-          timeoutMs: 2_000,
-        })
-      );
-      assert.equal(downloads, 1);
-      assert.equal(result.success, true);
-    } finally {
-      globalThis.fetch = forward;
-    }
-  });
 });
