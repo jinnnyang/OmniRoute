@@ -624,13 +624,13 @@ test("buildMirrorStub is accepted by check-docs-sync's separator logic and is a 
 });
 
 test("buildMirrorStub reproduces a real mirror byte for byte", () => {
-  const mirror = readRepo("docs/i18n/pt-BR/llm.txt");
+  const mirror = readRepo("docs/i18n/zh-CN/llm.txt");
   const parts = mirror.match(
     /^# (\S+) \((.+)\)\n\n(🌐 \*\*Languages:\*\* [^\n]+)\n\n---\n\n([\s\S]*)$/
   );
-  assert.ok(parts, "docs/i18n/pt-BR/llm.txt does not have the five-part mirror layout");
+  assert.ok(parts, "docs/i18n/zh-CN/llm.txt does not have the five-part mirror layout");
   const [, heading, native, bar, body] = parts;
   assert.equal(heading, "OmniRoute");
-  assert.equal(native, realConfig().locales.find((l) => l.code === "pt-BR")?.native);
+  assert.equal(native, realConfig().locales.find((l) => l.code === "zh-CN")?.native);
   assert.equal(buildMirrorStub({ heading, native, bar, body }), mirror);
 });
