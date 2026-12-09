@@ -6,6 +6,22 @@
 > and point back here. When a rule needs to change, change it HERE — never re-fork it into an
 > assistant-specific file.
 
+## Fork status — detached from upstream (3.9.0, 2026-12-08)
+
+This repository is `jinnnyang/OmniRoute`, a **detached fork** of `cheaper-inference/OmniRoute`.
+It no longer tracks upstream: there is no `upstream` remote, no version mirroring, and no
+forward-port automation. Changes land only here. Do not reintroduce upstream sync jobs.
+
+What this fork is, relative to the code it forked:
+
+- **API-key providers only.** The OAuth sign-in surface for personal Claude/ChatGPT/Copilot/Cursor
+  accounts is out of scope; connections are created from provider keys.
+- **Trimmed providers.** Kiro and AI Horde are gone, as is the LLMLingua SLM compression engine.
+- **Two locales.** `en` and `zh-CN`. The i18n machinery stays; the other locale catalogs do not.
+- **Fork-only capabilities.** `volcengine-agent` (with the measured vision matrix), Volcengine
+  Seedream image generation, vision-aware auto-combo scoring with the health gate, and the
+  mixed-combo `skip` policy for image requests.
+
 ## Quick Start
 
 Every script is in `package.json`; these are the ones whose name does not tell the whole story:

@@ -4,6 +4,12 @@
 
 ---
 
+## [3.9.0] - 2026-12-08
+
+### 🔀 分支线
+
+- **脱离上游**：本仓库现在是 `jinnnyang/OmniRoute` 的分支线，版本 **3.9.0**，不再跟踪 `cheaper-inference/OmniRoute`。与上游配对的 `upstream` 远端和 partial-clone promisor 已移除，镜像上游的 CI 工作流也已停用；历史仍可读，缺失的 blob 由 `origin` 提供。同时移除：Kiro 与 AI Horde 供应商、LLMLingua SLM 引擎，以及 `en` 和 `zh-CN` 之外的语言包。
+
 ## [3.8.31] — 2026-06-20
 
 ## [3.8.56] — TBD

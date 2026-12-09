@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [3.9.0] - 2026-12-08
+
+### 🔀 Fork line
+
+- **detach:** this tree is now the `jinnnyang/OmniRoute` fork line at **3.9.0**, no longer tracking
+  `cheaper-inference/OmniRoute`. The `upstream` remote, the partial-clone promisor pairing with it,
+  and the CI workflows that mirrored upstream are gone; history stays readable because `origin`
+  serves the missing blobs. Removed along the way: the Kiro and AI Horde providers and the
+  LLMLingua SLM engine, and the locale catalogs beyond `en` and `zh-CN`.
+
 ### ✨ New Features
 
 - **feat(dashboard):** adaptive context-budget dial on the compression settings panel — mode (`off` / `floor` / `replace-autotrigger`) and policy (`reserve-output` / `percentage` / `absolute`) persist via `PUT /api/settings/compression` `contextBudget`. Completes the dashboard half of #7005 (API + DB already shipped in #7183).
