@@ -11,7 +11,6 @@
  */
 import type { AgentId, DetectionResult } from "../types";
 import { detectAntigravity } from "./antigravity";
-import { detectKiro } from "./kiro";
 import { detectCopilot } from "./copilot";
 import { detectCodex } from "./codex";
 import { detectCursor } from "./cursor";
@@ -21,7 +20,9 @@ import { detectOpenCode } from "./openCode";
 
 export const DETECTORS: Record<AgentId, () => DetectionResult> = {
   antigravity: detectAntigravity,
-  kiro: detectKiro,
+  // Kiro was removed from the supported agent set; keep the id in the dispatch
+  // table as a non-installed stub so the AgentId union stays valid.
+  kiro: () => ({ installed: false }),
   copilot: detectCopilot,
   // Enterprise and public Copilot use the same locally installed extension.
   "ghe-copilot": detectCopilot,
@@ -45,7 +46,6 @@ export function detectAgent(id: AgentId): DetectionResult {
 
 export {
   detectAntigravity,
-  detectKiro,
   detectCopilot,
   detectCodex,
   detectCursor,

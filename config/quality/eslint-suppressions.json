@@ -129,16 +129,6 @@
       "count": 1
     }
   },
-  "open-sse/executors/kiro.ts": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 2
-    }
-  },
-  "open-sse/executors/kiro/eventstream.ts": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
-    }
-  },
   "open-sse/executors/muse-spark-web.ts": {
     "@typescript-eslint/no-unused-vars": {
       "count": 2
@@ -558,11 +548,6 @@
       "count": 5
     }
   },
-  "open-sse/translator/request/openai-to-kiro.ts": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 2
-    }
-  },
   "open-sse/translator/response/cursor-to-openai.ts": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1
@@ -876,11 +861,6 @@
   "src/app/api/oauth/[provider]/[action]/route.ts": {
     "@typescript-eslint/no-unused-vars": {
       "count": 4
-    }
-  },
-  "src/app/api/oauth/kiro/auto-import/route.ts": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
     }
   },
   "src/app/api/providers/[id]/models/discovery/providerModelsConfig.ts": {
@@ -1288,11 +1268,6 @@
       "count": 1
     }
   },
-  "src/lib/oauth/providers/kiro.ts": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 3
-    }
-  },
   "src/lib/oauth/utils/claudeAuthImport.ts": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1
@@ -1449,11 +1424,6 @@
   "src/server/ws/liveServer.ts": {
     "@typescript-eslint/no-unused-vars": {
       "count": 5
-    }
-  },
-  "src/shared/components/KiroAuthModal.tsx": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
     }
   },
   "src/shared/components/LanguageSelector.tsx": {
@@ -2931,16 +2901,6 @@
       "count": 1
     }
   },
-  "tests/unit/compression/llmlingua-failopen.test.ts": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
-    }
-  },
-  "tests/unit/compression/llmlingua-worker-resolution.test.ts": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
-    }
-  },
   "tests/unit/compression/omniglyph-registries.test.ts": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1
@@ -3507,11 +3467,6 @@
   "tests/unit/kimi-web-401-retry.test.ts": {
     "@typescript-eslint/no-unused-vars": {
       "count": 2
-    }
-  },
-  "tests/unit/kiro-tool-args-streaming.test.ts": {
-    "@typescript-eslint/no-explicit-any": {
-      "count": 1
     }
   },
   "tests/unit/lib/batches/csvToJsonl.test.ts": {
@@ -4536,7 +4491,7 @@
   },
   "tests/unit/token-refresh-service.test.ts": {
     "@typescript-eslint/no-explicit-any": {
-      "count": 17
+      "count": 12
     },
     "@typescript-eslint/no-unused-vars": {
       "count": 3
@@ -4605,11 +4560,6 @@
   "tests/unit/translator-openai-to-gemini.test.ts": {
     "@typescript-eslint/no-explicit-any": {
       "count": 63
-    }
-  },
-  "tests/unit/translator-openai-to-kiro.test.ts": {
-    "@typescript-eslint/no-explicit-any": {
-      "count": 14
     }
   },
   "tests/unit/translator-redacted-thinking-model-aware-4479.test.ts": {

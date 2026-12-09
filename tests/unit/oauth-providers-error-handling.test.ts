@@ -193,34 +193,6 @@ test("P2: refreshGoogleToken parses invalid_grant as unrecoverable", async () =>
   assert.match(fnMatch[0], /unrecoverable_refresh_error/, "must return unrecoverable sentinel");
 });
 
-// ─── P2: Kiro AWS InvalidGrantException ──────────────────────────────────────
-
-test("P2: refreshKiroToken parses AWS InvalidGrantException", async () => {
-  // refreshKiroToken lives in its own co-located provider module since the
-  // tokenRefresh.ts provider-extraction (#7338, redone on tip).
-  const src = await read("open-sse/services/tokenRefresh/providers/kiro.ts");
-  const fnMatch = src.match(/export\s+async\s+function\s+refreshKiroToken\([\s\S]+?\n\}/);
-  assert.ok(fnMatch, "refreshKiroToken function body not found");
-  assert.match(
-    fnMatch[0],
-    /InvalidGrantException|ExpiredTokenException/,
-    "must detect AWS error types"
-  );
-  assert.match(fnMatch[0], /unrecoverable_refresh_error/, "must return unrecoverable sentinel");
-});
-
-test("P2: refreshKiroToken handles AWS errors on both AWS OIDC and social auth paths", async () => {
-  const src = await read("open-sse/services/tokenRefresh/providers/kiro.ts");
-  const fnMatch = src.match(/export\s+async\s+function\s+refreshKiroToken\([\s\S]+?\n\}/);
-  assert.ok(fnMatch, "refreshKiroToken function body not found");
-  // Count occurrences of InvalidGrantException — should appear in both paths
-  const matchCount = (fnMatch[0].match(/InvalidGrantException/g) || []).length;
-  assert.ok(
-    matchCount >= 2,
-    `InvalidGrantException should be checked in both paths (found ${matchCount} occurrences)`
-  );
-});
-
 // ─── P3: Claude error shape normalization ─────────────────────────────────────
 
 test("P3: refreshClaudeOAuthToken normalizes invalid_grant to unrecoverable_refresh_error sentinel", async () => {

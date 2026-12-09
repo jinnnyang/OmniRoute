@@ -28,7 +28,6 @@ const facade = await import("../../src/lib/oauth/providers.ts");
 const registry = await import("../../src/lib/oauth/providers/index.ts");
 const constants = await import("../../src/lib/oauth/constants/oauth.ts");
 const oauthConfig = await import("../../src/lib/oauth/config/index.ts");
-const { KiroService } = await import("../../src/lib/oauth/services/kiro.ts");
 const { resolvePublicCred } = await import("../../open-sse/utils/publicCreds.ts");
 
 type FetchCall = { url: string; init: RequestInit | undefined };
@@ -136,8 +135,6 @@ test("OAuth provider registry: ids and flow types", () => {
     github: "device_code",
     "ghe-copilot": "device_code",
     "gitlab-duo": "authorization_code_pkce",
-    kiro: "device_code",
-    "amazon-q": "device_code",
     cursor: "import_token",
     trae: "import_token",
     kilocode: "device_code",
@@ -161,7 +158,6 @@ test("OAuth provider registry: ids and flow types", () => {
     "copilot-m365-web": "authorization_code_pkce",
   });
   // Aliases share the same module object.
-  assert.equal(registry.PROVIDERS["amazon-q"], registry.PROVIDERS.kiro);
   assert.equal(registry.PROVIDERS.clinepass, registry.PROVIDERS.cline);
   // contract changed by the Devin CLI browser sign-in: devin-cli no longer aliases the
   // devin-desktop module (which gained supportsBrowserPkce) but still shares its token config.
@@ -313,50 +309,6 @@ test("exchangeTokens(claude): code#state split, token POST, bootstrap enrichment
   }
 });
 
-test("Kiro refresh (social path): POST refreshToken, keeps the old refresh token when none is returned", async () => {
-  const fetchMock = installFetch([
-    json({ accessToken: "kiro-at", profileArn: "arn:aws:codewhisperer:x" }),
-  ]);
-  try {
-    const result = await new KiroService().refreshToken("kiro-rt");
-    assert.equal(fetchMock.calls[0].url, constants.KIRO_CONFIG.socialRefreshUrl);
-    assert.deepEqual(JSON.parse(String(fetchMock.calls[0].init?.body)), {
-      refreshToken: "kiro-rt",
-    });
-    assert.deepEqual(result, {
-      accessToken: "kiro-at",
-      refreshToken: "kiro-rt",
-      profileArn: "arn:aws:codewhisperer:x",
-      expiresIn: 3600,
-    });
-  } finally {
-    fetchMock.restore();
-  }
-});
-
-test("Kiro refresh (AWS SSO OIDC path): regional token endpoint with the registered client", async () => {
-  const fetchMock = installFetch([
-    json({ accessToken: "oidc-at", refreshToken: "oidc-rt-2", expiresIn: 900 }),
-  ]);
-  try {
-    const result = await new KiroService().refreshToken("oidc-rt", {
-      clientId: "cid",
-      clientSecret: "csecret",
-      region: "eu-west-1",
-    });
-    assert.equal(fetchMock.calls[0].url, "https://oidc.eu-west-1.amazonaws.com/token");
-    assert.deepEqual(JSON.parse(String(fetchMock.calls[0].init?.body)), {
-      clientId: "cid",
-      clientSecret: "csecret",
-      refreshToken: "oidc-rt",
-      grantType: "refresh_token",
-    });
-    assert.deepEqual(result, { accessToken: "oidc-at", refreshToken: "oidc-rt-2", expiresIn: 900 });
-  } finally {
-    fetchMock.restore();
-  }
-});
-
 test("getServerCredentials falls back to the local dashboard and the cli user", () => {
   for (const name of [
     "OMNIROUTE_SERVER",
@@ -393,24 +345,10 @@ test("device-code entry points reject non device-code providers", async () => {
   );
 });
 
-test("assertValidAwsRegion rejects anything outside the AWS region pattern before any fetch", async () => {
+test("assertValidAwsRegion rejects anything outside the AWS region pattern before any fetch", () => {
   assert.equal(constants.assertValidAwsRegion("us-east-1"), "us-east-1");
   for (const bad of ["", "US-EAST-1", "us-east-1.evil.com", "../token", "us-east"]) {
     assert.throws(() => constants.assertValidAwsRegion(bad), /Invalid region/);
-  }
-  const fetchMock = installFetch([]);
-  try {
-    await assert.rejects(
-      new KiroService().refreshToken("rt", {
-        clientId: "c",
-        clientSecret: "s",
-        region: "evil.host/x",
-      }),
-      /Invalid region/
-    );
-    assert.equal(fetchMock.calls.length, 0);
-  } finally {
-    fetchMock.restore();
   }
 });
 
@@ -425,40 +363,5 @@ test("token exchange/refresh failures embed the raw upstream body in the error m
     );
   } finally {
     exchange.restore();
-  }
-
-  const refresh = installFetch([text("refresh revoked", 401)]);
-  try {
-    await assert.rejects(
-      new KiroService().refreshToken("rt"),
-      (err: Error) => err.message === "Token refresh failed: refresh revoked"
-    );
-  } finally {
-    refresh.restore();
-  }
-});
-
-test("Kiro OIDC refresh failure: re-registers once, then fails with the ORIGINAL upstream body", async () => {
-  const originalWarn = console.warn;
-  console.warn = () => {};
-  const fetchMock = installFetch([
-    text("expired client", 400), // refresh with stored client
-    text("register denied", 403), // re-registration attempt
-  ]);
-  try {
-    await assert.rejects(
-      new KiroService().refreshToken("rt", { clientId: "c", clientSecret: "s" }),
-      (err: Error) => err.message === "Token refresh failed: expired client"
-    );
-    assert.deepEqual(
-      fetchMock.calls.map((c) => c.url),
-      [
-        "https://oidc.us-east-1.amazonaws.com/token",
-        "https://oidc.us-east-1.amazonaws.com/client/register",
-      ]
-    );
-  } finally {
-    fetchMock.restore();
-    console.warn = originalWarn;
   }
 });
