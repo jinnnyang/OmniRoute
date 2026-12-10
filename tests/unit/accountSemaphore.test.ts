@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { afterEach, describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
+
+const REPO_ROOT = fileURLToPath(new URL("../..", import.meta.url));
 
 import {
   acquire,
@@ -312,5 +316,42 @@ describe("accountSemaphore", async () => {
     assert.equal(stats.queued, 0);
     assert.equal(stats.maxConcurrency, 2);
     assert.ok(stats.blockedUntil !== null, "blockedUntil should be set");
+  });
+});
+
+describe("accountSemaphore queue timeout liveness", () => {
+  it("keeps the timeout timer referenced so a queued acquireMany settles", async () => {
+    const { pathToFileURL } = await import("node:url");
+    const serviceUrl = pathToFileURL(`${REPO_ROOT}/open-sse/services/accountSemaphore.ts`).href;
+    const script = [
+      `import { acquire, acquireMany, resetAll } from ${JSON.stringify(serviceUrl)};`,
+      'const release = await acquire("provider:probe", { maxConcurrency: 1, timeoutMs: 10_000 });',
+      "try {",
+      '  await acquireMany([{ key: "provider:probe", maxConcurrency: 1 }], { timeoutMs: 120 });',
+      '  console.error("the queued acquire resolved instead of timing out");',
+      "  process.exit(2);",
+      "} catch (err) {",
+      '  if (err?.code !== "SEMAPHORE_TIMEOUT") { console.error("unexpected code: " + err?.code); process.exit(3); }',
+      '  console.log("settled");',
+      "}",
+      "release();",
+      "resetAll();",
+    ].join("\n");
+
+    // An unref'd timer lets the loop drain before the rejection settles: the child then exits
+    // with the unsettled-top-level-await code instead of printing "settled".
+    const result = spawnSync(
+      process.execPath,
+      ["--import", "tsx/esm", "--input-type=module", "-e", script],
+      { cwd: REPO_ROOT, encoding: "utf8", timeout: 30_000 }
+    );
+
+    assert.ifError(result.error);
+    assert.equal(
+      result.status,
+      0,
+      `child exited ${result.status}\n${result.stdout}\n${result.stderr}`
+    );
+    assert.match(result.stdout, /settled/);
   });
 });

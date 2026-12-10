@@ -2,7 +2,6 @@ import { z } from "zod";
 
 export type AgentId =
   | "antigravity"
-  | "kiro"
   | "copilot"
   | "codex"
   | "cursor"
@@ -48,7 +47,7 @@ export type MitmTargetView = Omit<MitmTarget, "handler">;
 
 export const MitmTargetSchema = z.object({
   id: z.enum([
-    "antigravity", "kiro", "copilot", "codex", "cursor", "zed",
+    "antigravity", "copilot", "codex", "cursor", "zed",
     "claude-code", "open-code", "trae", "ghe-copilot",
   ]),
   name: z.string(),

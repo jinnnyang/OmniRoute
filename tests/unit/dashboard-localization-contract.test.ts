@@ -77,11 +77,14 @@ test("budget management does not expose deferred English-only states", () => {
 test("feature-flag descriptions are localized without changing flag values", () => {
   const card = readSource("src/app/(dashboard)/dashboard/settings/components/FeatureFlagCard.tsx");
   const messages = JSON.parse(readSource("src/i18n/messages/zh-CN.json"));
+  const english = JSON.parse(readSource("src/i18n/messages/en.json"));
   assert.match(card, /enumValues\.\$\{val\}/);
-  assert.ok(messages.featureFlags.definitions.REQUIRE_API_KEY.description.trim());
-  assert.ok(
-    messages.featureFlags.definitions.OMNIROUTE_AUTO_SYNC_CLAUDE_PROFILES.description.trim()
-  );
+  for (const flag of ["REQUIRE_API_KEY", "OMNIROUTE_AUTO_SYNC_CLAUDE_PROFILES"]) {
+    const zh = messages.featureFlags.definitions[flag].description;
+    const en = english.featureFlags.definitions[flag].description;
+    assert.notEqual(zh, en, `zh-CN ${flag} description must be translated`);
+    assert.match(zh, /[\u4e00-\u9fff]/, `zh-CN ${flag} description must be Chinese text`);
+  }
 });
 
 test("analytics charts localize calendar, account, and diversity labels", () => {

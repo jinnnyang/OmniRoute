@@ -28,8 +28,6 @@ export const USAGE_FETCHER_PROVIDERS = [
   "anthropic",
   "codex",
   "cursor",
-  "kiro",
-  "amazon-q",
   "kimi-coding",
   "kimi-coding-apikey",
   "qoder",

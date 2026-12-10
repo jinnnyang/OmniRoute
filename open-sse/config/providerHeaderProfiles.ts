@@ -447,9 +447,6 @@ export function resetCodeBuddyCnVersionCache(): void {
   codeBuddyVersionInFlight = null;
 }
 
-export const KIRO_STREAMING_TARGET =
-  "AmazonCodeWhispererStreamingService.GenerateAssistantResponse";
-
 export const CURSOR_REGISTRY_VERSION = "3.9";
 
 export function getGitHubCopilotChatHeaders(
@@ -585,16 +582,6 @@ export function getAntigravityProviderHeaders(
   profile: AntigravityClientProfile = "ide"
 ): Record<string, string> {
   return getAntigravityContentHeaders(profile);
-}
-
-export function getKiroServiceHeaders(
-  accept = "application/vnd.amazon.eventstream"
-): Record<string, string> {
-  return {
-    "Content-Type": "application/json",
-    Accept: accept,
-    "X-Amz-Target": KIRO_STREAMING_TARGET,
-  };
 }
 
 export function getCursorUserAgent(version: string): string {

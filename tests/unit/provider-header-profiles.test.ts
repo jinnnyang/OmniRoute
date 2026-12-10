@@ -19,7 +19,6 @@ import {
   getGitHubCopilotChatHeaders,
   getGitHubCopilotInternalUserHeaders,
   getGitHubCopilotRefreshHeaders,
-  getKiroServiceHeaders,
   getQoderDashscopeCompatHeaders,
   normalizeCopilotIntegrationId,
   resolveCopilotIntegrationIdOverride,
@@ -85,7 +84,7 @@ test("Copilot chat headers honor the CLI version environment override", () => {
   }
 });
 
-test("provider header profiles expose dedicated refresh, qoder and kiro variants", () => {
+test("provider header profiles expose dedicated refresh and qoder variants", () => {
   const refreshHeaders = getGitHubCopilotRefreshHeaders("token gh-access");
   assert.equal(refreshHeaders.Authorization, "token gh-access");
   assert.equal(refreshHeaders["User-Agent"], GITHUB_COPILOT_REFRESH_USER_AGENT);
@@ -100,16 +99,6 @@ test("provider header profiles expose dedicated refresh, qoder and kiro variants
     `QwenCode/${QWEN_CLI_VERSION} (${process.platform}; ${process.arch})`
   );
 
-  const kiroHeaders = getKiroServiceHeaders("application/json");
-  assert.equal(kiroHeaders.Accept, "application/json");
-  assert.equal(kiroHeaders["Content-Type"], "application/json");
-  assert.equal(
-    kiroHeaders["X-Amz-Target"],
-    "AmazonCodeWhispererStreamingService.GenerateAssistantResponse"
-  );
-  const staticHeaders = new Headers(kiroHeaders);
-  assert.equal(staticHeaders.has("user-agent"), false);
-  assert.equal(staticHeaders.has("x-amz-user-agent"), false);
 });
 
 test("provider header profiles tolerate browser-like process shims", async () => {

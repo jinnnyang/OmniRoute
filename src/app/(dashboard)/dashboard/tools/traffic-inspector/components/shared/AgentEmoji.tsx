@@ -5,7 +5,6 @@ import type { AgentId } from "@/mitm/types";
 // The emoji carries each agent's colour; the label text uses the muted token (light + dark).
 const AGENT_COLORS: Record<AgentId, { emoji: string; label: string }> = {
   antigravity: { emoji: "🔵", label: "AG" },
-  kiro: { emoji: "🟠", label: "KR" },
   copilot: { emoji: "🟢", label: "CP" },
   "ghe-copilot": { emoji: "🟩", label: "GHE" },
   codex: { emoji: "🟣", label: "CD" },

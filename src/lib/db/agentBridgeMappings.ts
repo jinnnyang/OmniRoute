@@ -8,7 +8,7 @@ import type { AgentBridgeMappingRow } from "./_rowTypes";
 import { setMitmAliasAll } from "./models/mitmAlias";
 
 /** Agents that have a registered alias key in standaloneRouting.cjs::AGENT_ROUTE_CONFIG. */
-const MITM_ALIAS_AGENTS = new Set(["antigravity", "claude-code", "kiro"]);
+const MITM_ALIAS_AGENTS = new Set(["antigravity", "claude-code"]);
 
 export function getMappingsForAgent(agentId: string): AgentBridgeMappingRow[] {
   const db = getDbInstance();
