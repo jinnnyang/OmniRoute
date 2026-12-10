@@ -28,11 +28,6 @@ const pasteCredentialsRoute =
 const cursorStartRoute = await import("../../src/app/api/oauth/cursor/login/start/route.ts");
 const cursorPollRoute = await import("../../src/app/api/oauth/cursor/login/poll/route.ts");
 const cursorCancelRoute = await import("../../src/app/api/oauth/cursor/login/cancel/route.ts");
-const kiroApiKeyRoute = await import("../../src/app/api/oauth/kiro/api-key/route.ts");
-const kiroSocialAuthorizeRoute =
-  await import("../../src/app/api/oauth/kiro/social-authorize/route.ts");
-const kiroSocialExchangeRoute =
-  await import("../../src/app/api/oauth/kiro/social-exchange/route.ts");
 
 const originalFetch = globalThis.fetch;
 let outboundCalls: string[] = [];
@@ -117,24 +112,6 @@ const oauthCalls: Array<[string, (apiKey: string) => Promise<Response>]> = [
     (key) =>
       cursorCancelRoute.POST(
         jsonRequest("/api/oauth/cursor/login/cancel", key, { sessionId: "s" })
-      ),
-  ],
-  [
-    "POST /api/oauth/kiro/api-key",
-    (key) => kiroApiKeyRoute.POST(jsonRequest("/api/oauth/kiro/api-key", key, { apiKey: "k" })),
-  ],
-  [
-    "GET /api/oauth/kiro/social-authorize",
-    (key) =>
-      kiroSocialAuthorizeRoute.GET(
-        jsonRequest("/api/oauth/kiro/social-authorize?provider=github", key, null, "GET")
-      ),
-  ],
-  [
-    "POST /api/oauth/kiro/social-exchange",
-    (key) =>
-      kiroSocialExchangeRoute.POST(
-        jsonRequest("/api/oauth/kiro/social-exchange", key, { deviceCode: "d" })
       ),
   ],
 ];

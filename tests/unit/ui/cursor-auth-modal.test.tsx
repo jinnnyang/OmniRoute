@@ -15,7 +15,6 @@ vi.mock("next-intl", () => {
 
 const { default: CursorAuthModal } = await import("@/shared/components/CursorAuthModal");
 const { default: TraeAuthModal } = await import("@/shared/components/TraeAuthModal");
-const { default: KiroAuthModal } = await import("@/shared/components/KiroAuthModal");
 
 function jsonResponse(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -116,22 +115,5 @@ describe("TraeAuthModal", () => {
 
     fireEvent.keyDown(dialog, { key: "Escape" });
     await waitFor(() => expect(onClose).toHaveBeenCalled());
-  });
-});
-
-describe("KiroAuthModal", () => {
-  it("renders the method rows as card-shaped outline buttons in a named dialog", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => jsonResponse({}))
-    );
-    render(<KiroAuthModal isOpen onMethodSelect={vi.fn()} onClose={vi.fn()} />);
-    const dialog = await screen.findByRole("dialog", { name: "title" });
-
-    const rows = Array.from(
-      dialog.querySelectorAll<HTMLButtonElement>("button.ci-button--outline")
-    );
-    expect(rows.length).toBeGreaterThanOrEqual(4);
-    for (const row of rows) expect(row.className).toMatch(/\brounded-card\b/);
   });
 });

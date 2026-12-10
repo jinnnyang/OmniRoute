@@ -5,7 +5,7 @@ import path from "node:path";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterAll, afterEach, beforeEach, expect, test, vi } from "vitest";
 import en from "../../../src/i18n/messages/en.json";
-import ptBr from "../../../src/i18n/messages/pt-BR.json";
+import zhCN from "../../../src/i18n/messages/zh-CN.json";
 
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "catalog-ui-13562-"));
 process.env.DATA_DIR = dataDir;
@@ -54,7 +54,7 @@ const mount = (locale = "en") =>
     <NextIntlClientProvider
       locale={locale}
       timeZone="UTC"
-      messages={locale === "pt-BR" ? ptBr : en}
+      messages={locale === "zh-CN" ? zhCN : en}
     >
       <SettingsRoutingPage />
     </NextIntlClientProvider>
@@ -167,10 +167,10 @@ test("both switches stay disabled while a save is pending", async () => {
 });
 
 test("catalog labels and the visibility-only explanation use the selected locale", async () => {
-  mount("pt-BR");
-  const auto = await screen.findByRole("switch", { name: `${ptBr.common.hide} auto/*` }, SETTLED);
+  mount("zh-CN");
+  const auto = await screen.findByRole("switch", { name: `${zhCN.common.hide} auto/*` }, SETTLED);
   await waitFor(() => expect(auto).toHaveProperty("disabled", false), SETTLED);
-  expect(screen.getByRole("switch", { name: `${ptBr.common.hide} no-think/*` })).toBeTruthy();
-  expect(screen.getByText(ptBr.settings.catalogVisibilityHint)).toBeTruthy();
+  expect(screen.getByRole("switch", { name: `${zhCN.common.hide} no-think/*` })).toBeTruthy();
+  expect(screen.getByText(zhCN.settings.catalogVisibilityHint)).toBeTruthy();
   expect(screen.queryByText(en.settings.catalogVisibilityHint)).toBeNull();
 });

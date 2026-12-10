@@ -13,7 +13,6 @@ import {
   Card,
   CursorAuthModal,
   Input,
-  KiroOAuthWrapper,
   OAuthModal,
   Select,
   Notice,
@@ -901,14 +900,7 @@ export default function ProviderOnboardingWizard() {
       )}
 
       {selectedProvider &&
-        (selectedProvider.id === "kiro" || selectedProvider.id === "amazon-q" ? (
-          <KiroOAuthWrapper
-            isOpen={showOAuthModal}
-            providerInfo={{ id: selectedProvider.id, name: selectedProvider.name }}
-            onSuccess={handleOAuthSuccess}
-            onClose={() => setShowOAuthModal(false)}
-          />
-        ) : selectedProvider.id === "cursor" ? (
+        (selectedProvider.id === "cursor" ? (
           <CursorAuthModal
             isOpen={showOAuthModal}
             onSuccess={handleOAuthSuccess}

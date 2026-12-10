@@ -155,7 +155,7 @@ test("an imported document is a read, by relative path or by alias", () => {
     { file: "tests/unit/mocked.test.tsx", code: 'vi.mock("@/i18n/messages/en.json", () => ({}));' },
     {
       file: "tests/unit/other-locale.test.ts",
-      code: 'import pt from "@/i18n/messages/pt-BR.json";',
+      code: 'import zhCN from "@/i18n/messages/zh-CN.json";',
     },
     { file: "tests/unit/package.test.ts", code: 'import { load } from "js-yaml";' },
   ];
@@ -191,7 +191,7 @@ test("a template with interpolation pins its static directory", () => {
     "tests/unit/mirrors.test.ts",
   ]);
   assert.deepEqual(pick(["docs/ops/OMNI_QUEUE.md"]), ["tests/unit/relative-template.test.ts"]);
-  assert.deepEqual(pick(["src/i18n/messages/de.json"]), ["tests/unit/catalogs.test.ts"]);
+  assert.deepEqual(pick(["src/i18n/messages/zh-CN.json"]), ["tests/unit/catalogs.test.ts"]);
   assert.deepEqual(pick(["AGENTS.md", "docs/architecture/A.md"]), []);
 });
 
