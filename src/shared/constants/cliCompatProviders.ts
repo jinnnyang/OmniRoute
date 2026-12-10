@@ -34,7 +34,6 @@ export const CLI_COMPAT_DISPLAY_PROVIDER_IDS = [
  * the visible toggle list, also add a real `CLI_FINGERPRINTS` entry or wire its custom executor.
  */
 export const CLI_COMPAT_OMITTED_PROVIDER_IDS = [
-  "kiro",
   "cursor",
   "droid",
   "openclaw",

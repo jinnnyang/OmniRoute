@@ -262,7 +262,7 @@ export function resolveVisibleWebFetchEntries<TProvider>(
 
 type ProviderRecord<TProvider = Record<string, unknown>> = Record<string, TProvider>;
 
-const OAUTH_CARD_API_KEY_CONNECTION_PROVIDER_IDS = new Set(["kiro", "amazon-q", "kimi-coding"]);
+const OAUTH_CARD_API_KEY_CONNECTION_PROVIDER_IDS = new Set(["kimi-coding"]);
 
 export function getProviderConnectionsRequestUrl(providerId: string): string {
   const hasAliases = getProviderConnectionFamilyIds(providerId).length > 1;

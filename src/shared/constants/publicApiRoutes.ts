@@ -132,7 +132,6 @@ function isPublicCloudApiRoute(pathname: string, method: string): boolean {
 // them so they fall through to MANAGEMENT and reach the loopback-only gate.
 const LOCAL_ONLY_OAUTH_IMPORT_ROUTES = [
   "/api/oauth/cursor/auto-import",
-  "/api/oauth/kiro/auto-import",
 ];
 
 /**

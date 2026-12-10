@@ -18,8 +18,8 @@ test("FREE_TIER_BUDGETS holds positive integer monthly-token budgets", () => {
   // W07 adds free access without a published token budget.
   // W08 adds uncapped access and signup credits without adding a recurring budget.
   // W09 adds Synap, Bee and MIAPI: 24 → 27.
-  // W10 adds Inferbase: 27 → 28.
-  assert.equal(Object.keys(FREE_TIER_BUDGETS).length, 28);
+  // W10 adds Inferbase: 27 → 28. The Kiro row left with the Kiro provider: 28 → 27.
+  assert.equal(Object.keys(FREE_TIER_BUDGETS).length, 27);
   for (const [id, tokens] of Object.entries(FREE_TIER_BUDGETS)) {
     assert.ok(Number.isInteger(tokens) && tokens > 0, `${id} must be a positive integer`);
   }
@@ -49,15 +49,15 @@ test("FREE_TIER_BUDGETS holds positive integer monthly-token budgets", () => {
 });
 
 test("FREE_TIER_TOS marks proxy-prohibited providers as avoid", () => {
-  for (const id of ["kiro", "amazon-q", "blackbox", "fireworks", "literouter"]) {
+  for (const id of ["blackbox", "fireworks", "literouter"]) {
     assert.equal(FREE_TIER_TOS[id], "avoid", `${id} must be flagged avoid`);
   }
 });
 
 test("computeFreeTierTotals sums the documented budgets", () => {
   const t = computeFreeTierTotals();
-  // 2026-11-23 re-audit: 10 providers; 24 + 24 + 22.7 + 15 + 1.44 + 1.2 + 0.8 + 0.48 + 0.16 +
-  // 0.025 = 89,805,000 (the legacy map now mirrors the per-model catalog, ToS-avoid kiro included).
+  // 2026-11-23 re-audit: 10 providers; 24 + 24 + 22.7 + 15 + 1.44 + 1.2 + 0.8 + 0.48 + 0.16 =
+  // 89,780,000. The 25k Kiro row left with the Kiro provider itself.
   // E1a adds 27,456,000 to the old 89,805,000 total.
   // E1b adds MegaNova (1.2M), Free.ai (0.8M), and Kenari (1.2M).
   // W03c removes api-airforce's 24M request-based estimate.
@@ -65,8 +65,8 @@ test("computeFreeTierTotals sums the documented budgets", () => {
   // W06 adds 4.92M across two provider budgets.
   // W09 adds 3.58M across three provider budgets.
   // W10 adds Inferbase's estimated 1.2M.
-  assert.equal(t.providerCount, 28);
-  assert.equal(t.documentedMonthlyTokens, 116_061_000);
+  assert.equal(t.providerCount, 27);
+  assert.equal(t.documentedMonthlyTokens, 116_036_000);
   assert.equal(typeof t.headline, "string");
   assert.match(t.headline, /over 116M /);
 });
@@ -74,8 +74,9 @@ test("computeFreeTierTotals sums the documented budgets", () => {
 test("computeFreeTierTotals can exclude ToS-avoid providers", () => {
   const all = computeFreeTierTotals();
   const clean = computeFreeTierTotals({ excludeTosAvoid: true });
-  assert.equal(all.documentedMonthlyTokens - clean.documentedMonthlyTokens, 25_000);
+  // No ToS-avoid provider carries a token budget, so the exclusion is a no-op today;
+  // the flag still matters for the provider-visible ToS caveats.
+  assert.equal(all.documentedMonthlyTokens - clean.documentedMonthlyTokens, 0);
   assert.equal(clean.documentedMonthlyTokens, 116_036_000);
-  // W10: 28 legacy provider budgets, minus one ToS-avoid provider.
   assert.equal(clean.providerCount, 27);
 });

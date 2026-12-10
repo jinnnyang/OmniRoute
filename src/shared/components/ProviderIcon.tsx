@@ -144,7 +144,6 @@ const KNOWN_SVGS = new Set([
   "inference",
   "kenari",
   "kimi",
-  "kiro",
   "krutrim",
   "lambda",
   "liquid",

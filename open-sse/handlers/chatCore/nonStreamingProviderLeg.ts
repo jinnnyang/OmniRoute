@@ -753,7 +753,7 @@ export async function runNonStreamingProviderLeg(
     );
 
     // -- Model-unavailable -> family fallback (initial only) --------------------
-    if (allowModelFallback && isModelUnavailableError(statusCode, message, provider)) {
+    if (allowModelFallback && isModelUnavailableError(statusCode, message)) {
       const triedModels = new Set<string>([currentModel]);
       const nextModel = await familyFallback.getNext(currentModel, triedModels);
       if (nextModel) {

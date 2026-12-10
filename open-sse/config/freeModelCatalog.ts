@@ -490,7 +490,6 @@ export const FREE_QUOTA_UNIT: Record<string, FreeQuotaUnit> = {
   modelscope: "requests",
   huggingchat: "credits",
   huggingface: "credits",
-  kiro: "credits",
   "zylo-api": "tokens",
   requesty: "requests",
   routeway: "requests",

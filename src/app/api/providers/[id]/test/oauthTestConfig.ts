@@ -313,14 +313,6 @@ export const OAUTH_TEST_CONFIG: Record<string, OAuthTestConfigEntry> = {
   // cline API key connections (dual-auth path) use the default live-probe.
   // ClinePass reuses the same WorkOS OAuth flow and token lifecycle as Cline.
   clinepass: CLINE_OAUTH_TEST_CONFIG,
-  kiro: {
-    checkExpiry: true,
-    refreshable: true,
-  },
-  "amazon-q": {
-    checkExpiry: true,
-    refreshable: true,
-  },
   "codebuddy-cn": {
     // Upstream test endpoint mirrors "tokenExists: true" from the CodeBuddy port —
     // validate auth via token presence + refresh path. Live connectivity is

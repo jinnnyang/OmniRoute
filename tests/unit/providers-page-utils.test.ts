@@ -1071,7 +1071,7 @@ test("connectionMatchesProviderCard counts a dual-auth provider's PAT (apikey) c
     true
   );
   assert.equal(
-    connectionMatchesProviderCard({ provider: "kiro", authType: "api_key" }, "kiro", "oauth"),
+    connectionMatchesProviderCard({ provider: "kimi-coding", authType: "api_key" }, "kimi-coding", "oauth"),
     true
   );
   assert.equal(

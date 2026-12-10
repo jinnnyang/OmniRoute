@@ -42,8 +42,6 @@ export const SUPPORTED_WIZARD_OAUTH_PROVIDER_IDS = new Set([
   "kimi-coding",
   "github",
   "gitlab-duo",
-  "kiro",
-  "amazon-q",
   "cursor",
   "kilocode",
   "cline",

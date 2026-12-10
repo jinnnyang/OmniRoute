@@ -777,7 +777,7 @@ export async function runProviderExecutionPipeline(
       const { fallbackMessage, overflowMessage } = await readModelFallbackMessages(
         attempt.response
       );
-      if (isModelUnavailableError(status, fallbackMessage, target.provider)) {
+      if (isModelUnavailableError(status, fallbackMessage)) {
         const nextModel = await resolveFamilyFallback(
           wire.currentModel,
           wire.triedModels,

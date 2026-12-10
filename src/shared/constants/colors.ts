@@ -86,7 +86,6 @@ export function neutralBadge(label: string): LabeledBadgeColors {
 
 export const PROVIDER_COLORS: Record<string, LabeledBadgeColors> = {
   github: labeled("chart-3", "GitHub"),
-  kiro: labeled("chart-8", "Kiro"),
   antigravity: labeled("chart-2", "AG"),
   claude: labeled("chart-6", "Claude"),
   codex: labeled("chart-4", "Codex"),

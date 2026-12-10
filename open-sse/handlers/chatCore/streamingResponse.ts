@@ -1197,7 +1197,7 @@ async function runStreamingResponseInner(deps: StreamingDeps) {
     // Before returning a model-unavailable error upstream, try sibling models
     // from the same family. This keeps the request alive on the same account
     // instead of failing the entire combo.
-    if (!pipelineRecovered && isModelUnavailableError(statusCode, message, provider)) {
+    if (!pipelineRecovered && isModelUnavailableError(statusCode, message)) {
       const nextModel = await familyFallback.getNext(currentModel, triedModels);
       if (nextModel) {
         triedModels.add(nextModel);

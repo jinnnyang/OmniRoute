@@ -35,11 +35,11 @@ export const ROTATION_LOCK_GROUP: Record<string, string> = {
   // already listed in tokenHealthCheck's ROTATING_REFRESH_PROVIDERS, so sibling
   // connections could refresh concurrently and present superseded tokens.
   cline: "cline",
+  // Openference rotates one-time-use refresh tokens on its own endpoint; a
+  // concurrent sibling refresh would burn the token, so it gets its own lane.
   // Amazon Q dispatches to the same refreshKiroToken backend as kiro, so sibling
   // Kiro-IdP connections must not POST their rotating refresh tokens concurrently.
   "amazon-q": "kiro",
-  // Openference rotates one-time-use refresh tokens on its own endpoint; a
-  // concurrent sibling refresh would burn the token, so it gets its own lane.
   openference: "openference",
   // RenderHour rotates its refresh tokens (rhrt_*): each refresh returns a new pair
   // and the old token stops working at once, so siblings get their own lane.

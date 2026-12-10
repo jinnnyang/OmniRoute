@@ -28,7 +28,6 @@ export const FREE_TIER_BUDGETS: Record<string, number> = {
   cohere: 800_000,
   sambanova: 480_000,
   morph: 160_000,
-  kiro: 25_000,
   "zylo-api": 6_000_000,
   requesty: 4_800_000,
   routeway: 4_800_000,
@@ -69,8 +68,6 @@ export const FREE_TIER_TOS: Record<string, TosVerdict> = {
   "agnes-cn": "caution",
   agy: "avoid",
   antigravity: "avoid", // Both registered IDs use the same Antigravity integration.
-  kiro: "avoid",
-  "amazon-q": "avoid",
   "muse-spark-web": "avoid",
   "t3-web": "avoid",
   modal: "avoid",
