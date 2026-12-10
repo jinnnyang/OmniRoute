@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { getOpenrouterUsage } from "../../open-sse/services/usage/openrouter.ts";
 import { correctFromRateLimitHeaders } from "../../open-sse/services/openrouterFreeWindow.ts";
 import { mock } from "node:test";
-import { buildKiroUsageResult } from "../../open-sse/services/usage/kiro.ts";
 import { buildCodexUsageQuotas } from "../../open-sse/services/codexUsageQuotas.ts";
 import { getDevinCliUsage } from "../../open-sse/services/usage/devinCli.ts";
 import { getKimiUsage } from "../../open-sse/services/usage/kimi.ts";
@@ -42,24 +41,6 @@ function varint(value: number): number[] {
 }
 function message(field: number, bytes: number[]): number[] {
   return [...varint(field * 8 + 2), ...varint(bytes.length), ...bytes];
-}
-export function kiro(base: number, trial = base) {
-  const result = buildKiroUsageResult({
-    nextDateReset: resetAt,
-    usageBreakdownList: [
-      {
-        resourceType: "AGENTIC_REQUEST",
-        currentUsageWithPrecision: 100 - base,
-        usageLimitWithPrecision: 100,
-        freeTrialInfo: {
-          currentUsageWithPrecision: 100 - trial,
-          usageLimitWithPrecision: 100,
-        },
-      },
-    ],
-  });
-  assert.ok("quotas" in result);
-  return result;
 }
 export function codex(plan: number, spark: number | null = plan, review = plan, credits?: object) {
   const window = (remaining: number, seconds: number) => ({

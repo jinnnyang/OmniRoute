@@ -92,7 +92,6 @@ async function route(
 const table: Fixture[] = [];
 for (const [provider, builder, model] of [
   ["openrouter", f.openrouter, "openai/gpt-5"],
-  ["kiro", f.kiro, "claude-sonnet-4"],
   ["codex", f.codex, "gpt-5.4"],
   ["claude", f.claude, "claude-opus-4"],
   ["devin-cli", f.devin, "devin"],
@@ -117,31 +116,6 @@ for (const [provider, builder, model] of [
       permitted: pct > 0,
     });
 }
-for (const [base, trial] of [
-  [80, 0],
-  [0, 80],
-])
-  table.push({
-    name: `Kiro alternatives ${base}/${trial}`,
-    provider: "kiro",
-    raw: () => f.kiro(base, trial),
-    permitted: true,
-    fill: 80,
-  });
-table.push({
-  name: "Kiro window-specific cutoff selects actually usable alternative",
-  provider: "kiro",
-  raw: () => f.kiro(80, 20),
-  permitted: true,
-  fill: 20,
-  cutoffs: { agentic_request: 90 },
-});
-table.push({
-  name: "Kiro another exhausted resource still blocks",
-  provider: "kiro",
-  raw: () => ({ quotas: { ...f.kiro(80, 0).quotas, storage: f.quota(0) } }),
-  permitted: false,
-});
 const extra = { ...f.claude(0), extraUsage: { is_enabled: true, utilization: 10 } };
 const paid = { has_credits: true, balance: "50" };
 const exceptions: Fixture[] = [

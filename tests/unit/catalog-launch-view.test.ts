@@ -38,7 +38,6 @@ const apiKeysDb = await import("../../src/lib/db/apiKeys.ts");
 const launchSessions = await import("../../src/lib/db/launchSessions.ts");
 const { viewHash } = await import("../../src/shared/launch/viewSelect.ts");
 const { hasManageScope } = await import("../../src/shared/constants/managementScopes.ts");
-const { aiHordeImageCatalog } = await import("../../open-sse/services/aihordeImageCatalog.ts");
 const catalog = await import("../../src/app/api/v1/models/catalog.ts");
 const { applyLaunchView, launchViewFromKeyMetadata, launchViewCacheKeySuffix } =
   await import("../../src/app/api/v1/models/catalogLaunchView.ts");
@@ -277,8 +276,6 @@ test("a revoked session or a revoked parent rejects the olx bearer like a bad ke
 const FIXTURE_MODELS = ["lv-alpha", "lv-bravo", "lv-charlie", "lv-delta"];
 
 async function seedCatalog() {
-  aiHordeImageCatalog.setFetch(async () => Response.json([]));
-  await aiHordeImageCatalog.ensureFresh();
   await settingsDb.updateSettings({
     password: "catalog-launch-view-test-password",
     requireLogin: true,
@@ -384,8 +381,6 @@ test("a launch token without a view gets the parent's normal catalog", async () 
 // ------------------------------- regressions: anonymous posture and parent regeneration
 
 async function seedOpenPostureConnection() {
-  aiHordeImageCatalog.setFetch(async () => Response.json([]));
-  await aiHordeImageCatalog.ensureFresh();
   await settingsDb.updateSettings({ hideAutoCombos: true, hideNoThinkVariants: true });
   const { id } = await providersDb.createProviderConnection({
     provider: "groq",

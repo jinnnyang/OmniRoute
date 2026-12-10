@@ -12,7 +12,6 @@ import {
   fetchGitHubCopilotModels,
   fetchGheCopilotModels,
 } from "../../open-sse/services/githubCopilotModels";
-import { fetchKiroAvailableModels, clearKiroModelCache } from "../../open-sse/services/kiroModels";
 import { resolveClineModels } from "../../open-sse/services/clinepassModels";
 
 /**
@@ -43,7 +42,6 @@ function assertCarriesNoUpstreamText(failure: unknown) {
 
 test.beforeEach(() => {
   clearCodexGithubCatalogCacheForTests();
-  clearKiroModelCache();
 });
 
 test("the copilot discovery reports why it fell back to the static catalog", async () => {
@@ -140,44 +138,6 @@ test("the enterprise copilot discovery reports why it found no model", async () 
     },
   });
   assert.deepEqual(broken.failure, UPSTREAM_ERROR);
-});
-
-test("the kiro discovery reports why it fell back to the static catalog", async () => {
-  const withoutToken = await fetchKiroAvailableModels({
-    accessToken: null,
-    fetchImpl: async () => {
-      assert.fail("no token must not fetch");
-    },
-  });
-  assert.deepEqual(withoutToken.failure, NO_CREDENTIAL);
-  assert.equal(withoutToken.source, "fallback");
-
-  const unauthorized = await fetchKiroAvailableModels({
-    accessToken: "tok",
-    fetchImpl: async () => new Response("nope", { status: 401 }),
-  });
-  assert.deepEqual(unauthorized.failure, { status: 401 });
-
-  const emptyCatalog = await fetchKiroAvailableModels({
-    accessToken: "tok",
-    fetchImpl: async () => Response.json({ models: [] }),
-  });
-  assert.deepEqual(emptyCatalog.failure, EMPTY_CATALOG);
-
-  const broken = await fetchKiroAvailableModels({
-    accessToken: "tok",
-    fetchImpl: async () => {
-      throw new Error("network down");
-    },
-  });
-  assert.deepEqual(broken.failure, UPSTREAM_ERROR);
-
-  const live = await fetchKiroAvailableModels({
-    accessToken: "tok",
-    fetchImpl: async () => Response.json({ models: [{ id: "kiro-model" }] }),
-  });
-  assert.equal(live.source, "api");
-  assert.equal(live.failure, undefined);
 });
 
 test("the cline discovery reports why the catalog could not be resolved", async () => {

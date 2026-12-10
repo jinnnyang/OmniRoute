@@ -425,10 +425,13 @@ test("calendar weekly window does not move when the pool's accounts reset", asyn
   assert.equal(providerAfter.weeklySpentUsd, 0);
 });
 
-test("calendar weekly window uses the process timezone when no timezone is configured", async () => {
-  const metadata = await seedSharedPoolKey("pool-process-tz");
+test("calendar weekly window uses the configured UTC timezone", async () => {
+  const metadata = await seedSharedPoolKey("pool-utc-tz");
   const status = await withWeeklyWindowEnv(
-    { OMNIROUTE_API_KEY_WEEKLY_WINDOW: "calendar", TZ: "UTC" },
+    {
+      OMNIROUTE_API_KEY_WEEKLY_WINDOW: "calendar",
+      OMNIROUTE_API_KEY_WEEKLY_WINDOW_TIMEZONE: "UTC",
+    },
     () => usageLimits.getApiKeyUsageLimitStatus(metadata, sharedPoolDeps(POOL_NOW))
   );
 

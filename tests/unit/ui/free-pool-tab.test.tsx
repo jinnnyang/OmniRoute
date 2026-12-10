@@ -2,7 +2,7 @@
 import React, { act } from "react";
 import { createRoot } from "react-dom/client";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import deMessages from "../../../src/i18n/messages/de.json";
+import zhCNMessages from "../../../src/i18n/messages/zh-CN.json";
 
 // ── Mocks ─────────────────────────────────────────────────────────────────────
 
@@ -97,7 +97,7 @@ afterEach(() => {
 // ── Tests ─────────────────────────────────────────────────────────────────────
 
 describe("FreePoolTab source toggles", () => {
-  it("has every render-critical German translation", () => {
+  it("has every render-critical zh-CN translation", () => {
     const requiredKeys = [
       "freePoolTab",
       "proxyFreePoolFilterProtocol",
@@ -123,7 +123,7 @@ describe("FreePoolTab source toggles", () => {
     ] as const;
 
     for (const key of requiredKeys) {
-      expect(deMessages.settings[key], `missing settings.${key}`).toBeTruthy();
+      expect(zhCNMessages.settings[key], `missing settings.${key}`).toBeTruthy();
     }
   });
 

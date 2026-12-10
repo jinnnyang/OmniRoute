@@ -37,7 +37,6 @@ const modelsDb = await import("../../../src/lib/db/models.ts");
 const settingsDb = await import("../../../src/lib/db/settings.ts");
 const apiKeysDb = await import("../../../src/lib/db/apiKeys.ts");
 const { viewHash } = await import("../../../src/shared/launch/viewSelect.ts");
-const { aiHordeImageCatalog } = await import("../../../open-sse/services/aihordeImageCatalog.ts");
 const catalog = await import("../../../src/app/api/v1/models/catalog.ts");
 const { launchViewCacheKeySuffix, isCodexShapedLaunchView } =
   await import("../../../src/app/api/v1/models/catalogLaunchView.ts");
@@ -95,8 +94,6 @@ let seeded = false;
 async function seedCatalog() {
   if (seeded) return;
   seeded = true;
-  aiHordeImageCatalog.setFetch(async () => Response.json([]));
-  await aiHordeImageCatalog.ensureFresh();
   await settingsDb.updateSettings({
     password: "launch-codex-shape-test-password",
     requireLogin: true,

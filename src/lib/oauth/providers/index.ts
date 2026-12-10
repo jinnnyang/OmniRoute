@@ -20,7 +20,6 @@ import { kimiCoding } from "./kimi-coding";
 import { github } from "./github";
 import { gheCopilot } from "./ghe-copilot";
 import { gitlabDuo } from "./gitlab-duo";
-import { kiro } from "./kiro";
 import { cursor } from "./cursor";
 import { trae } from "./trae";
 import { kilocode } from "./kilocode";
@@ -53,8 +52,6 @@ export const PROVIDERS = {
   github,
   "ghe-copilot": gheCopilot,
   "gitlab-duo": gitlabDuo,
-  kiro,
-  "amazon-q": kiro,
   cursor,
   trae,
   kilocode,

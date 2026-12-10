@@ -2,7 +2,7 @@
  * Unit tests for i18n key additions in the translator namespace (F1).
  *
  * Verifies that all ~51 new keys added by F1 are present in both en.json
- * and pt-BR.json, and that pt-BR translations are not identical to English
+ * and zh-CN.json, and that zh-CN translations are not identical to English
  * for the keys that should obviously differ.
  *
  * Also includes a non-regression check that old keys still exist.
@@ -20,12 +20,12 @@ const en = JSON.parse(
   readFileSync(resolve(ROOT, "src/i18n/messages/en.json"), "utf-8")
 ) as Record<string, unknown>;
 
-const ptBR = JSON.parse(
-  readFileSync(resolve(ROOT, "src/i18n/messages/pt-BR.json"), "utf-8")
+const zhCN = JSON.parse(
+  readFileSync(resolve(ROOT, "src/i18n/messages/zh-CN.json"), "utf-8")
 ) as Record<string, unknown>;
 
 const enTranslator = (en["translator"] ?? {}) as Record<string, unknown>;
-const ptBRTranslator = (ptBR["translator"] ?? {}) as Record<string, unknown>;
+const zhTranslator = (zhCN["translator"] ?? {}) as Record<string, unknown>;
 
 // ─── New keys added by F1 ─────────────────────────────────────────────────────
 
@@ -151,28 +151,28 @@ describe("F1 new keys — present in en.json", () => {
   }
 });
 
-describe("F1 new keys — present in pt-BR.json", () => {
+describe("F1 new keys — present in zh-CN.json", () => {
   for (const key of NEW_KEYS) {
-    it(`pt-BR.translator.${key} exists`, () => {
+    it(`zh-CN.translator.${key} exists`, () => {
       assert.ok(
-        key in ptBRTranslator,
-        `Missing key "translator.${key}" in pt-BR.json`
+        key in zhTranslator,
+        `Missing key "translator.${key}" in zh-CN.json`
       );
-      const val = ptBRTranslator[key];
-      assert.ok(typeof val === "string" && val.length > 0, `Key "translator.${key}" is empty in pt-BR`);
+      const val = zhTranslator[key];
+      assert.ok(typeof val === "string" && val.length > 0, `Key "translator.${key}" is empty in zh-CN`);
     });
   }
 });
 
 describe("PT-BR translations differ from English for obviously translated keys", () => {
   for (const key of OBVIOUSLY_TRANSLATED_IN_PT) {
-    it(`translator.${key} is different between en and pt-BR`, () => {
+    it(`translator.${key} is different between en and zh-CN`, () => {
       const enVal = enTranslator[key];
-      const ptVal = ptBRTranslator[key];
+      const zhVal = zhTranslator[key];
       assert.notEqual(
         enVal,
-        ptVal,
-        `Key "translator.${key}" has identical en and pt-BR values: "${enVal}"`
+        zhVal,
+        `Key "translator.${key}" has identical en and zh-CN values: "${enVal}"`
       );
     });
   }
@@ -189,12 +189,12 @@ describe("Non-regression — old keys still exist in en.json", () => {
   }
 });
 
-describe("Non-regression — old keys still exist in pt-BR.json", () => {
+describe("Non-regression — old keys still exist in zh-CN.json", () => {
   for (const key of OLD_KEYS_MUST_SURVIVE) {
-    it(`pt-BR.translator.${key} still exists`, () => {
+    it(`zh-CN.translator.${key} still exists`, () => {
       assert.ok(
-        key in ptBRTranslator,
-        `Old key "translator.${key}" was removed from pt-BR.json (regression!)`
+        key in zhTranslator,
+        `Old key "translator.${key}" was removed from zh-CN.json (regression!)`
       );
     });
   }
@@ -210,12 +210,12 @@ describe("F1 total new keys count", () => {
     );
   });
 
-  it(`all ${NEW_KEYS.length} new keys exist in pt-BR.json`, () => {
-    const missingKeys = NEW_KEYS.filter((k) => !(k in ptBRTranslator));
+  it(`all ${NEW_KEYS.length} new keys exist in zh-CN.json`, () => {
+    const missingKeys = NEW_KEYS.filter((k) => !(k in zhTranslator));
     assert.equal(
       missingKeys.length,
       0,
-      `Missing ${missingKeys.length} keys in pt-BR.json: ${missingKeys.join(", ")}`
+      `Missing ${missingKeys.length} keys in zh-CN.json: ${missingKeys.join(", ")}`
     );
   });
 });

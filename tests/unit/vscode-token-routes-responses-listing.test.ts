@@ -22,7 +22,6 @@ const providersDb = await import("../../src/lib/db/providers.ts");
 const settingsDb = await import("../../src/lib/db/settings.ts");
 const apiKeysDb = await import("../../src/lib/db/apiKeys.ts");
 const modelsDb = await import("../../src/lib/db/models.ts");
-const { aiHordeImageCatalog } = await import("../../open-sse/services/aihordeImageCatalog.ts");
 const vscodeModelsRoute = await import("../../src/app/api/v1/vscode/[token]/models/route.ts");
 const vscodeTagsRoute = await import("../../src/app/api/v1/vscode/[token]/api/tags/route.ts");
 const vscodeShowRoute = await import("../../src/app/api/v1/vscode/[token]/api/show/route.ts");
@@ -48,11 +47,7 @@ test.after(async () => {
   fs.rmSync(TEST_DATA_DIR, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
 });
 
-test("vscode Ollama-compatible tags/show routes (token + raw) expose Codex-discovered responses-format GPT models", async (t) => {
-  // This tests Codex listing, not live image discovery. The unified catalog also
-  // refreshes AI Horde; an unrelated slow network call can hit its 8s build deadline.
-  // Keep the image snapshot empty without changing Codex data or the production timeout.
-  t.mock.method(aiHordeImageCatalog, "ensureFresh", async () => {});
+test("vscode Ollama-compatible tags/show routes (token + raw) expose Codex-discovered responses-format GPT models", async () => {
   await settingsDb.updateSettings({
     requireLogin: true,
     password: "hashed-password",

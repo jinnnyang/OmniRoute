@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import Breadcrumbs from "../../src/shared/components/Breadcrumbs";
-import ptBrMessages from "../../src/i18n/messages/pt-BR.json";
+import zhCNMessages from "../../src/i18n/messages/zh-CN.json";
 
 let labels: Record<string, string> = {};
 const translate = Object.assign(
@@ -61,16 +61,16 @@ describe("Breadcrumbs missing translation fallback", () => {
   });
 
   it("uses localized breadcrumb labels when Radar and setup translations exist", async () => {
-    labels = ptBrMessages.breadcrumbs;
+    labels = zhCNMessages.breadcrumbs;
     const container = document.createElement("div");
     document.body.appendChild(container);
     const root = createRoot(container);
 
     await act(async () => root.render(<Breadcrumbs />));
 
-    expect(container.textContent).toContain("Painel");
-    expect(container.textContent).toContain("Radar");
-    expect(container.textContent).toContain("Configuração");
+    expect(container.textContent).toContain(zhCNMessages.breadcrumbs.dashboard);
+    expect(container.textContent).toContain(zhCNMessages.breadcrumbs.radar);
+    expect(container.textContent).toContain(zhCNMessages.breadcrumbs.setup);
     expect(translate).toHaveBeenCalledWith("radar");
     expect(translate).toHaveBeenCalledWith("setup");
     act(() => root.unmount());

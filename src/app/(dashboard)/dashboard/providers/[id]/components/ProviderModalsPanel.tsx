@@ -7,7 +7,6 @@ import type { RiskNoticeVariant } from "@/shared/constants/providers";
 import {
   ConfirmModal,
   OAuthModal,
-  KiroOAuthWrapper,
   CursorAuthModal,
   TraeAuthModal,
   ProxyConfigModal,
@@ -270,15 +269,7 @@ export default function ProviderModalsPanel({
         />
       )}
       {!isUpstreamProxyProvider &&
-        (providerId === "kiro" || providerId === "amazon-q" ? (
-          <KiroOAuthWrapper
-            isOpen={showOAuthModal}
-            reauthConnection={reauthConnection}
-            providerInfo={{ ...providerInfo, id: providerId }}
-            onSuccess={handleOAuthSuccess}
-            onClose={() => setShowOAuthModal(false)}
-          />
-        ) : providerId === "chatgpt" ? (
+        (providerId === "chatgpt" ? (
           <ChatGptOAuthModal
             isOpen={showOAuthModal}
             reauthConnection={reauthConnection}

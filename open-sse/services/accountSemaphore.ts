@@ -328,7 +328,10 @@ export function acquireMany(
       );
       drainQueues();
     }, timeoutMs);
-    request.timer.unref?.();
+    // The timeout timer drives the pending acquireMany promise: it must stay
+    // ref'd until it fires or the request settles, otherwise the event loop can
+    // drain before the rejection settles and the caller hangs. Only the
+    // fire-and-forget cleanup timer (scheduleCleanup) is unref'd.
     if (signal) {
       request.abortListener = () => {
         if (request.settled) return;

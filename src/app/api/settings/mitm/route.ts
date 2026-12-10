@@ -14,7 +14,6 @@ import {
   resolveActiveMitmCert,
 } from "@/mitm/cert/activeCert";
 import { isMitmSudoPasswordRequired, resolveMitmSudoPassword } from "@/mitm/sudoGate";
-import { KIRO_MITM_PROFILE } from "@/mitm/targets/kiro";
 import { ANTIGRAVITY_MITM_PROFILE } from "@/mitm/targets/antigravity";
 
 type MitmTargetRoute = {
@@ -96,15 +95,6 @@ function defaultTargets(port = DEFAULT_PORT): MitmTargetRoute[] {
       localPort: port,
       endpoints: ANTIGRAVITY_MITM_PROFILE.apiEndpoints,
       enabled: true,
-    },
-    {
-      id: KIRO_MITM_PROFILE.id,
-      name: KIRO_MITM_PROFILE.name,
-      targetHost: KIRO_MITM_PROFILE.targetHost,
-      targetPort: KIRO_MITM_PROFILE.targetPort,
-      localPort: KIRO_MITM_PROFILE.localPort,
-      endpoints: KIRO_MITM_PROFILE.apiEndpoints,
-      enabled: false,
     },
   ];
 }

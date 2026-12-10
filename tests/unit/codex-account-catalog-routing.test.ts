@@ -11,8 +11,6 @@ process.env.DATA_DIR = TEST_DATA_DIR;
 mock.method(globalThis, "fetch", async () => {
   throw new Error("Unexpected external fetch in synthetic Codex inventory test");
 });
-const { aiHordeImageCatalog } = await import("../../open-sse/services/aihordeImageCatalog.ts");
-aiHordeImageCatalog.setFetch(async () => Response.json([]));
 
 const core = await import("../../src/lib/db/core.ts");
 const providersDb = await import("../../src/lib/db/providers.ts");

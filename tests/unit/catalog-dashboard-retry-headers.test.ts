@@ -18,7 +18,6 @@ const core = await import("../../src/lib/db/core.ts");
 const settings = await import("../../src/lib/db/settings.ts");
 const { GET } = await import("../../src/app/api/models/catalog/route.ts");
 const catalogCache = await import("../../src/app/api/v1/models/catalogCache.ts");
-const { aiHordeImageCatalog } = await import("../../open-sse/services/aihordeImageCatalog.ts");
 
 test.after(() => {
   core.resetDbInstance();
@@ -34,8 +33,6 @@ test("dashboard catalog preserves retry headers for a real cold-build timeout", 
   });
   // Pause only the external HTTP boundary; exercise the real builder and adapter.
   const upstream = Promise.withResolvers<Response>();
-  aiHordeImageCatalog.clear();
-  aiHordeImageCatalog.setFetch(() => upstream.promise);
   try {
     const response = await GET(new Request("http://localhost/api/models/catalog"));
     assert.equal(response.status, 503);

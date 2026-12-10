@@ -171,7 +171,6 @@
           "files": [
             "changelog.d/features/21306-aihorde-catalog-background-refresh.md",
             "docs/reference/FEATURE_FLAGS.md",
-            "open-sse/services/aihordeImageCatalog.ts",
             "src/i18n/messages/en.json",
             "src/shared/constants/featureFlagDefinitionsExtras.ts",
             "tests/unit/aihorde-catalog-background-refresh.test.ts",

@@ -16,7 +16,6 @@ const catalog = await import("../../src/app/api/v1/models/catalog.ts");
 const models = await import("../../src/lib/db/models.ts");
 const settings = await import("../../src/lib/db/settings.ts");
 const dbSettings = await import("../../src/lib/db/databaseSettings.ts");
-const { aiHordeImageCatalog } = await import("../../open-sse/services/aihordeImageCatalog.ts");
 const { invalidateModelCatalogCache } = await import("../../src/lib/db/readCache.ts");
 const launchSessions = await import("../../src/lib/db/launchSessions.ts");
 const { viewHash } = await import("../../src/shared/launch/viewSelect.ts");
@@ -61,8 +60,6 @@ async function readCatalog(key: string) {
 }
 
 test.before(async () => {
-  aiHordeImageCatalog.setFetch(async () => Response.json([]));
-  await aiHordeImageCatalog.ensureFresh();
   await settings.updateSettings({ hideAutoCombos: true, hideNoThinkVariants: true });
   alphaConnection = await seedGroqModel(modelA);
   bravoConnection = await seedGroqModel(modelB);

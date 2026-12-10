@@ -19,7 +19,9 @@ const src = readFileSync(PAGE, "utf8");
 const en = JSON.parse(readFileSync(join(ROOT, "src/i18n/messages/en.json"), "utf8")) as {
   apiManager: Record<string, string>;
 };
-const pt = JSON.parse(readFileSync(join(ROOT, "src/i18n/messages/pt-BR.json"), "utf8")) as {
+const zhCN = JSON.parse(
+  readFileSync(join(ROOT, "src/i18n/messages/zh-CN.json"), "utf8")
+) as {
   apiManager: Record<string, string>;
 };
 
@@ -50,9 +52,9 @@ test("api-manager differentiates quota keys (pill + groups + mode)", () => {
   );
 });
 
-test("api-manager: new i18n keys exist in both en and pt-BR", () => {
+test("api-manager: new i18n keys exist in both en and zh-CN", () => {
   for (const k of ["normalKeysSection", "quotaKeysSection", "quotaPill", "quotaModeOnly"]) {
     assert.ok(en.apiManager[k], `en apiManager.${k}`);
-    assert.ok(pt.apiManager[k], `pt-BR apiManager.${k}`);
+    assert.ok(zhCN.apiManager[k], `zh-CN apiManager.${k}`);
   }
 });

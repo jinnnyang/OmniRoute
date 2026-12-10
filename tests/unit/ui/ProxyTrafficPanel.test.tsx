@@ -5,7 +5,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import ProxyTrafficPanel from "../../../src/app/(dashboard)/dashboard/settings/components/proxy/ProxyTrafficPanel";
 import { deepMergeFallback } from "../../../src/i18n/request";
 import en from "../../../src/i18n/messages/en.json";
-import de from "../../../src/i18n/messages/de.json";
+import zhCN from "../../../src/i18n/messages/zh-CN.json";
 
 vi.unmock("next-intl");
 
@@ -45,17 +45,17 @@ afterEach(() => {
 });
 
 it(
-  "real EN and deep-merged DE providers show separate route totals and refresh/error states",
+  "real EN and deep-merged zh-CN providers show separate route totals and refresh/error states",
   { timeout: 10000 },
   async () => {
     vi.stubGlobal("fetch", fetchMock);
     for (const [locale, messages] of [
       ["en", en],
-      ["de", deepMergeFallback(structuredClone(de), en)],
+      ["zh-CN", deepMergeFallback(structuredClone(zhCN), en)],
     ] as const) {
       const labels = messages.settings.proxyTraffic;
-      if (locale === "de") {
-        expect(labels.title).toBe(de.settings.proxyTraffic.title);
+      if (locale === "zh-CN") {
+        expect(labels.title).toBe(zhCN.settings.proxyTraffic.title);
         expect(labels.title).not.toBe(en.settings.proxyTraffic.title);
       }
       let resolve!: (value: Response) => void;

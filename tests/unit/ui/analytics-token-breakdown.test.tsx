@@ -10,7 +10,7 @@ import { NextIntlClientProvider } from "next-intl";
 import TokenBreakdownCards from "@/shared/components/analytics/TokenBreakdownCards";
 import type { AnalyticsTokenSummary } from "@/shared/utils/analyticsTokenBreakdown";
 import en from "@/i18n/messages/en.json";
-import fa from "@/i18n/messages/fa.json";
+import zhCN from "@/i18n/messages/zh-CN.json";
 import namespaces from "@/i18n/routeNamespaces.generated.json";
 import { pickMessages } from "@/i18n/pickMessages";
 import { deepMergeFallback } from "@/i18n/request";
@@ -37,7 +37,7 @@ function renderCards(
       locale={locale}
       timeZone="UTC"
       messages={pickMessages(
-        locale === "fa" ? deepMergeFallback(structuredClone(fa), en) : en,
+        locale === "zh-CN" ? deepMergeFallback(structuredClone(zhCN), en) : en,
         namespaces.sections.analytics
       )}
       onError={(error) => {
@@ -210,11 +210,11 @@ describe("Analytics token cards", () => {
     expect(screen.getByText(en.analytics.inputSplitUnavailable)).toBeTruthy();
   });
 
-  it("preserves Persian labels and uses the production English fallback for untranslated keys", () => {
-    const localized = deepMergeFallback(structuredClone(fa), en) as typeof en;
-    renderCards(summary, "exact", "fa");
-    expect(fa.stats.totalInputTokens).not.toBe(en.stats.totalInputTokens);
-    expect(count(fa.stats.totalInputTokens, "10,000")).toBeTruthy();
+  it("preserves zh-CN labels and uses the production English fallback for untranslated keys", () => {
+    const localized = deepMergeFallback(structuredClone(zhCN), en) as typeof en;
+    renderCards(summary, "exact", "zh-CN");
+    expect(zhCN.stats.totalInputTokens).not.toBe(en.stats.totalInputTokens);
+    expect(count(zhCN.stats.totalInputTokens, "10,000")).toBeTruthy();
     expect(count(localized.analytics.cachedInputTokens, "6,000")).toBeTruthy();
     expect(screen.getByText(localized.analytics.inputTokensHint)).toBeTruthy();
     expect(screen.queryByText("analytics.cachedInputTokens")).toBeNull();
