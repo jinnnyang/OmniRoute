@@ -62,8 +62,6 @@ const PKCE_CALLBACK_SERVER_PROVIDERS = new Set(["codex", "xai-oauth", "grok-cli"
 // below for how the method choice is threaded into startOAuthFlow.
 const DEVICE_CODE_PROVIDERS = new Set([
   "github",
-  "kiro",
-  "amazon-q",
   "kimi-coding",
   "kilocode",
   "megabrain",
@@ -143,7 +141,6 @@ type OAuthModalProps = {
   providerInfo?: { name?: string } | null;
   onSuccess?: () => void;
   onClose: () => void;
-  idcConfig?: unknown;
   reauthConnection?: null | { id?: string };
 };
 
@@ -209,7 +206,6 @@ function LegacyOAuthModal({
   providerInfo,
   onSuccess,
   onClose,
-  idcConfig,
   reauthConnection,
 }: OAuthModalProps) {
   const t = useTranslations("oauthModal");
@@ -509,19 +505,6 @@ function LegacyOAuthModal({
             `/api/oauth/${provider}/device-code`,
             window.location.origin
           );
-          if (
-            (provider === "kiro" || provider === "amazon-q") &&
-            idcConfig &&
-            typeof idcConfig === "object"
-          ) {
-            const idc = idcConfig as { startUrl?: string; region?: string };
-            if (typeof idc.startUrl === "string" && idc.startUrl.trim()) {
-              deviceCodeUrl.searchParams.set("startUrl", idc.startUrl.trim());
-            }
-            if (typeof idc.region === "string" && idc.region.trim()) {
-              deviceCodeUrl.searchParams.set("region", idc.region.trim());
-            }
-          }
           if (provider === "ghe-copilot" && gheUrl.trim()) {
             deviceCodeUrl.searchParams.set("gheUrl", gheUrl.trim());
           }
@@ -546,21 +529,8 @@ function LegacyOAuthModal({
             else window.open(verifyUrl, "oauth_verify");
           }
 
-          // Start polling - pass extraData for Kiro (contains _clientId, _clientSecret).
-          // _authMethod must be forwarded too: pollToken falls back to "builder-id" without it,
-          // which makes postExchange skip the Q Developer profile lookup. An IdC connection then
-          // gets persisted with no profileArn and every usage call returns 403.
           const extraData =
-            provider === "kiro" || provider === "amazon-q"
-              ? {
-                  _clientId: data._clientId,
-                  _clientSecret: data._clientSecret,
-                  _region: data._region,
-                  _authMethod: data._authMethod,
-                }
-              : provider === "ghe-copilot" && gheUrl.trim()
-                ? { gheUrl: gheUrl.trim() }
-                : null;
+            provider === "ghe-copilot" && gheUrl.trim() ? { gheUrl: gheUrl.trim() } : null;
           startPolling(
             data.device_code,
             data.codeVerifier,
@@ -756,7 +726,6 @@ function LegacyOAuthModal({
       startPolling,
       onSuccess,
       reauthConnection,
-      idcConfig,
       gheUrl,
       invalidateDeviceFlow,
       grokBrowserMode,

@@ -4,7 +4,7 @@
 // file pins its public facade (providers.ts), the provider registry (ids + flow types), the
 // OAuth constants surface, the resolvePublicCred() wiring of the embedded public client ids
 // (Hard Rule #11 — values are asserted by SHAPE and by identity with resolvePublicCred, never
-// as literals), one provider's auth-url + code-exchange flow and the Kiro refresh flow with a
+// as literals), one provider's auth-url + code-exchange flow with a
 // fake fetch. No real network is touched. Current behavior that looks wrong is pinned under
 // `characterization: … currently …`.
 import test from "node:test";
@@ -81,7 +81,6 @@ test("oauth constants (src/lib/oauth/constants/oauth.ts) export exactly this sur
   assert.deepEqual(Object.keys(constants).sort(), [
     "AGY_CONFIG",
     "ANTIGRAVITY_CONFIG",
-    "AWS_REGION_PATTERN",
     "CLAUDE_CONFIG",
     "CLINE_CONFIG",
     "CODEBUDDY_CN_CONFIG",
@@ -98,7 +97,6 @@ test("oauth constants (src/lib/oauth/constants/oauth.ts) export exactly this sur
     "GROK_CLI_CONFIG",
     "KILOCODE_CONFIG",
     "KIMI_CODING_CONFIG",
-    "KIRO_CONFIG",
     "MEGABRAIN_CONFIG",
     "MINIMAX_CODE_CONFIG",
     "MUSE_CODE_CONFIG",
@@ -115,7 +113,6 @@ test("oauth constants (src/lib/oauth/constants/oauth.ts) export exactly this sur
     "XAI_OAUTH_CONFIG",
     "ZED_CONFIG",
     "ZED_HOSTED_CONFIG",
-    "assertValidAwsRegion",
   ]);
 });
 
@@ -343,13 +340,6 @@ test("device-code entry points reject non device-code providers", async () => {
     facade.pollForToken("claude", "device-code", "verifier", null),
     /Provider claude does not support device code flow/
   );
-});
-
-test("assertValidAwsRegion rejects anything outside the AWS region pattern before any fetch", () => {
-  assert.equal(constants.assertValidAwsRegion("us-east-1"), "us-east-1");
-  for (const bad of ["", "US-EAST-1", "us-east-1.evil.com", "../token", "us-east"]) {
-    assert.throws(() => constants.assertValidAwsRegion(bad), /Invalid region/);
-  }
 });
 
 test("token exchange/refresh failures embed the raw upstream body in the error message (routes sanitize)", async () => {

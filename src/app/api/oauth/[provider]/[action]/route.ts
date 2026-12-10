@@ -25,7 +25,6 @@ import {
 } from "@/models";
 import { getConsistentMachineId } from "@/shared/utils/machineId";
 import { isValidGheUrl } from "@/shared/validation/providerSpecificData";
-import { AWS_REGION_PATTERN } from "@/lib/oauth/constants/oauth";
 import {
   antigravityDegradedProjectState,
   antigravityPersistStatus,
@@ -249,8 +248,6 @@ export async function GET(
       }
 
       const authData = generateAuthData(provider, null);
-      const startUrl = searchParams.get("startUrl");
-      const region = searchParams.get("region") || "us-east-1";
       const gheUrl = searchParams.get("gheUrl");
       if (gheUrl && !isValidGheUrl(gheUrl)) {
         return NextResponse.json({ error: "gheUrl must be a valid HTTPS URL" }, { status: 400 });
@@ -261,11 +258,7 @@ export async function GET(
 
       // Request device code (through proxy if configured)
       let deviceData;
-      if (
-        NO_PKCE_DEVICE_CODE_PROVIDERS.has(provider) ||
-        provider === "kiro" ||
-        provider === "amazon-q"
-      ) {
+      if (NO_PKCE_DEVICE_CODE_PROVIDERS.has(provider)) {
         // These providers don't use PKCE for device code.
         if (provider === "ghe-copilot" && gheUrl) {
           // GHE Copilot targets the enterprise host configured via gheUrl
@@ -273,31 +266,6 @@ export async function GET(
             ...providerData.config,
             gheUrl,
           };
-          deviceData = await runWithProxyContextOrDirect(proxy, () =>
-            (requestDeviceCode as any)(provider, null, providerOverrideConfig)
-          );
-        } else if ((provider === "kiro" || provider === "amazon-q") && startUrl) {
-          // GHSA-7x63: `region` is interpolated into the AWS OIDC endpoint URLs
-          // below, which requestDeviceCode() then fetches. Validate it against the
-          // canonical AWS region shape before it can steer the outbound host to an
-          // attacker-chosen target (userinfo/fragment tricks → SSRF / metadata).
-          if (!AWS_REGION_PATTERN.test(region)) {
-            return NextResponse.json(
-              { error: "region must be a valid AWS region (e.g. us-east-1)" },
-              { status: 400 }
-            );
-          }
-          const providerOverrideConfig = {
-            ...providerData.config,
-            startUrl,
-            region,
-            skipIssuerUrlForRegistration: true,
-            registerClientUrl: `https://oidc.${region}.amazonaws.com/client/register`,
-            deviceAuthUrl: `https://oidc.${region}.amazonaws.com/device_authorization`,
-            tokenUrl: `https://oidc.${region}.amazonaws.com/token`,
-            ssoOidcEndpoint: `https://oidc.${region}.amazonaws.com`,
-          };
-
           deviceData = await runWithProxyContextOrDirect(proxy, () =>
             (requestDeviceCode as any)(provider, null, providerOverrideConfig)
           );
@@ -660,11 +628,6 @@ export async function POST(
         // Non-PKCE device providers do not receive a code verifier.
         result = await runWithProxyContextOrDirect(proxy, () =>
           (pollForToken as any)(provider, deviceCode)
-        );
-      } else if (provider === "kiro" || provider === "amazon-q") {
-        // Kiro needs extraData (clientId, clientSecret) from device code response
-        result = await runWithProxyContextOrDirect(proxy, () =>
-          (pollForToken as any)(provider, deviceCode, null, extraData)
         );
       } else {
         // Qwen and other providers use PKCE

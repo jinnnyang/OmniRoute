@@ -44,7 +44,6 @@ const {
   KILOCODE_CONFIG,
   KIMI_CODING_CONFIG,
   MEGABRAIN_CONFIG,
-  KIRO_CONFIG,
   OAUTH_TIMEOUT,
   PROVIDERS: OAUTH_PROVIDER_IDS,
   QODER_CONFIG,
@@ -80,8 +79,6 @@ const EXPECTED_PROVIDER_KEYS = [
   "github",
   "ghe-copilot",
   "gitlab-duo",
-  "kiro",
-  "amazon-q",
   "cursor",
   "trae",
   "kilocode",
@@ -124,8 +121,6 @@ const EXPECTED_CONFIG_BY_PROVIDER = {
   github: GITHUB_CONFIG,
   "ghe-copilot": GHE_COPILOT_CONFIG,
   "gitlab-duo": GITLAB_DUO_CONFIG,
-  kiro: KIRO_CONFIG,
-  "amazon-q": KIRO_CONFIG,
   cursor: CURSOR_CONFIG,
   kilocode: KILOCODE_CONFIG,
   megabrain: MEGABRAIN_CONFIG,
@@ -149,16 +144,6 @@ const EXPECTED_CONFIG_BY_PROVIDER = {
   "copilot-m365-web": M365_NATIVE_OAUTH_CONFIG,
 };
 
-const KIRO_REQUIRED_FIELDS = [
-  "registerClientUrl",
-  "deviceAuthUrl",
-  "tokenUrl",
-  "socialAuthEndpoint",
-  "socialLoginUrl",
-  "socialTokenUrl",
-  "socialRefreshUrl",
-  "authMethods",
-];
 const REQUIRED_FIELDS_BY_PROVIDER = {
   claude: ["authorizeUrl", "tokenUrl", "redirectUri", "scopes", "clientId"],
   codex: ["authorizeUrl", "tokenUrl", "scope", "clientId"],
@@ -179,8 +164,6 @@ const REQUIRED_FIELDS_BY_PROVIDER = {
     "codeChallengeMethod",
     "clientId",
   ],
-  kiro: KIRO_REQUIRED_FIELDS,
-  "amazon-q": KIRO_REQUIRED_FIELDS,
   cursor: ["apiEndpoint", "api3Endpoint", "agentEndpoint", "agentNonPrivacyEndpoint", "dbKeys"],
   kilocode: ["apiBaseUrl", "initiateUrl", "pollUrlBase"],
   megabrain: ["apiBaseUrl", "initiateUrl", "pollUrlBase"],
@@ -505,8 +488,6 @@ test("device and import-token providers expose the flow-specific fields expected
   const deviceProviders = [
     "kimi-coding",
     "github",
-    "kiro",
-    "amazon-q",
     "kilocode",
     "megabrain",
     "workbuddy",
@@ -533,8 +514,6 @@ test("device and import-token providers expose the flow-specific fields expected
   assert.notEqual(DEVIN_DESKTOP_CONFIG.apiServerUrl, DEVIN_DESKTOP_CONFIG.inferenceUrl);
   assert.equal("firebaseApiKey" in DEVIN_DESKTOP_CONFIG, false);
   assert.equal("firebaseTokenUrl" in DEVIN_DESKTOP_CONFIG, false);
-  assert.ok(Array.isArray(KIRO_CONFIG.authMethods));
-  assert.ok(KIRO_CONFIG.authMethods.includes("builder-id"));
 });
 
 test("provider-specific config shapes remain valid for special cases", () => {
@@ -542,7 +521,6 @@ test("provider-specific config shapes remain valid for special cases", () => {
   assert.ok(Array.isArray(ANTIGRAVITY_CONFIG.scopes) && ANTIGRAVITY_CONFIG.scopes.length > 0);
   assert.equal(typeof CODEX_CONFIG.extraParams.originator, "string");
   assert.equal(typeof QODER_CONFIG.extraParams.loginMethod, "string");
-  assert.ok(Array.isArray(KIRO_CONFIG.grantTypes) && KIRO_CONFIG.grantTypes.length > 0);
   assert.equal(typeof KILOCODE_CONFIG.pollUrlBase, "string");
 });
 
@@ -902,22 +880,8 @@ test("GitHub executes mocked device-code and profile enrichment flows", async ()
   assert.equal(mapped.providerSpecificData.githubEmail, "octo@example.com");
 });
 
-test("Kiro and KiloCode execute mocked device-code flows across their custom endpoints", async () => {
+test("KiloCode executes a mocked device-code flow across its custom endpoints", async () => {
   useFetchSequence([
-    jsonResponse({ clientId: "kiro-client", clientSecret: "kiro-secret" }),
-    jsonResponse({
-      deviceCode: "kiro-device",
-      userCode: "KIRO123",
-      verificationUri: "https://device.kiro.dev/verify",
-      verificationUriComplete: "https://device.kiro.dev/verify?code=KIRO123",
-      expiresIn: 600,
-      interval: 5,
-    }),
-    jsonResponse({
-      accessToken: "kiro-access",
-      refreshToken: "kiro-refresh",
-      expiresIn: 3600,
-    }),
     jsonResponse({
       code: "kilo-code",
       verificationUrl: "https://api.kilo.ai/device-auth/kilo-code",
@@ -929,15 +893,6 @@ test("Kiro and KiloCode execute mocked device-code flows across their custom end
     textResponse("", 410),
   ]);
 
-  const kiroDevice = await PROVIDERS.kiro.requestDeviceCode(KIRO_CONFIG);
-  const kiroPoll = await PROVIDERS.kiro.pollToken(
-    KIRO_CONFIG,
-    kiroDevice.device_code,
-    undefined,
-    kiroDevice
-  );
-  const kiroMapped = PROVIDERS.kiro.mapTokens(kiroPoll.data);
-
   const kiloDevice = await PROVIDERS.kilocode.requestDeviceCode(KILOCODE_CONFIG);
   const kiloApproved = await PROVIDERS.kilocode.pollToken(KILOCODE_CONFIG, kiloDevice.device_code);
   const kiloPending = await PROVIDERS.kilocode.pollToken(KILOCODE_CONFIG, kiloDevice.device_code);
@@ -945,8 +900,6 @@ test("Kiro and KiloCode execute mocked device-code flows across their custom end
   const kiloExpired = await PROVIDERS.kilocode.pollToken(KILOCODE_CONFIG, kiloDevice.device_code);
   const kiloMapped = PROVIDERS.kilocode.mapTokens(kiloApproved.data);
 
-  assert.equal(kiroMapped.accessToken, "kiro-access");
-  assert.equal(kiroMapped.providerSpecificData.clientId, "kiro-client");
   assert.equal(kiloApproved.ok, true);
   assert.equal(kiloPending.data.error, "authorization_pending");
   assert.equal(kiloDenied.data.error, "access_denied");

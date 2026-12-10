@@ -418,60 +418,6 @@ export const GITLAB_DUO_CONFIG = {
   codeChallengeMethod: "S256",
 };
 
-// AWS region allowlist — prevents SSRF via region injection into upstream URLs
-// (GHSA-6mwv-4mrm-5p3m). Region values flow user-supplied through the kiro OAuth
-// import surfaces (request body, providerSpecificData) and are interpolated into
-// URLs like `https://oidc.${region}.amazonaws.com/...`. Without this guard, a
-// region like "127.0.0.1" or "evil.com" would redirect the proxy's outbound
-// fetch to an attacker-controlled host. Canonical AWS region shape only:
-// two letters, dash, one-or-more letters, dash, one-or-two digits.
-export const AWS_REGION_PATTERN = /^[a-z]{2}-[a-z]+-\d{1,2}$/;
-
-export function assertValidAwsRegion(region: string): string {
-  if (typeof region !== "string" || !AWS_REGION_PATTERN.test(region)) {
-    throw new Error("Invalid region");
-  }
-  return region;
-}
-
-// Kiro OAuth Configuration
-// Supports multiple auth methods:
-// 1. AWS Builder ID (Device Code Flow)
-// 2. AWS IAM Identity Center/IDC (Device Code Flow with custom startUrl/region)
-// 3. Google/GitHub Social Login (Authorization Code Flow - manual callback)
-// 4. Import Token (paste refresh token from Kiro IDE)
-export const KIRO_CONFIG = {
-  // AWS SSO OIDC endpoints for Builder ID/IDC (Device Code Flow)
-  ssoOidcEndpoint: "https://oidc.us-east-1.amazonaws.com",
-  registerClientUrl: "https://oidc.us-east-1.amazonaws.com/client/register",
-  deviceAuthUrl: "https://oidc.us-east-1.amazonaws.com/device_authorization",
-  tokenUrl: "https://oidc.us-east-1.amazonaws.com/token",
-  // AWS Builder ID default start URL
-  startUrl: "https://view.awsapps.com/start",
-  // Client registration params
-  clientName: "kiro-oauth-client",
-  clientType: "public",
-  scopes: ["codewhisperer:completions", "codewhisperer:analysis", "codewhisperer:conversations"],
-  grantTypes: ["urn:ietf:params:oauth:grant-type:device_code", "refresh_token"],
-  issuerUrl: "https://identitycenter.amazonaws.com/ssoins-722374e8c3c8e6c6",
-  // Social auth endpoints (Google/GitHub via AWS Cognito)
-  socialAuthEndpoint: "https://prod.us-east-1.auth.desktop.kiro.dev",
-  socialLoginUrl: "https://prod.us-east-1.auth.desktop.kiro.dev/login",
-  socialTokenUrl: "https://prod.us-east-1.auth.desktop.kiro.dev/oauth/token",
-  socialRefreshUrl: "https://prod.us-east-1.auth.desktop.kiro.dev/refreshToken",
-  // Social device-code flow (Google/GitHub).
-  // `socialClientId` is a public CLI identifier — Kiro's device endpoint accepts
-  // any non-empty string and behaves like a User-Agent rather than a secret.
-  // The env override exists so operators on locked-down builds can pin a
-  // custom value if AWS ever starts enforcing this field (Hard Rule #11 spirit).
-  socialClientId: process.env.KIRO_OAUTH_CLIENT_ID || "kiro-cli",
-  socialDeviceAuthorizeUrl:
-    "https://prod.us-east-1.auth.desktop.kiro.dev/oauth/device/authorization",
-  socialDevicePollUrl: "https://prod.us-east-1.auth.desktop.kiro.dev/oauth/device/poll",
-  // Auth methods
-  authMethods: ["builder-id", "idc", "google", "github", "import"],
-};
-
 // Cursor OAuth Configuration (deep-control PKCE + optional IDE import)
 // Cursor stores credentials in SQLite database: state.vscdb
 // Keys: cursorAuth/accessToken, cursorAuth/refreshToken, storage.serviceMachineId
@@ -613,8 +559,6 @@ export const PROVIDERS = {
   GITHUB: "github",
   GHE_COPILOT: "ghe-copilot",
   GITLAB_DUO: "gitlab-duo",
-  KIRO: "kiro",
-  AMAZON_Q: "amazon-q",
   CURSOR: "cursor",
   KILOCODE: "kilocode",
   MEGABRAIN: "megabrain",

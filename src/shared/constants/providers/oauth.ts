@@ -134,34 +134,6 @@ export const OAUTH_PROVIDERS = {
     freeNote:
       "The official Antigravity client includes a weekly baseline quota. Antigravity restricts where you can use its credentials.",
   },
-  kiro: {
-    id: "kiro",
-    serviceKinds: ["llm"],
-    alias: "kr",
-    name: "Kiro AI",
-    icon: "psychology_alt",
-    color: "#FF6B35",
-    subscriptionRisk: true,
-    riskNoticeVariant: "deprecated",
-    hasFree: true,
-    freeNote:
-      "Free tier: 50 credits/month (~25K–100K tokens). ⚠️ Kiro ToS prohibits third-party proxy/harness use.",
-  },
-  "amazon-q": {
-    id: "amazon-q",
-    serviceKinds: ["llm"],
-    alias: "aq",
-    name: "Amazon Q",
-    icon: "cloud",
-    color: "#FF9900",
-    textIcon: "AQ",
-    website: "https://aws.amazon.com/q/developer/",
-    hasFree: false,
-    freeNote:
-      "No new Free Tier sign-ups since 2026-05-15; the IDE plugins reach end of support on 2027-04-30 (checked 2026-11-23).",
-    authHint:
-      "Uses the same AWS Builder ID or imported refresh-token flow as Kiro, but keeps Amazon Q connections separate.",
-  },
   claude: {
     id: "claude",
     serviceKinds: ["llm"],
