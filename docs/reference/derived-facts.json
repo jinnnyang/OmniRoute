@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "version": "3.9.0",
-  "providers": 423,
-  "providerReferenceTotal": 423,
+  "providers": 421,
+  "providerReferenceTotal": 421,
   "migrations": 269,
-  "locales": 67,
+  "locales": 2,
   "routingStrategies": 22,
   "scoringFactors": 16,
   "coverageFloors": {
@@ -13,24 +13,24 @@
     "functions": 72.02,
     "branches": 65.08
   },
-  "executors": 187,
-  "oauthProviders": 33,
+  "executors": 183,
+  "oauthProviders": 32,
   "a2aSkills": 6,
   "cloudAgents": 4,
   "code": {
-    "freeSteady": 116061000,
-    "entries": 683,
-    "freeFirst": 246061000,
+    "freeSteady": 116036000,
+    "entries": 670,
+    "freeFirst": 246036000,
     "freeGated": 6600000,
-    "freePools": 32,
-    "engines": 13,
-    "cliTotal": 39,
-    "cliCode": 28,
+    "freePools": 30,
+    "engines": 12,
+    "cliTotal": 38,
+    "cliCode": 27,
     "cliAgent": 11,
     "mcpTools": 110,
     "mcpScopes": 33,
-    "providers": 423,
-    "freeForever": 54,
+    "providers": 421,
+    "freeForever": 52,
     "modePacks": [
       "ship-fast",
       "cost-saver",
@@ -44,18 +44,18 @@
     "intelligentKeys": 16,
     "hardStop": 89,
     "trainsOnPrompts": 46,
-    "freeTierCount": 74,
-    "freeTierReg": 74,
-    "manifestFreeTier": 74,
+    "freeTierCount": 72,
+    "freeTierReg": 72,
+    "manifestFreeTier": 72,
     "freeTierBudget": {
-      "steady": 116061000,
-      "first": 246061000,
+      "steady": 116036000,
+      "first": 246036000,
       "boost": 52800000,
       "gated": 6600000,
-      "poolCount": 32,
-      "modelCount": 683,
-      "discontinued": 313,
-      "avoidProviders": 11,
+      "poolCount": 30,
+      "modelCount": 670,
+      "discontinued": 310,
+      "avoidProviders": 10,
       "pools": [
         {
           "provider": "groq",
@@ -218,12 +218,6 @@
           "name": "MIAPI",
           "tokens": 80000,
           "caps": 0
-        },
-        {
-          "provider": "kiro",
-          "name": "Kiro AI",
-          "tokens": 25000,
-          "caps": 0
         }
       ],
       "oneTime": [
@@ -270,16 +264,16 @@
     "rowSumTotal": 11752600000,
     "rowSumRetiredShare": 0.9444,
     "freeProviders": {
-      "total": 66,
+      "total": 65,
       "apiKey": 63,
-      "keyless": 2,
+      "keyless": 1,
       "toolAccount": 1,
       "webChat": 0
     },
-    "freeModels": 284,
-    "freeAccessRows": 323,
+    "freeModels": 281,
+    "freeAccessRows": 320,
     "freePublishedPools": 30,
-    "hasFreeProviders": 143,
+    "hasFreeProviders": 141,
     "freeSearchProviders": 8,
     "freeAudioProviders": 1,
     "headlineSteadyLabel": "~116M",
@@ -291,9 +285,9 @@
       "first": 246036000,
       "boost": 52800000,
       "gated": 6600000,
-      "poolCount": 28,
-      "modelCount": 608,
-      "discontinued": 285,
+      "poolCount": 27,
+      "modelCount": 602,
+      "discontinued": 282,
       "avoidProviders": 0,
       "pools": [
         {
@@ -885,14 +879,6 @@
         "models": "6"
       },
       {
-        "provider": "kiro",
-        "freeType": "recurring",
-        "realTokensPerMonth": "not counted (`avoid`)",
-        "firstMonthCredit": "—",
-        "tos": "avoid",
-        "models": "7"
-      },
-      {
         "provider": "modelscope",
         "freeType": "recurring",
         "realTokensPerMonth": "behind a regional identity check",
@@ -1051,14 +1037,6 @@
         "firstMonthCredit": "—",
         "tos": "caution",
         "models": "5"
-      },
-      {
-        "provider": "aihorde",
-        "freeType": "keyless",
-        "realTokensPerMonth": "—",
-        "firstMonthCredit": "—",
-        "tos": "ok",
-        "models": "3"
       },
       {
         "provider": "duckduckgo-web",

@@ -138,6 +138,23 @@ export function resolveProviderCredentialIds(
   return ids;
 }
 
+type PrefixNodeIndexLike = Map<string, string>;
+
+async function loadPrefixNodeIndex(): Promise<PrefixNodeIndexLike | null> {
+  return getPrefixToNode();
+}
+
+function resolveProviderIdsForModelPrefix(
+  rawProvider: string,
+  provider: string,
+  prefixIndex: PrefixNodeIndexLike | null
+): string[] {
+  const ids = [provider];
+  const mapped = prefixIndex?.get(rawProvider) ?? prefixIndex?.get(provider);
+  if (mapped && mapped !== provider && !ids.includes(mapped)) ids.push(mapped);
+  return ids;
+}
+
 // getBestVisionModel()/getFallbackModels() fan out to hasUsableCredentialsForModel
 // once per vision-capable catalog entry via Promise.all. The prefix index reads
 // the provider_nodes table on every call, so cache it briefly (same TTL order as

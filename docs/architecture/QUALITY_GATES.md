@@ -630,8 +630,8 @@ marker or into the English text, or a value that no longer interpolates the plac
 an English string the PR did not touch. A catalog new in the PR must carry the whole `en.json` key
 set. That covers, for the catalogs a PR touches, what the ratio and CLI-parity gates would see.
 
-The locale-parity unit tests (`cli-i18n-catalog`, `i18n-pt-br`, `i18n-vi-completeness`,
-`i18n-placeholder-parity`) follow the same modes through `tests/_helpers/localeParityMode.ts`: in
+The locale-parity unit tests (`cli-i18n-catalog`, `i18n-placeholder-parity`) follow the same
+modes through `tests/_helpers/localeParityMode.ts`: in
 `pr` mode they skip key-parity assertions and leave to the release refresh the placeholder parity
 of keys whose English changed since the merge base (every key when the unit-test job's shallow
 checkout cannot read it). That helper is the **only** sanctioned mode-conditional skip:
@@ -1252,7 +1252,7 @@ the cycle added. Fix a red in the release refresh or a translation wave with
 all locales in parallel with `npm run i18n:translate-new-keys` (`scripts/i18n/translate-new-keys.sh`,
 detached-safe, refuses to start without the `OMNIROUTE_TRANSLATION_*` env). A key that must stay
 English (a pinned product/engine/flag name) belongs in `scripts/i18n/untranslatable-keys.json`,
-never behind a marker. `vi` bans markers outright (`tests/unit/i18n-vi-completeness.test.ts`).
+never behind a marker.
 
 #### `check-vitest-exclusions` — parked-test gate
 

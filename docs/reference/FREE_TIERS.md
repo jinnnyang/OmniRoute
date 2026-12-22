@@ -76,7 +76,7 @@ A row counts toward the free figures when all of this holds:
 
 What each public count means:
 
-- **Providers with free access** (66 today: 63 with an API key, 2 without a key, 1 through a tool account): providers with at least one catalog row that gives free access, by how you reach it.
+- **Providers with free access** (65 today: 63 with an API key, 1 without a key, 1 through a tool account): providers with at least one catalog row that gives free access, by how you reach it.
 - **Catalog rows with free access** (214 today): one row per provider and model.
 - **Pools with a published quota** (12 today): the shared quotas behind the real figure, each counted once.
 - **Distinct free models** (185 today): the rows grouped by model ID.
@@ -386,7 +386,6 @@ Most "free tokens per month" figures in this space are sums of per-model labels.
 | `zai`            | uncapped      | uncapped\*                       | —                  | caution   | 3      |
 | `zro`            | uncapped      | uncapped\*                       | —                  | ok        | 1      |
 | `aion`           | recurring     | behind a card check              | —                  | ok        | 6      |
-| `kiro`           | recurring     | not counted (`avoid`)            | —                  | avoid     | 7      |
 | `modelscope`     | recurring     | behind a regional identity check | —                  | caution   | 2      |
 | `nara`           | recurring     | behind a Telegram check          | —                  | caution   | 1      |
 | `navy`           | recurring     | behind a Discord check           | —                  | caution   | 5      |
@@ -407,7 +406,6 @@ Most "free tokens per month" figures in this space are sums of per-model labels.
 | `scaleway`       | signup credit | —                                | —                  | ok        | 3      |
 | `sensenova`      | signup credit | —                                | —                  | caution   | 1      |
 | `vertex`         | signup credit | —                                | —                  | caution   | 5      |
-| `aihorde`        | keyless       | —                                | —                  | ok        | 3      |
 | `duckduckgo-web` | keyless       | —                                | —                  | avoid     | 6      |
 | `muse-spark-web` | keyless       | —                                | —                  | avoid     | 3      |
 | `ovhcloud`       | keyless       | —                                | —                  | ok        | 5      |

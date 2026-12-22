@@ -14698,7 +14698,7 @@
       }
     },
     "docs/architecture/CODEBASE_DOCUMENTATION.md": {
-      "source_hash": "a46ca494fbc62fd5dc2034c0667766b848dbcf3c845bfbdc1abd570d095e4c8d",
+      "source_hash": "b0a4e07e4b022199985bcb9b5fc1981e599c2a175a1242fcf00f3493f8a43bbf",
       "locales": {
         "ar": {
           "source_hash": "a46ca494fbc62fd5dc2034c0667766b848dbcf3c845bfbdc1abd570d095e4c8d",
@@ -15520,8 +15520,8 @@
           "updated_at": "2026-12-07T01:44:50.932Z"
         },
         "zh-CN": {
-          "source_hash": "a46ca494fbc62fd5dc2034c0667766b848dbcf3c845bfbdc1abd570d095e4c8d",
-          "target_hash": "22ae9e8d71d520c02c2d6694e05f3bd54a281bab34028d57bdf3e8d0b28e0442",
+          "source_hash": "b0a4e07e4b022199985bcb9b5fc1981e599c2a175a1242fcf00f3493f8a43bbf",
+          "target_hash": "25093a38fd3c7302dee026aabd6fda42ab2f6f95ad71909f754fd853ae3e7dbd",
           "section_hashes": [
             "b5a8cf0069b2",
             "d6aaa350bb37",
@@ -15538,7 +15538,7 @@
             "bdadf4401c7c",
             "f231837e6c99"
           ],
-          "updated_at": "2026-12-07T01:44:50.932Z"
+          "updated_at": "2026-12-22T09:24:02.190Z"
         },
         "zh-TW": {
           "source_hash": "a46ca494fbc62fd5dc2034c0667766b848dbcf3c845bfbdc1abd570d095e4c8d",
@@ -32938,7 +32938,7 @@
       }
     },
     "docs/frameworks/A2A-SERVER.md": {
-      "source_hash": "fa40d16b23de8bcdf6287218d9bd7b52a315980c16471a51525ee09f61808e00",
+      "source_hash": "8177b362268e364e743fab0c04dc5c12d6c6933875cc99c1576c0adb252507b4",
       "locales": {
         "ar": {
           "source_hash": "fa40d16b23de8bcdf6287218d9bd7b52a315980c16471a51525ee09f61808e00",
@@ -33682,8 +33682,8 @@
           "updated_at": "2026-12-07T01:44:50.932Z"
         },
         "zh-CN": {
-          "source_hash": "fa40d16b23de8bcdf6287218d9bd7b52a315980c16471a51525ee09f61808e00",
-          "target_hash": "169fefa557e4e66f7816197db13be9e3b1802deb231efa0a21fdb3ccdd651e78",
+          "source_hash": "8177b362268e364e743fab0c04dc5c12d6c6933875cc99c1576c0adb252507b4",
+          "target_hash": "dd20caede2d0eecdd38466a60807a1199b50d095c57a7c6ae45f8d8a30665635",
           "section_hashes": [
             "5e246e4efd2a",
             "5d521111c22d",
@@ -33698,7 +33698,7 @@
             "b8f202acbf51",
             "62984457af2d"
           ],
-          "updated_at": "2026-12-07T01:44:50.932Z"
+          "updated_at": "2026-12-22T09:24:02.190Z"
         },
         "zh-TW": {
           "source_hash": "fa40d16b23de8bcdf6287218d9bd7b52a315980c16471a51525ee09f61808e00",
@@ -35791,7 +35791,7 @@
       }
     },
     "docs/frameworks/AGENTBRIDGE.md": {
-      "source_hash": "e1f1aec3019df68177a936b7aeca99569871a989c3c76f5d609ee54155ab2bc3",
+      "source_hash": "c82e8fef627d4d784a26cbc5c02028f5d9ee13673df6afaecf88f7998f2fd730",
       "locales": {
         "pl": {
           "source_hash": "e1f1aec3019df68177a936b7aeca99569871a989c3c76f5d609ee54155ab2bc3",
@@ -36770,8 +36770,8 @@
           "updated_at": "2026-12-07T01:44:50.932Z"
         },
         "zh-CN": {
-          "source_hash": "e1f1aec3019df68177a936b7aeca99569871a989c3c76f5d609ee54155ab2bc3",
-          "target_hash": "2aabcad0e5fceca6528ba8bf804fa339de9fe3145c7148b498e3c2e30b13ddc7",
+          "source_hash": "c82e8fef627d4d784a26cbc5c02028f5d9ee13673df6afaecf88f7998f2fd730",
+          "target_hash": "4686b18ac6edcfd8f4eeb671d5660a273bd7642970d484d7f735474dd68d6030",
           "section_hashes": [
             "46236e44f648",
             "5029edfe3646",
@@ -36783,7 +36783,7 @@
             "119da637024d",
             "c72fde4b840b"
           ],
-          "updated_at": "2026-12-07T01:44:50.932Z"
+          "updated_at": "2026-12-22T09:24:02.190Z"
         },
         "uz": {
           "source_hash": "e1f1aec3019df68177a936b7aeca99569871a989c3c76f5d609ee54155ab2bc3",
@@ -51960,7 +51960,7 @@
       }
     },
     "docs/frameworks/OPEN_SSE_ARCHITECTURE.md": {
-      "source_hash": "8678407a94cce71cab2f309d350a9468f46672b87b39308cfc871d3f3315382d",
+      "source_hash": "49f8a0c6b5daab325182087ed15f332fa8b7205d55db3ccc42e675c68922b2ef",
       "locales": {
         "pl": {
           "source_hash": "8678407a94cce71cab2f309d350a9468f46672b87b39308cfc871d3f3315382d",
@@ -53183,8 +53183,8 @@
           "updated_at": "2026-12-07T01:44:50.932Z"
         },
         "zh-CN": {
-          "source_hash": "8678407a94cce71cab2f309d350a9468f46672b87b39308cfc871d3f3315382d",
-          "target_hash": "e55d2eb1fefca4d9f1b5c7c4f1064d343c419abad584e192be033532b45fe54a",
+          "source_hash": "49f8a0c6b5daab325182087ed15f332fa8b7205d55db3ccc42e675c68922b2ef",
+          "target_hash": "e3f5ef063d232e82c7628c3897ea46acea84bb83ecb7ac885927bdbb53668edf",
           "section_hashes": [
             "f7585f486f9b",
             "2f36cbf31ab7",
@@ -53200,7 +53200,7 @@
             "e5e60acd9d0c",
             "1372aec9223f"
           ],
-          "updated_at": "2026-12-07T01:44:50.932Z"
+          "updated_at": "2026-12-22T09:24:02.190Z"
         },
         "uz": {
           "source_hash": "8678407a94cce71cab2f309d350a9468f46672b87b39308cfc871d3f3315382d",
@@ -80135,7 +80135,7 @@
       }
     },
     "docs/guides/FREE_PROVIDER_RANKINGS.md": {
-      "source_hash": "bf0df14ae67b3820ae7ed6420e8891fd2cce816d4cabde4a6f199c32eb204eb9",
+      "source_hash": "32df7b653e61a3594742e294b0272be2451a05fd761b2efbef4619431e06c596",
       "locales": {
         "pl": {
           "source_hash": "bf0df14ae67b3820ae7ed6420e8891fd2cce816d4cabde4a6f199c32eb204eb9",
@@ -80931,8 +80931,8 @@
           "updated_at": "2026-12-07T01:44:50.932Z"
         },
         "zh-CN": {
-          "source_hash": "bf0df14ae67b3820ae7ed6420e8891fd2cce816d4cabde4a6f199c32eb204eb9",
-          "target_hash": "6b3eadd7a7945855b7d43645a2214d5bdf4772448d654c56f790e206ea17b90f",
+          "source_hash": "32df7b653e61a3594742e294b0272be2451a05fd761b2efbef4619431e06c596",
+          "target_hash": "1050e3b84c4f42aeb79b14fad0e886b245c7b26d350656ed3bb8e611bcca0d70",
           "section_hashes": [
             "0fc1199660e3",
             "240f823fdf41",
@@ -80941,7 +80941,7 @@
             "57a3af4b3dd4",
             "abe7d026d8d9"
           ],
-          "updated_at": "2026-12-07T01:44:50.932Z"
+          "updated_at": "2026-12-22T09:24:02.190Z"
         },
         "uz": {
           "source_hash": "bf0df14ae67b3820ae7ed6420e8891fd2cce816d4cabde4a6f199c32eb204eb9",
