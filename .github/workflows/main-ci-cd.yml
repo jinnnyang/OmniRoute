@@ -118,7 +118,6 @@ jobs:
       - name: Build latest image
         run: |
           docker build \
-            --build-arg BUILD_SHA="${GITHUB_SHA}" \
             -t "${IMAGE_REPO}:latest" \
             .
 
@@ -134,7 +133,6 @@ jobs:
           grep -q '"status":"healthy"' /tmp/health.json
           docker logs latest-smoke 2>&1 | tee /tmp/boot.log | tail -30
           grep -q '\[DB\] Driver: better-sqlite3' /tmp/boot.log
-          test "$(docker exec latest-smoke printenv OMNIROUTE_BUILD_SHA)" = "${GITHUB_SHA}"
 
       - name: Container logs on failure
         if: failure()
