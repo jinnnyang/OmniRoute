@@ -35,7 +35,10 @@ jobs:
           node-version: "24"
           cache: npm
       - run: npm ci
-      - run: npm run lint
+      - name: ESLint (JSON report)
+        run: npm run lint:json -- --max-warnings 0 --concurrency 4
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
 
   typecheck:
     name: Typecheck (core)
