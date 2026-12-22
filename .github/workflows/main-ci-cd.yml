@@ -90,10 +90,12 @@ jobs:
             tests/unit/alternate-formats.test.ts
 
   image:
-    name: Build latest image
+    name: Build and push latest image
     needs: [lint, typecheck, unit-smoke]
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    environment:
+      name: release
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -138,23 +140,28 @@ jobs:
         if: failure()
         run: docker logs latest-smoke || true
 
-      - name: Save image for production transfer
+      - name: Push latest image to Docker Hub
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
         run: |
-          docker save "${IMAGE_REPO}:latest" | gzip -1 > omniroute-latest.tar.gz
-          ls -lh omniroute-latest.tar.gz
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: omniroute-latest
-          path: omniroute-latest.tar.gz
-          retention-days: 3
-          if-no-files-found: error
+          if [ -z "$DOCKERHUB_USERNAME" ] || [ -z "$DOCKERHUB_TOKEN" ]; then
+            echo "::error::missing DOCKERHUB_USERNAME / DOCKERHUB_TOKEN secrets in the release environment"
+            exit 1
+          fi
+          SHORT="${GITHUB_SHA::8}"
+          docker tag "${IMAGE_REPO}:latest" "${IMAGE_REPO}:sha-${SHORT}"
+          echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+          docker push "${IMAGE_REPO}:sha-${SHORT}"
+          docker push "${IMAGE_REPO}:latest"
+          docker logout
+          echo "pushed ${IMAGE_REPO}:latest and ${IMAGE_REPO}:sha-${SHORT}"
 
   deploy:
     name: Deploy to production
     needs: [image]
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     environment:
       name: production
       url: https://aptapi.dev
@@ -162,11 +169,6 @@ jobs:
       group: deploy-production
       cancel-in-progress: false
     steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-        with:
-          name: omniroute-latest
-          path: incoming
-
       - name: Install SSH key
         env:
           VPS_HOST: ${{ vars.VPS_HOST || '155.103.156.145' }}
@@ -181,16 +183,7 @@ jobs:
           chmod 600 ~/.ssh/id_deploy
           ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null
 
-      - name: Upload image to production host
-        env:
-          VPS_HOST: ${{ vars.VPS_HOST || '155.103.156.145' }}
-        run: |
-          SSH_OPTS=(-i ~/.ssh/id_deploy -o BatchMode=yes)
-          ssh "${SSH_OPTS[@]}" "root@${VPS_HOST}" "mkdir -p /opt/omniroute/incoming"
-          scp "${SSH_OPTS[@]}" incoming/omniroute-latest.tar.gz "root@${VPS_HOST}:/opt/omniroute/incoming/omniroute-latest.tar.gz"
-          ssh "${SSH_OPTS[@]}" "root@${VPS_HOST}" "ls -lh /opt/omniroute/incoming/omniroute-latest.tar.gz"
-
-      - name: Load image and recreate container (with rollback)
+      - name: Pull image and recreate container (with rollback)
         env:
           VPS_HOST: ${{ vars.VPS_HOST || '155.103.156.145' }}
           BUILD_SHA: ${{ github.sha }}
@@ -201,16 +194,30 @@ jobs:
           set -euo pipefail
           IMAGE_REPO="jinnnyang/omniroute"
           RECREATE="/opt/omniroute/recreate-omniroute.sh"
-          INCOMING="/opt/omniroute/incoming/omniroute-latest.tar.gz"
           BACKUP_DIR="/opt/omniroute-backups/$(date -u +%Y%m%d-%H%M%S)-ci-${RUN_ID}"
           mkdir -p "$BACKUP_DIR"
           cp "$RECREATE" "$BACKUP_DIR/recreate-omniroute.sh"
 
           PREV_TAG=$(grep -m1 '^IMAGE=' "$RECREATE" | sed 's/.*://' | tr -d '[:space:]')
           PREV_IMAGE_ID=$(docker image inspect --format '{{.Id}}' "$IMAGE_REPO:$PREV_TAG" 2>/dev/null || true)
+          if [ -z "$PREV_IMAGE_ID" ]; then
+            PREV_IMAGE_ID=$(docker inspect --format '{{.Image}}' omniroute 2>/dev/null || true)
+          fi
           echo "==> previous image: ${IMAGE_REPO}:${PREV_TAG} (${PREV_IMAGE_ID:-unknown})"
-          echo "==> loading build ${BUILD_SHA} as ${IMAGE_REPO}:latest"
-          gunzip -c "$INCOMING" | docker load
+          echo "==> pulling build ${BUILD_SHA} as ${IMAGE_REPO}:latest from Docker Hub"
+          pulled=0
+          for attempt in 1 2 3 4 5; do
+            if timeout 300 docker pull "${IMAGE_REPO}:latest"; then
+              pulled=1
+              break
+            fi
+            echo "pull attempt ${attempt}/5 failed; retrying in 15s"
+            sleep 15
+          done
+          if [ "$pulled" != "1" ]; then
+            echo "!! docker pull failed after 5 attempts; production unchanged" >&2
+            exit 1
+          fi
           NEW_IMAGE_ID=$(docker image inspect --format '{{.Id}}' "$IMAGE_REPO:latest")
           echo "==> new image id: ${NEW_IMAGE_ID}"
 
@@ -238,7 +245,7 @@ jobs:
 
           if health_ok; then
             echo "==> deployed ${IMAGE_REPO}:latest (${NEW_IMAGE_ID})"
-            rm -f "$INCOMING"
+            rm -f /opt/omniroute/incoming/omniroute-latest.tar.gz
             exit 0
           fi
 
