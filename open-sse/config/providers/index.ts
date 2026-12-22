@@ -1,5 +1,6 @@
 import type { RegistryEntry } from "./shared.ts";
 import { unorouterProvider } from "./registry/unorouter/index.ts";
+import { dtmassProvider } from "./registry/dtmass/index.ts";
 
 import { aimlapiProvider } from "./registry/aimlapi/index.ts";
 import { byteplusProvider } from "./registry/byteplus/index.ts";
@@ -665,6 +666,7 @@ export const REGISTRY: Record<string, RegistryEntry> = {
   subq: subqProvider,
   llmtr: llmtrProvider,
   martllm: martllmProvider,
+  dtmass: dtmassProvider,
   // Last, so its bare upstream ids (anthropic/…, z-ai/…) never shadow another
   // provider's; address them as megabrain/<model>.
   megabrain: megabrainProvider,

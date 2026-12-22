@@ -118,6 +118,7 @@ const KNOWN_SVGS = new Set([
   "dify",
   "dit",
   "doubao",
+  "dtmass",
   "elevenlabs",
   "exa",
   "factory",

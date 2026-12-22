@@ -644,6 +644,14 @@
         "url": "https://inferbase.ai/terms",
         "checkedAt": "2026-12-06"
       }
+    },
+    {
+      "providerId": "dtmass",
+      "addedOn": "2026-12-22",
+      "discoveredVia": "provider-page",
+      "sourceUrl": "https://maas.antdigital.com/docs/intro",
+      "checkedAt": "2026-12-22",
+      "checkedExcerpt": "蚂蚁数科大模型服务平台是蚂蚁数字科技打造的企业级模型即服务（Model-as-a-Service）。我们致力于降低大模型应用门槛，为开发者提供统一的 API 接口访问全球主流大语言模型。"
     }
   ],
   "contributorPending": [
@@ -660,6 +668,29 @@
     "volcengine-agent"
   ],
   "factsByProvider": {
+    "dtmass": {
+      "evidence": [
+        {
+          "fact": { "scope": "provider", "field": "baseUrl" },
+          "source": "official-doc",
+          "sourceUrl": "https://maas.antdigital.com/docs/quick-access",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": { "scope": "provider", "field": "modelsUrl" },
+          "source": "official-doc",
+          "sourceUrl": "https://maas.antdigital.com/docs/get-model-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": { "scope": "provider", "field": "authType" },
+          "source": "official-doc",
+          "sourceUrl": "https://maas.antdigital.com/docs/quick-access",
+          "checkedAt": "2026-12-22"
+        }
+      ],
+      "historicalGaps": []
+    },
     "zylo-api": {
       "evidence": [
         {

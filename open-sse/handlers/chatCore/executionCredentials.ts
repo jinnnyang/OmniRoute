@@ -148,6 +148,10 @@ function shouldSurfaceRequestTargetFormat(
     case "github":
     case "ghe-copilot":
       return targetFormat === FORMATS.OPENAI_RESPONSES;
+    // AntDigital DTMaaS declares a native OpenAI Responses alternate; surface the
+    // per-request Responses target so DefaultExecutor picks its /v1/responses URL.
+    case "dtmass":
+      return targetFormat === FORMATS.OPENAI_RESPONSES;
     default:
       return false;
   }

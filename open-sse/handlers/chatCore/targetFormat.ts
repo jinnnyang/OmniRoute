@@ -82,11 +82,17 @@ export function resolveChatCoreTargetFormat(opts: {
   // outbound protocol when a Responses-shaped client (for example Codex) calls /responses.
   // Registry-declared connection alternates are equally explicit: a DeepSeek connection set to
   // Anthropic must stay on /anthropic/v1/messages even when the caller speaks Responses.
+  // AntDigital DTMaaS serves native /v1/responses; when the client itself speaks
+  // Responses keep it native instead of downgrading to chat/completions. Chat clients
+  // stay on the provider's default Chat Completions endpoint.
+  const wantsResponses =
+    apiFormat === "responses" ||
+    (provider === "dtmass" && sourceFormat === FORMATS.OPENAI_RESPONSES);
   let targetFormat =
     modelTargetFormat ||
     customModelTargetFormat ||
     declaredConnectionAlternate?.format ||
-    (apiFormat === "responses" && !customOpenAICompatible
+    (wantsResponses && !customOpenAICompatible
       ? FORMATS.OPENAI_RESPONSES
       : inferredAgentRouterTargetFormat || providerTargetFormat);
   if (nativeXaiResponsesPassthrough || nativeOpenAICompatibleResponsesPassthrough) {

@@ -22,6 +22,7 @@ test("DEFAULT_PRICING merges every family file; families partition all entries",
     ["inference-hosts", "DEFAULT_PRICING_INFERENCE"],
     ["regional", "DEFAULT_PRICING_REGIONAL"],
     ["devin", "DEFAULT_PRICING_DEVIN"],
+    ["antdigital", "DEFAULT_PRICING_ANTDIGITAL"],
   ];
   let famTotal = 0;
   const seen = new Set<string>();
