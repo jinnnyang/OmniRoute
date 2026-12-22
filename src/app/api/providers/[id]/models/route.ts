@@ -333,6 +333,12 @@ export async function GET(
     const buildResponse = (payload: any, statusConfig?: ResponseInit) => {
       if (payload.models && Array.isArray(payload.models)) {
         payload.models = mergeCustomModels(payload.models);
+        // Persisted imported rows can shadow the enriched live rows above; re-apply
+        // the documented dtmass catalog metadata after the merge and before the
+        // chat-only filter so endpoints and modalities drive selectability.
+        if (provider === "dtmass") {
+          payload.models = enrichDtmassLiveModels(payload.models);
+        }
         payload.models = filterModelsForRoute(provider, payload.models, chatOnly);
       }
       if (excludeHidden && payload.models && Array.isArray(payload.models)) {
