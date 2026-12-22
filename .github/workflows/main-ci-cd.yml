@@ -169,7 +169,7 @@ jobs:
 
       - name: Install SSH key
         env:
-          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_HOST: ${{ vars.VPS_HOST || '155.103.156.145' }}
           VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
         run: |
           if [ -z "$VPS_SSH_KEY" ]; then
@@ -183,7 +183,7 @@ jobs:
 
       - name: Upload image to production host
         env:
-          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_HOST: ${{ vars.VPS_HOST || '155.103.156.145' }}
         run: |
           SSH_OPTS=(-i ~/.ssh/id_deploy -o BatchMode=yes)
           ssh "${SSH_OPTS[@]}" "root@${VPS_HOST}" "mkdir -p /opt/omniroute/incoming"
@@ -192,7 +192,7 @@ jobs:
 
       - name: Load image and recreate container (with rollback)
         env:
-          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_HOST: ${{ vars.VPS_HOST || '155.103.156.145' }}
           BUILD_SHA: ${{ github.sha }}
           RUN_ID: ${{ github.run_id }}
         run: |
