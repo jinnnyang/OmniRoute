@@ -23,7 +23,54 @@ test("AntDigital MaaS routes through the standard authenticated OpenAI/Responses
   assert.equal(PROVIDER_ENDPOINTS.dtmass, dtmassProvider.baseUrl);
   assert.equal(APIKEY_PROVIDERS.dtmass.passthroughModels, true);
   assert.equal(AGGREGATOR_PROVIDER_IDS.has("dtmass"), true);
-  assert.deepEqual(dtmassProvider.models, []);
+  const flash1214 = dtmassProvider.models.find((m) => m.id === "deepseek-v4.1-flash-1214");
+  assert.ok(flash1214, "newest DeepSeek Flash should be in the chat registry");
+  assert.equal(flash1214.supportsVision, true);
+  assert.equal(flash1214.contextLength, 1_000_000);
+  const textOnly = dtmassProvider.models.find((m) => m.id === "deepseek-v4-pro");
+  assert.equal(textOnly?.supportsVision, false);
+  assert.equal(
+    dtmassProvider.models.some((m) => m.id === "qwen-image-2.0"),
+    false,
+    "image models must not be registered as chat models"
+  );
+});
+
+test("dtmass catalog classifies chat vision, embedding, image, video and decision models", async () => {
+  const { DTMASS_CATALOG, enrichDtmassLiveModels, getDtmassCatalogModel } =
+    await import("../../open-sse/config/providers/registry/dtmass/catalog.ts");
+  const { getEmbeddingProvider } = await import("../../open-sse/config/embeddingRegistry.ts");
+  const { getImageProvider } = await import("../../open-sse/config/imageRegistry.ts");
+  const { getVideoProvider } = await import("../../open-sse/config/videoRegistry.ts");
+
+  assert.equal(DTMASS_CATALOG.length, 80);
+  assert.equal(getDtmassCatalogModel("deepseek-v4.1-flash-1214")?.kind, "chat");
+  assert.equal(getDtmassCatalogModel("deepseek-v4.1-flash-1214")?.supportsVision, true);
+  assert.deepEqual(getDtmassCatalogModel("text-embedding-v4")?.inputModalities, ["text"]);
+  assert.equal(getDtmassCatalogModel("qwen-image-2.0")?.kind, "image");
+  assert.equal(getDtmassCatalogModel("wan2.7-t2v")?.kind, "video");
+  assert.equal(getDtmassCatalogModel("lingdt-decision-1.0")?.kind, "decision");
+
+  const enriched = enrichDtmassLiveModels([
+    { id: "deepseek-v4.1-flash-1214" },
+    { id: "text-embedding-v4" },
+    { id: "qwen-image-2.0" },
+    { id: "wan2.7-t2v" },
+    { id: "unknown-future-model" },
+  ]) as Array<Record<string, unknown>>;
+  assert.deepEqual(enriched[0].supportedEndpoints, ["chat"]);
+  assert.equal(enriched[0].supportsVision, true);
+  assert.deepEqual(enriched[1].supportedEndpoints, ["embeddings"]);
+  assert.equal(enriched[1].modelType, "embedding");
+  assert.equal(enriched[1].dimensions, 1024);
+  assert.deepEqual(enriched[2].supportedEndpoints, ["images"]);
+  assert.equal(enriched[2].modelType, "image");
+  assert.deepEqual(enriched[3].supportedEndpoints, ["videos"]);
+  assert.equal(enriched[4].supportedEndpoints, undefined);
+
+  assert.ok(getEmbeddingProvider("dtmass")?.models.some((m) => m.id === "text-embedding-v4"));
+  assert.ok(getImageProvider("dtmass")?.models.some((m) => m.id === "qwen-image-2.0"));
+  assert.ok(getVideoProvider("dtmass")?.models.some((m) => m.id === "wan2.7-t2v"));
 });
 
 test("dtmass keeps Chat Completions by default and routes Responses requests natively", async () => {

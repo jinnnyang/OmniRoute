@@ -9,12 +9,14 @@
  * Auth: Authorization: Bearer <MAAS_API_KEY>
  *
  * The model catalog is per-key (80 models seen on the current key), so discovery is
- * left to modelsUrl with passthroughModels enabled.
+ * left to modelsUrl with passthroughModels enabled. The OpenAI-compatible /models
+ * response only returns ids; registry/dtmass/catalog.ts supplies the documented
+ * chat/vision/embedding/image/video classification used by model sync.
  */
 export const APIKEY_PROVIDERS_ANTDIGITAL = {
   dtmass: {
     id: "dtmass",
-    serviceKinds: ["llm"],
+    serviceKinds: ["llm", "embedding", "image", "video"],
     alias: "dtmass",
     name: "AntDigital MaaS",
     icon: "hub",

@@ -640,6 +640,22 @@ export const EMBEDDING_PROVIDERS: Record<string, EmbeddingProvider> = {
     authHeader: "bearer",
     models: [{ id: "multilingual-e5-small", name: "Multilingual E5 Small", dimensions: 384 }],
   },
+
+  // AntDigital DTMaaS exposes OpenAI-compatible embeddings on the same MaaS key.
+  dtmass: {
+    id: "dtmass",
+    baseUrl: "https://maas-api.antdigital.com/v1/embeddings",
+    authType: "apikey",
+    authHeader: "bearer",
+    models: [
+      {
+        id: "text-embedding-v4",
+        name: "Text Embedding v4",
+        dimensions: 1024,
+        modalities: ["text"],
+      },
+    ],
+  },
 };
 
 const EMBEDDING_PROVIDER_ALIASES: Record<string, string> = {

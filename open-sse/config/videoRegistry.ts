@@ -556,6 +556,31 @@ export const VIDEO_PROVIDERS: Record<string, VideoProvider> = {
       { id: "runway/gen-4.5", name: "Runway Gen-4.5" },
     ],
   },
+  // AntDigital DTMaaS — DashScope-compatible async video synthesis.
+  dtmass: {
+    id: "dtmass",
+    baseUrl: "https://maas-api.antdigital.com/api/v1",
+    statusUrl: "https://maas-api.antdigital.com/api/v1/tasks",
+    authType: "apikey",
+    authHeader: "bearer",
+    format: "dashscope-video",
+    models: [
+      { id: "happywan-prime", name: "HappyWan-Prime" },
+      { id: "happywan", name: "HappyWan" },
+      { id: "happyhorse-1.1-r2v", name: "HappyHorse-1.1-R2V" },
+      { id: "happyhorse-1.1-t2v", name: "HappyHorse-1.1-T2V" },
+      { id: "happyhorse-1.1-i2v", name: "HappyHorse-1.1-I2V" },
+      { id: "wan2.7-t2v", name: "Wan2.7-T2V" },
+      { id: "wan2.7-i2v", name: "Wan2.7-I2V" },
+      { id: "wan2.7-r2v", name: "Wan2.7-R2V" },
+      { id: "happyhorse-1.0-video-edit", name: "HappyHorse-1.0-video-edit" },
+      { id: "happyhorse-1.0-r2v", name: "HappyHorse-1.0-r2v" },
+      { id: "happyhorse-1.0-i2v", name: "HappyHorse-1.0-i2v" },
+      { id: "happyhorse-1.0-t2v", name: "Happyhorse-1.0-t2v" },
+      { id: "wan2.7-videoedit", name: "Wan2.7-videoedit" },
+      { id: "wan3.0-video", name: "万相3.0-视频生成" },
+    ],
+  },
   // Last on purpose, as in the image registry: renderhour/<model> addresses these.
   renderhour: RENDERHOUR_VIDEO_PROVIDER,
 };

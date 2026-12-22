@@ -19,6 +19,7 @@ import {
   isOpenAICompatibleProvider,
 } from "@/shared/constants/providers";
 import { getRegistryEntry } from "@omniroute/open-sse/config/providerRegistry.ts";
+import { enrichDtmassLiveModels } from "@omniroute/open-sse/config/providers/registry/dtmass/catalog.ts";
 import { getModelsByProviderId } from "@/shared/constants/models";
 import { resolveAlibabaProviderModelsUrl } from "@/shared/constants/alibabaProviderRegions";
 import { getStaticModelsForProvider } from "@/lib/providers/staticModels";
@@ -1062,6 +1063,7 @@ export async function GET(
             models = isNamedOpenAIStyleProvider(provider)
               ? normalizeOpenAiLikeModelsResponse(data, provider)
               : data.data || data.models || [];
+            if (provider === "dtmass") models = enrichDtmassLiveModels(models);
             if (provider === "ollama-local")
               models = await enrichOllamaLocalModels(models, baseUrl, proxy, token);
             break; // Success!
@@ -2079,7 +2081,6 @@ export async function GET(
         ...(gheDiscovery.failure ? { failure: gheDiscovery.failure } : {}),
       });
     }
-
 
     const vertexResponse = await maybeHandleVertexModelDiscovery({
       provider,

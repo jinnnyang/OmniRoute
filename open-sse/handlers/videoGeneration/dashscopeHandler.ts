@@ -108,7 +108,9 @@ export async function handleDashscopeVideoGeneration({
       ? buildAlibabaMediaPayload(provider, model, prompt, body)
       : provider === "qwen-cloud-token-plan" || provider === "bailian-coding-plan"
         ? buildHappyHorsePayload(model, prompt, body)
-        : buildLegacyDashscopePayload(model, prompt, body);
+        : provider === "dtmass"
+          ? buildDtmassVideoPayload(model, prompt, body)
+          : buildLegacyDashscopePayload(model, prompt, body);
   if ("error" in payload) {
     return { success: false, status: 400, error: payload.error };
   }
@@ -258,6 +260,50 @@ function buildHappyHorsePayload(
     input,
     parameters: buildModernDashscopeParameters(body, !model.endsWith("-i2v")),
   };
+}
+
+function buildDtmassVideoPayload(
+  model: string,
+  prompt: string,
+  body: Record<string, unknown>
+): Record<string, unknown> | { error: string } {
+  if (model === "happyhorse-1.0-video-edit" || model === "wan2.7-videoedit") {
+    return buildModernDashscopeVideoEditPayload(model, prompt, body);
+  }
+  if (
+    model === "happyhorse-1.0-r2v" ||
+    model === "happyhorse-1.0-i2v" ||
+    model === "happyhorse-1.0-t2v"
+  ) {
+    return buildHappyHorsePayload(model, prompt, body);
+  }
+  if (
+    model === "happyhorse-1.1-r2v" ||
+    model === "happyhorse-1.1-i2v" ||
+    model === "happyhorse-1.1-t2v"
+  ) {
+    return buildHappyHorsePayload(model, prompt, body);
+  }
+  if (model === "wan2.7-t2v") return buildModernDashscopeTextToVideoPayload(model, prompt, body);
+  if (model === "wan2.7-i2v") return buildModernDashscopeImageToVideoPayload(model, prompt, body);
+  if (model === "wan2.7-r2v") {
+    return buildModernDashscopeReferenceToVideoPayload(model, prompt, body);
+  }
+  if (model === "wan3.0-video") {
+    return buildModernDashscopeVideoEditPayload(model, prompt, body);
+  }
+  if (model === "happywan" || model === "happywan-prime") {
+    const input = buildDashscopeInput(prompt, body);
+    const media = collectDashscopeMedia(body);
+    if (media.length > 0) {
+      input.media = media.map((item) => copyDashscopeMediaItem(item));
+    }
+    const parameters = buildModernDashscopeParameters(body, true);
+    if (typeof body.audio === "boolean") parameters.audio = body.audio;
+    if (!("reference_task_type" in parameters)) parameters.reference_task_type = "auto";
+    return { model, input, parameters };
+  }
+  return { error: `Unsupported dtmass video model: ${model}` };
 }
 
 function buildAlibabaMediaPayload(

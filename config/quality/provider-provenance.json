@@ -671,21 +671,1710 @@
     "dtmass": {
       "evidence": [
         {
-          "fact": { "scope": "provider", "field": "baseUrl" },
+          "fact": {
+            "scope": "provider",
+            "field": "baseUrl"
+          },
           "source": "official-doc",
           "sourceUrl": "https://maas.antdigital.com/docs/quick-access",
           "checkedAt": "2026-12-22"
         },
         {
-          "fact": { "scope": "provider", "field": "modelsUrl" },
+          "fact": {
+            "scope": "provider",
+            "field": "modelsUrl"
+          },
           "source": "official-doc",
           "sourceUrl": "https://maas.antdigital.com/docs/get-model-list",
           "checkedAt": "2026-12-22"
         },
         {
-          "fact": { "scope": "provider", "field": "authType" },
+          "fact": {
+            "scope": "provider",
+            "field": "authType"
+          },
           "source": "official-doc",
           "sourceUrl": "https://maas.antdigital.com/docs/quick-access",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-v4.1-flash-1214",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-v4.1-flash-1214",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-v4.1-flash-1214",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-v4.1-flash-1214",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "minimax-m4",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "minimax-m4",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "minimax-m4",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "minimax-m4",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "ling-3.2-air",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "ling-3.2-air",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "ling-3.2-air",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "ling-3.2-air",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "glm-5.4",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "glm-5.4",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "glm-5.4",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "glm-5.4",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "ling-3.1-flash",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "ling-3.1-flash",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "ling-3.1-flash",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "ling-3.1-flash",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen4-max",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen4-max",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen4-max",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen4-max",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "lingsante-3.1-air-vl",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "lingsante-3.1-air-vl",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "lingsante-3.1-air-vl",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "lingsante-3.1-air-vl",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "lingsante-medguard-4b",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "lingsante-medguard-4b",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "lingsante-medguard-4b",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "lingsante-medguard-4b",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "lingsante-3.1-flash",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "lingsante-3.1-flash",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "lingsante-3.1-flash",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "ling-3.2-flash",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "ling-3.2-flash",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "ling-3.2-flash",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "ling-3.2-flash",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-v4.1-flash-1017",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-v4.1-flash-1017",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-v4.1-flash-1017",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-v4.1-flash-1017",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "kimi-k3.1-pro",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "kimi-k3.1-pro",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "kimi-k3.1-pro",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "kimi-k3.1-pro",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "minimax-m3.1-flash",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "minimax-m3.1-flash",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "minimax-m3.1-flash",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "minimax-m3.1-flash",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "ling-3.0-flash-sante",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "ling-3.0-flash-sante",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "ling-3.0-flash-sante",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "ling-3.0-flash-vl",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "ling-3.0-flash-vl",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-flash",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-flash",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-flash",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-flash",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "kimi-k3",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "kimi-k3",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "kimi-k3",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "kimi-k3",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.8-flash",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.8-flash",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.8-flash",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.8-flash",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "glm-5.3-flash",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "glm-5.3-flash",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "glm-5.3-flash",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-v4-pro-0813",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-v4-pro-0813",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-v4-pro-0813",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-v4-pro-0813",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "ling-3.0-flash-fin",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "ling-3.0-flash-fin",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "ling-3.0-flash-fin",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "ling-3.0-flash-fin",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-v4-flash-0731",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-v4-flash-0731",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-v4-flash-0731",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-v4-flash-0731",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.8-max",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.8-max",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.8-max",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.8-max",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "glm-5.3",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "glm-5.3",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "glm-5.3",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "glm-5.3",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "lingdt-3.0-flash",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "lingdt-3.0-flash",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "lingdt-3.0-flash",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "lingdt-3.0-flash",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "glm-5.2",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "glm-5.2",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "glm-5.2",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "glm-5.2",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "minimax-m3",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "minimax-m3",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "minimax-m3",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "minimax-m3",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "kimi-k2.7-code",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "kimi-k2.7-code",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "kimi-k2.7-code",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "kimi-k2.7-code",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-v4-pro",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-v4-pro",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-v4-pro",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "deepseek-v4-pro",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "step-3.7-flash",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "step-3.7-flash",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "step-3.7-flash",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "step-3.7-flash",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.7-plus",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.7-plus",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.7-plus",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.7-plus",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "minimax-m2.7",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "minimax-m2.7",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "minimax-m2.7",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "minimax-m2.7",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.7-max",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.7-max",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.7-max",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.7-max",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "glm-5.1",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "glm-5.1",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "glm-5.1",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "glm-5.1",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "kimi-k2.6",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "kimi-k2.6",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "kimi-k2.6",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "kimi-k2.6",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.6-plus",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.6-plus",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.6-plus",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.6-plus",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen-coder-turbo",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen-coder-turbo",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.5-27b",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.5-27b",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.5-27b",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.5-27b",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.6-flash",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.6-flash",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.6-flash",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.6-flash",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3-coder-flash",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3-coder-flash",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3-coder-flash",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.5-plus",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.5-plus",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.5-plus",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.5-plus",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "MiniMax-M2.5",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "MiniMax-M2.5",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "MiniMax-M2.5",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "MiniMax-M2.5",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3-vl-plus",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3-vl-plus",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3-vl-plus",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3-vl-plus",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.7-flash",
+            "field": "id"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.7-flash",
+            "field": "contextWindow"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.7-flash",
+            "field": "maxOutput"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
+          "checkedAt": "2026-12-22"
+        },
+        {
+          "fact": {
+            "scope": "model",
+            "modelId": "qwen3.7-flash",
+            "field": "capabilities"
+          },
+          "source": "listing-api",
+          "sourceUrl": "https://maas.antdigital.com/api/v1/model-service/public/page-list",
           "checkedAt": "2026-12-22"
         }
       ],
@@ -4750,37 +6439,57 @@
     "inferbase": {
       "evidence": [
         {
-          "fact": { "scope": "provider", "field": "terms" },
+          "fact": {
+            "scope": "provider",
+            "field": "terms"
+          },
           "source": "official-doc",
           "sourceUrl": "https://inferbase.ai/terms",
           "checkedAt": "2026-12-06"
         },
         {
-          "fact": { "scope": "provider", "field": "baseUrl" },
+          "fact": {
+            "scope": "provider",
+            "field": "baseUrl"
+          },
           "source": "official-doc",
           "sourceUrl": "https://inferbase.ai/docs/gateway/client-compatibility",
           "checkedAt": "2026-12-06"
         },
         {
-          "fact": { "scope": "provider", "field": "modelsUrl" },
+          "fact": {
+            "scope": "provider",
+            "field": "modelsUrl"
+          },
           "source": "official-doc",
           "sourceUrl": "https://api.inferbase.ai/v1/models",
           "checkedAt": "2026-12-06"
         },
         {
-          "fact": { "scope": "provider", "field": "authType" },
+          "fact": {
+            "scope": "provider",
+            "field": "authType"
+          },
           "source": "official-doc",
           "sourceUrl": "https://inferbase.ai/docs/getting-started/quickstart",
           "checkedAt": "2026-12-06"
         },
         {
-          "fact": { "scope": "model", "modelId": "auto", "field": "id" },
+          "fact": {
+            "scope": "model",
+            "modelId": "auto",
+            "field": "id"
+          },
           "source": "official-doc",
           "sourceUrl": "https://api.inferbase.ai/v1/models",
           "checkedAt": "2026-12-06"
         },
         {
-          "fact": { "scope": "model", "modelId": "auto", "field": "freeEligibility" },
+          "fact": {
+            "scope": "model",
+            "modelId": "auto",
+            "field": "freeEligibility"
+          },
           "source": "official-doc",
           "sourceUrl": "https://inferbase.ai/docs/organization-and-account/billing#the-free-plan",
           "checkedAt": "2026-12-06"

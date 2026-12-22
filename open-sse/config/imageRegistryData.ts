@@ -1062,6 +1062,62 @@ export const IMAGE_PROVIDERS: Record<string, ImageProviderConfig> = {
     ],
     supportedSizes: ["1024x1024", "768x768", "512x512"],
   },
+  // AntDigital DTMaaS — OpenAI-compatible image generations endpoint.
+  dtmass: {
+    id: "dtmass",
+    baseUrl: "https://maas-api.antdigital.com/v1/images/generations",
+    authType: "apikey",
+    authHeader: "bearer",
+    format: "openai",
+    models: [
+      {
+        id: "minimax-h3-image-highspeed",
+        name: "MiniMax-H3-Image-Highspeed",
+        inputModalities: ["text", "image"],
+        supportedSizes: ["1024x1024", "1360x768", "768x1360", "1184x880", "880x1184"],
+      },
+      {
+        id: "minimax-h3-image",
+        name: "MiniMax-H3-Image",
+        inputModalities: ["text", "image"],
+        supportedSizes: ["1024x1024", "1360x768", "768x1360", "1184x880", "880x1184"],
+      },
+      {
+        id: "qwen-image-2.0",
+        name: "Qwen-Image-2.0",
+        inputModalities: ["text", "image"],
+        supportedSizes: ["1024x1024", "1536x1024", "1024x1536", "2048x2048"],
+      },
+      {
+        id: "wan2.6-t2i",
+        name: "Wan2.6-T2I",
+        inputModalities: ["text"],
+        supportedSizes: ["1024x1024", "1280x1280"],
+      },
+      {
+        id: "wan2.7-image",
+        name: "Wan2.7-image",
+        inputModalities: ["text", "image"],
+        supportedSizes: ["1024x1024", "1536x1024", "1024x1536"],
+      },
+      {
+        id: "qwen-image-max",
+        name: "Qwen-image-max",
+        inputModalities: ["text"],
+        supportedSizes: ["1024x1024", "1664x928", "928x1664"],
+      },
+      {
+        id: "qwen-image-plus",
+        name: "Qwen-image-plus",
+        inputModalities: ["text"],
+        supportedSizes: ["1024x1024", "1664x928", "928x1664"],
+      },
+      { id: "agentar_image_pro", name: "Agentar Image Pro", inputModalities: ["text"] },
+      { id: "agentar_image_basic", name: "Agentar Image Basic", inputModalities: ["text"] },
+    ],
+    supportedSizes: ["1024x1024", "1360x768", "768x1360", "1184x880", "880x1184"],
+  },
+
   // Append new catalogs so bare ids keep resolving to existing providers first.
   renderhour: RENDERHOUR_IMAGE_PROVIDER,
   martllm: MARTLLM_IMAGE_PROVIDER,
