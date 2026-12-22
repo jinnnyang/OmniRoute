@@ -1,8 +1,6 @@
 import assert from "node:assert/strict";
 import { EventEmitter } from "node:events";
-import path from "node:path";
 import { after, describe, it } from "node:test";
-import { pathToFileURL } from "node:url";
 import type { Worker } from "node:worker_threads";
 import {
   __setCompressionWorkerFactoryForTests,

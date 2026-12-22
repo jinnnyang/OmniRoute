@@ -51,7 +51,7 @@ async function resetStorage() {
   v1ModelsCatalog.__resetCatalogBuilderRunsForTest();
 }
 
-test.beforeEach(async (t) => {
+test.beforeEach(async () => {
   await resetStorage();
 });
 
