@@ -1,0 +1,270 @@
+name: Main CI/CD (latest → production)
+
+# Fork pipeline for jinnnyang/OmniRoute.
+# Push to main: lint + typecheck + unit smoke → build :latest image → deploy to aptapi.dev.
+# Not a release: no version tag, no GitHub Release.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never cancel an in-flight deploy; later pushes queue behind it.
+concurrency:
+  group: main-ci-cd-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  IMAGE_REPO: jinnnyang/omniroute
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+
+  typecheck:
+    name: Typecheck (core)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck:core
+
+  unit-smoke:
+    name: Unit smoke (providers / pricing)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      JWT_SECRET: ci-test-secret-with-sufficient-length-for-validation
+      API_KEY_SECRET: ci-test-api-key-secret-long
+      DISABLE_SQLITE_AUTO_BACKUP: "true"
+      OMNIROUTE_SKIP_SYSTEM_TRUST: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Run provider and pricing tests
+        run: |
+          node scripts/dev/with-env.mjs DISABLE_SQLITE_AUTO_BACKUP=true \
+            node --max-old-space-size=8192 \
+            --import tsx/esm \
+            --import ./open-sse/utils/setupPolyfill.ts \
+            --import ./tests/_setup/isolateDataDir.ts \
+            --test --test-force-exit \
+            tests/unit/providers-constants-split.test.ts \
+            tests/unit/provider-node-reserved-prefix.test.ts \
+            tests/unit/provider-provenance.test.ts \
+            tests/unit/pricing-constants-split.test.ts \
+            tests/unit/alternate-formats.test.ts
+
+  image:
+    name: Build latest image
+    needs: [lint, typecheck, unit-smoke]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h /
+
+      - name: Expand swap
+        run: |
+          sudo swapoff -a || true
+          sudo rm -f /mnt/swapfile /swapfile
+          sudo fallocate -l 8G /mnt/swapfile || sudo dd if=/dev/zero of=/mnt/swapfile bs=1M count=8192
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
+          free -h
+
+      - name: Build latest image
+        run: |
+          docker build \
+            --build-arg BUILD_SHA="${GITHUB_SHA}" \
+            -t "${IMAGE_REPO}:latest" \
+            .
+
+      - name: Smoke test the image
+        run: |
+          docker rm -f latest-smoke >/dev/null 2>&1 || true
+          docker run -d --name latest-smoke -p 127.0.0.1:20128:20128 -e DATA_DIR=/app/data "${IMAGE_REPO}:latest"
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:20128/api/monitoring/health -o /tmp/health.json 2>/dev/null; then break; fi
+            sleep 3
+          done
+          cat /tmp/health.json
+          grep -q '"status":"healthy"' /tmp/health.json
+          docker logs latest-smoke 2>&1 | tee /tmp/boot.log | tail -30
+          grep -q '\[DB\] Driver: better-sqlite3' /tmp/boot.log
+          test "$(docker exec latest-smoke printenv OMNIROUTE_BUILD_SHA)" = "${GITHUB_SHA}"
+
+      - name: Container logs on failure
+        if: failure()
+        run: docker logs latest-smoke || true
+
+      - name: Save image for production transfer
+        run: |
+          docker save "${IMAGE_REPO}:latest" | gzip -1 > omniroute-latest.tar.gz
+          ls -lh omniroute-latest.tar.gz
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: omniroute-latest
+          path: omniroute-latest.tar.gz
+          retention-days: 3
+          if-no-files-found: error
+
+  deploy:
+    name: Deploy to production
+    needs: [image]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: https://aptapi.dev
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: omniroute-latest
+          path: incoming
+
+      - name: Install SSH key
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          if [ -z "$VPS_SSH_KEY" ]; then
+            echo "::error::missing VPS_SSH_KEY secret in the production environment"
+            exit 1
+          fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Upload image to production host
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          SSH_OPTS=(-i ~/.ssh/id_deploy -o BatchMode=yes)
+          ssh "${SSH_OPTS[@]}" "root@${VPS_HOST}" "mkdir -p /opt/omniroute/incoming"
+          scp "${SSH_OPTS[@]}" incoming/omniroute-latest.tar.gz "root@${VPS_HOST}:/opt/omniroute/incoming/omniroute-latest.tar.gz"
+          ssh "${SSH_OPTS[@]}" "root@${VPS_HOST}" "ls -lh /opt/omniroute/incoming/omniroute-latest.tar.gz"
+
+      - name: Load image and recreate container (with rollback)
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          BUILD_SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          cat > /tmp/deploy-latest.sh <<'REMOTE'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          IMAGE_REPO="jinnnyang/omniroute"
+          RECREATE="/opt/omniroute/recreate-omniroute.sh"
+          INCOMING="/opt/omniroute/incoming/omniroute-latest.tar.gz"
+          BACKUP_DIR="/opt/omniroute-backups/$(date -u +%Y%m%d-%H%M%S)-ci-${RUN_ID}"
+          mkdir -p "$BACKUP_DIR"
+          cp "$RECREATE" "$BACKUP_DIR/recreate-omniroute.sh"
+
+          PREV_TAG=$(grep -m1 '^IMAGE=' "$RECREATE" | sed 's/.*://' | tr -d '[:space:]')
+          PREV_IMAGE_ID=$(docker image inspect --format '{{.Id}}' "$IMAGE_REPO:$PREV_TAG" 2>/dev/null || true)
+          echo "==> previous image: ${IMAGE_REPO}:${PREV_TAG} (${PREV_IMAGE_ID:-unknown})"
+          echo "==> loading build ${BUILD_SHA} as ${IMAGE_REPO}:latest"
+          gunzip -c "$INCOMING" | docker load
+          NEW_IMAGE_ID=$(docker image inspect --format '{{.Id}}' "$IMAGE_REPO:latest")
+          echo "==> new image id: ${NEW_IMAGE_ID}"
+
+          if [ -n "$PREV_IMAGE_ID" ]; then
+            docker tag "$PREV_IMAGE_ID" "$IMAGE_REPO:rollback-${RUN_ID}" || true
+          fi
+
+          sed -i "s|^IMAGE=.*|IMAGE=${IMAGE_REPO}:latest|" "$RECREATE"
+
+          health_ok() {
+            local body=""
+            for _ in $(seq 1 60); do
+              body=$(curl -sk -m 5 https://127.0.0.1/api/monitoring/health -H 'Host: aptapi.dev' || true)
+              case "$body" in
+                *'"status":"healthy"'*'"setupComplete":true'*) echo "healthy: $body"; return 0 ;;
+              esac
+              sleep 3
+            done
+            echo "health check failed; last body: ${body:-<none>}" >&2
+            return 1
+          }
+
+          echo "==> recreating omniroute"
+          sh "$RECREATE"
+
+          if health_ok; then
+            echo "==> deployed ${IMAGE_REPO}:latest (${NEW_IMAGE_ID})"
+            rm -f "$INCOMING"
+            exit 0
+          fi
+
+          echo "!! deployment unhealthy; restoring ${IMAGE_REPO}:${PREV_TAG}" >&2
+          cp "$BACKUP_DIR/recreate-omniroute.sh" "$RECREATE"
+          if [ -n "$PREV_IMAGE_ID" ]; then
+            docker tag "$PREV_IMAGE_ID" "$IMAGE_REPO:$PREV_TAG"
+          fi
+          sh "$RECREATE" || true
+          if health_ok; then
+            echo "!! rollback succeeded; production is serving the previous image again" >&2
+          else
+            echo "!! rollback also unhealthy; manual intervention required" >&2
+            docker logs omniroute --tail 80 || true
+          fi
+          exit 1
+          REMOTE
+          ssh -i ~/.ssh/id_deploy -o BatchMode=yes "root@${VPS_HOST}" \
+            "RUN_ID='${RUN_ID}' BUILD_SHA='${BUILD_SHA}' bash -s" < /tmp/deploy-latest.sh
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Main CI/CD"
+            echo ""
+            echo "- commit: \`${{ github.sha }}\`"
+            echo "- image: \`jinnnyang/omniroute:latest\`"
+            echo "- deploy: ${{ job.status }}"
+          } >> "$GITHUB_STEP_SUMMARY"
