@@ -12,6 +12,8 @@
  *   cloudflare-ai/clef[-flash]   → Workers AI /ai/run/@cf/cloudflare/<model>
  *   ollama-local/<model>         → the ollama-local connection's /v1/systemone
  *   subq/subq-snap-preview       → api.subq.ai /v1/systemone
+ *   dtmass/lingdt-decision-*     → AntDigital MaaS /v1/systemone
+ *   lingdt-decision-*            → AntDigital MaaS /v1/systemone (bare alias)
  *
  * The route can also resolve a registered custom System One node.
  */
@@ -27,6 +29,9 @@ export const TYPESAFE_SYSTEMONE_BASE_URL = "https://api.typesafe.ai";
 export const TYPESAFE_SYSTEMONE_URL = `${TYPESAFE_SYSTEMONE_BASE_URL}/v1/systemone`;
 /** TypeSafe answers a bare or missing model with its latest Jev alias. */
 export const TYPESAFE_SYSTEMONE_DEFAULT_MODEL = "jev-latest";
+
+export const DTMASS_SYSTEMONE_PROVIDER_ID = "dtmass";
+export const DTMASS_SYSTEMONE_URL = "https://maas-api.antdigital.com/v1/systemone";
 
 export const OPENROUTER_DECISIONS_PROVIDER_ID = "openrouter";
 export const OPENROUTER_DECISIONS_BASE_URL = "https://openrouter.ai";
@@ -58,6 +63,7 @@ const OLLAMA_LOCAL_MODEL_ID = /^[A-Za-z0-9][A-Za-z0-9._:/-]{0,199}$/;
 
 const BUILTIN_SYSTEM_ONE_PREFIXES = new Set([
   TYPESAFE_SYSTEMONE_PROVIDER_ID,
+  DTMASS_SYSTEMONE_PROVIDER_ID,
   OPENROUTER_DECISIONS_PROVIDER_ID,
   OLLAMA_LOCAL_SYSTEMONE_PROVIDER_ID,
   SUBQ_SYSTEMONE_PROVIDER_ID,
@@ -70,7 +76,7 @@ export function isSystemOneBuiltinPrefix(prefix: string): boolean {
 }
 
 export type SystemOneBackend =
-  "typesafe" | "openrouter" | "cloudflare" | "ollama-local" | "subq" | "custom";
+  "typesafe" | "dtmass" | "openrouter" | "cloudflare" | "ollama-local" | "subq" | "custom";
 
 export interface SystemOneTarget {
   backend: SystemOneBackend;
@@ -83,6 +89,27 @@ export interface SystemOneTarget {
    * "ollama-local" (the URL is the connection's base URL).
    */
   upstreamUrl: string;
+}
+
+const DTMASS_SYSTEMONE_PREFIX = "dtmass/";
+const DTMASS_SYSTEMONE_MODEL_ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,199}$/;
+
+function resolveDtmassTarget(model: string): SystemOneTarget | null | undefined {
+  let id: string;
+  if (model.startsWith(DTMASS_SYSTEMONE_PREFIX)) {
+    id = model.slice(DTMASS_SYSTEMONE_PREFIX.length);
+  } else if (/^lingdt-decision-/i.test(model)) {
+    id = model;
+  } else {
+    return undefined;
+  }
+  if (!id || id.includes("..") || !DTMASS_SYSTEMONE_MODEL_ID.test(id)) return null;
+  return {
+    backend: "dtmass",
+    provider: DTMASS_SYSTEMONE_PROVIDER_ID,
+    upstreamModel: id,
+    upstreamUrl: DTMASS_SYSTEMONE_URL,
+  };
 }
 
 function resolveCloudflareTarget(model: string): SystemOneTarget | null | undefined {
@@ -121,7 +148,8 @@ function resolveOllamaLocalTarget(model: string): SystemOneTarget | null | undef
  * `inception/mercury-decide:free`, …). `typesafe/…` and bare `jev-*` aliases
  * route natively; versioned aliases (jev-1.13, jev-1.14, …) are forwarded
  * verbatim even though only `jev-latest`/`jev-preview` are advertised —
- * upstream accepts unlisted jev-* versions (#13987 Part 1).
+ * upstream accepts unlisted jev-* versions (#13987 Part 1). `dtmass/…` and
+ * bare `lingdt-decision-*` route to AntDigital MaaS `/v1/systemone`.
  */
 export function resolveSystemOneTarget(model: string | undefined): SystemOneTarget | null {
   const trimmed = (model ?? "").trim();
@@ -149,6 +177,8 @@ export function resolveSystemOneTarget(model: string | undefined): SystemOneTarg
       upstreamUrl: OPENROUTER_DECISIONS_URL,
     };
   }
+  const dtmass = resolveDtmassTarget(trimmed);
+  if (dtmass !== undefined) return dtmass;
   const cloudflare = resolveCloudflareTarget(trimmed);
   if (cloudflare !== undefined) return cloudflare;
   const ollamaLocal = resolveOllamaLocalTarget(trimmed);

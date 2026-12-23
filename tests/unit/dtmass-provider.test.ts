@@ -43,13 +43,49 @@ test("dtmass catalog classifies chat vision, embedding, image, video and decisio
   const { getImageProvider } = await import("../../open-sse/config/imageRegistry.ts");
   const { getVideoProvider } = await import("../../open-sse/config/videoRegistry.ts");
 
-  assert.equal(DTMASS_CATALOG.length, 80);
+  assert.equal(DTMASS_CATALOG.length, 84);
   assert.equal(getDtmassCatalogModel("deepseek-v4.1-flash-1214")?.kind, "chat");
   assert.equal(getDtmassCatalogModel("deepseek-v4.1-flash-1214")?.supportsVision, true);
   assert.deepEqual(getDtmassCatalogModel("text-embedding-v4")?.inputModalities, ["text"]);
   assert.equal(getDtmassCatalogModel("qwen-image-2.0")?.kind, "image");
   assert.equal(getDtmassCatalogModel("wan2.7-t2v")?.kind, "video");
   assert.equal(getDtmassCatalogModel("lingdt-decision-1.0")?.kind, "decision");
+  assert.equal(getDtmassCatalogModel("lingdt-decision-fast-1.0")?.kind, "decision");
+  assert.equal(getDtmassCatalogModel("lingdt-ocr-1.1")?.kind, "ocr");
+  assert.equal(getDtmassCatalogModel("qwen3.5-ocr")?.kind, "ocr");
+  assert.equal(getDtmassCatalogModel("qwen-vl-ocr-2025-11-20")?.kind, "ocr");
+
+  const decisionEnriched = enrichDtmassLiveModels([{ id: "lingdt-decision-1.0" }]) as Array<
+    Record<string, unknown>
+  >;
+  assert.deepEqual(decisionEnriched[0].supportedEndpoints, ["decisions"]);
+  const { classifyModelSupportedEndpoints } =
+    await import("../../src/shared/constants/modelSupportedEndpoints.ts");
+  assert.equal(
+    classifyModelSupportedEndpoints(decisionEnriched[0].supportedEndpoints as string[]).type,
+    "decisions"
+  );
+
+  const audioEnriched = enrichDtmassLiveModels([
+    { id: "qwen3-tts-flash" },
+    { id: "qwen3-asr-flash" },
+    { id: "lingdt-ocr-1.1" },
+  ]) as Array<Record<string, unknown>>;
+  assert.deepEqual(audioEnriched[0].supportedEndpoints, ["audio-speech"]);
+  assert.equal(
+    classifyModelSupportedEndpoints(audioEnriched[0].supportedEndpoints as string[]).subtype,
+    "speech"
+  );
+  assert.deepEqual(audioEnriched[1].supportedEndpoints, ["audio-transcriptions"]);
+  assert.equal(
+    classifyModelSupportedEndpoints(audioEnriched[1].supportedEndpoints as string[]).subtype,
+    "transcription"
+  );
+  assert.deepEqual(audioEnriched[2].supportedEndpoints, ["ocr"]);
+  assert.equal(
+    classifyModelSupportedEndpoints(audioEnriched[2].supportedEndpoints as string[]).type,
+    "ocr"
+  );
 
   const enriched = enrichDtmassLiveModels([
     { id: "deepseek-v4.1-flash-1214" },

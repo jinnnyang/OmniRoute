@@ -255,6 +255,21 @@ export const AUDIO_TRANSCRIPTION_PROVIDERS: Record<string, AudioProvider> = {
     ],
   },
 
+  // AntDigital DTMaaS: DashScope multimodal generation (audio content -> text).
+  // qwen3-asr-flash accepts a data URL; qwen3-asr-flash-filetrans uses the async transcription job.
+  dtmass: {
+    id: "dtmass",
+    baseUrl:
+      "https://maas-api.antdigital.com/api/v1/services/aigc/multimodal-generation/generation",
+    authType: "apikey",
+    authHeader: "bearer",
+    format: "dashscope-asr",
+    models: [
+      { id: "qwen3-asr-flash", name: "Qwen3-ASR-Flash" },
+      { id: "qwen3-asr-flash-filetrans", name: "Qwen3-ASR-Flash-Filetrans" },
+    ],
+  },
+
   qwen: {
     id: "qwen",
     baseUrl: "http://localhost:8000/v1/audio/transcriptions",
@@ -564,6 +579,19 @@ export const AUDIO_SPEECH_PROVIDERS: Record<string, AudioProvider> = {
     authHeader: "none",
     format: "tortoise",
     models: [{ id: "tortoise-v2", name: "Tortoise v2" }],
+  },
+
+  // AntDigital DTMaaS: DashScope multimodal-generation TTS (JSON -> expiring audio URL).
+  dtmass: {
+    id: "dtmass",
+    baseUrl:
+      "https://maas-api.antdigital.com/api/v1/services/aigc/multimodal-generation/generation",
+    authType: "apikey",
+    authHeader: "bearer",
+    format: "dashscope-multimodal-tts",
+    defaultVoice: "Cherry",
+    supportedFormats: ["wav"],
+    models: [{ id: "qwen3-tts-flash", name: "Qwen3-TTS-Flash" }],
   },
 
   qwen: {

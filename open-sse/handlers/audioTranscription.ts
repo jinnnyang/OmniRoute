@@ -52,6 +52,7 @@ import {
 import { handleGrokTranscription } from "./grokMedia.ts";
 import { handleCodexTranscription, type RunCodexTranscription } from "./codexTranscription.ts";
 import { handleSyntxTranscription } from "./syntxAudio.ts";
+import { handleDashscopeTranscription } from "./dashscopeAsr.ts";
 import {
   hasTranscriptionInput,
   resolveTranscriptionFileOrResponse,
@@ -1221,6 +1222,10 @@ async function transcribeAudio(
 
   if (providerConfig.format === "grok-stt") {
     return handleGrokTranscription(providerConfig, file, modelId, credentials, formData);
+  }
+
+  if (providerConfig.format === "dashscope-asr") {
+    return handleDashscopeTranscription(providerConfig, file, modelId, token, formData, signal);
   }
 
   if (providerConfig.format === "vertex-gemini") {

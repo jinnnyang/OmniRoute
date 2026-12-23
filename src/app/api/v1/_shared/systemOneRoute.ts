@@ -125,7 +125,8 @@ async function resolveEnabledTarget(
       rejection: errorResponse(
         HTTP_STATUS.BAD_REQUEST,
         `Unknown decisions model: ${model ?? "(missing)"}. Use "typesafe/<model>", ` +
-          `a bare jev-* alias, "openrouter/<vendor>/<model>" for OpenRouter-hosted decisions models, ` +
+          `a bare jev-* alias, "dtmass/<model>" or a bare lingdt-decision-* alias for AntDigital MaaS decisions models, ` +
+          `"openrouter/<vendor>/<model>" for OpenRouter-hosted decisions models, ` +
           `"subq/subq-snap-preview" for SubQ Decisions, ` +
           `"cloudflare-ai/<jev|clef|clef-flash>" for Cloudflare Workers AI ` +
           `(needs the SYSTEMONE_CLOUDFLARE_BACKEND_ENABLED feature flag), ` +

@@ -188,6 +188,82 @@ export const VERTEX_DEEPSEEK_TRANSFORMATION: OcrTransformation = {
   },
 };
 
+/**
+ * AntDigital MaaS OCR models are served through the OpenAI-compatible chat
+ * completions endpoint. The Mistral `/v1/ocr` document payload is converted to a
+ * single image_url chat content part; the assistant text is normalized back into
+ * the canonical {pages, model, usage_info} shape.
+ */
+const DTMASS_OCR_CHAT_URL = "https://maas-api.antdigital.com/v1/chat/completions";
+
+function dtmassOcrContent(document: Record<string, unknown> | undefined): {
+  type: "image_url";
+  image_url: { url: string };
+} {
+  const url = String(document?.document_url ?? document?.image_url ?? "");
+  return { type: "image_url", image_url: { url } };
+}
+
+export const DTMASS_OCR_TRANSFORMATION: OcrTransformation = {
+  buildRequest({ baseUrl, token, body, modelId }) {
+    return {
+      url: baseUrl,
+      init: {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({
+          model: modelId,
+          messages: [
+            {
+              role: "user",
+              content: [dtmassOcrContent(body.document as Record<string, unknown> | undefined)],
+            },
+          ],
+        }),
+      },
+    };
+  },
+  parseResponse(raw) {
+    const r = raw as {
+      model?: string;
+      choices?: Array<{ message?: { content?: unknown } }>;
+      usage?: Record<string, unknown>;
+    };
+    const model = r.model ?? "dtmass-ocr";
+    const content = r.choices?.[0]?.message?.content;
+    if (typeof content === "string") {
+      const trimmed = content.trim();
+      if (trimmed.startsWith("{")) {
+        try {
+          const parsed = JSON.parse(trimmed) as Partial<OcrResponseShape>;
+          if (Array.isArray(parsed.pages)) {
+            return {
+              pages: parsed.pages,
+              model: parsed.model ?? model,
+              usage_info: parsed.usage_info ?? r.usage,
+            };
+          }
+        } catch {
+          // Not JSON after all — fall through and treat it as plain markdown.
+        }
+      }
+      return { pages: [{ index: 0, markdown: content }], model, usage_info: r.usage };
+    }
+    if (Array.isArray(content)) {
+      const markdown = content
+        .map((part) => {
+          if (typeof part === "string") return part;
+          const text = (part as { text?: unknown })?.text;
+          return typeof text === "string" ? text : "";
+        })
+        .filter(Boolean)
+        .join("");
+      return { pages: [{ index: 0, markdown }], model, usage_info: r.usage };
+    }
+    return { pages: [{ index: 0, markdown: "" }], model, usage_info: r.usage };
+  },
+};
+
 export const OCR_PROVIDERS: Record<string, OcrProvider> = {
   mistral: {
     id: "mistral",
@@ -214,6 +290,18 @@ export const OCR_PROVIDERS: Record<string, OcrProvider> = {
     authHeader: "bearer",
     models: [],
     transformation: VERTEX_DEEPSEEK_TRANSFORMATION,
+  },
+  dtmass: {
+    id: "dtmass",
+    baseUrl: DTMASS_OCR_CHAT_URL,
+    authType: "apikey",
+    authHeader: "bearer",
+    models: [
+      { id: "lingdt-ocr-1.1", name: "LingDT-OCR-1.1" },
+      { id: "qwen3.5-ocr", name: "Qwen3.5-OCR" },
+      { id: "qwen-vl-ocr-2025-11-20", name: "QwenVL-OCR-2025-11-20" },
+    ],
+    transformation: DTMASS_OCR_TRANSFORMATION,
   },
 };
 

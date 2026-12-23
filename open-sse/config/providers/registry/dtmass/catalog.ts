@@ -4,7 +4,9 @@
  * Source: AntDigital MaaS public model directory
  *   GET https://maas.antdigital.com/api/v1/model-service/public/page-list?page=1&pageSize=999
  *   plus the per-key model list from GET https://maas-api.antdigital.com/compatible-mode/v1/models
- *   (checked 2026-12-22; 80 models visible to the configured keys).
+ *   (checked 2026-12-22; 80 models visible to the configured keys, plus public
+ *   `lingdt-decision-fast-1.0` and OCR entries `lingdt-ocr-1.1`, `qwen3.5-ocr`,
+ *   `qwen-vl-ocr-2025-11-20`).
  *
  * The OpenAI-compatible /models endpoint returns only ids. This catalog carries the
  * modality and limit metadata documented by the model directory so model sync can
@@ -13,7 +15,7 @@
  */
 
 export type DtmassModelKind =
-  "chat" | "embedding" | "image" | "video" | "audio" | "rerank" | "decision";
+  "chat" | "embedding" | "image" | "video" | "audio" | "rerank" | "decision" | "ocr";
 
 export type DtmassInputModality = "text" | "image" | "video" | "audio" | "file";
 
@@ -159,6 +161,12 @@ export const DTMASS_CATALOG: readonly DtmassCatalogModel[] = [
     maxOutputTokens: 256000,
     supportsVision: true,
     supportsVideo: true,
+  },
+  {
+    id: "lingdt-decision-fast-1.0",
+    name: "LingDT-Decision-Fast-1.0",
+    kind: "decision",
+    inputModalities: ["text"],
   },
   {
     id: "lingdt-decision-1.1-4b",
@@ -429,6 +437,24 @@ export const DTMASS_CATALOG: readonly DtmassCatalogModel[] = [
     inputModalities: ["text", "image"],
   },
   {
+    id: "lingdt-ocr-1.1",
+    name: "LingDT-OCR-1.1",
+    kind: "ocr",
+    inputModalities: ["image"],
+  },
+  {
+    id: "qwen3.5-ocr",
+    name: "Qwen3.5-OCR",
+    kind: "ocr",
+    inputModalities: ["text", "image"],
+  },
+  {
+    id: "qwen-vl-ocr-2025-11-20",
+    name: "QwenVL-OCR-2025-11-20",
+    kind: "ocr",
+    inputModalities: ["text", "image"],
+  },
+  {
     id: "glm-5.1",
     name: "GLM 5.1",
     kind: "chat",
@@ -653,7 +679,9 @@ export function dtmassSupportedEndpoints(model: DtmassCatalogModel): string[] {
     case "rerank":
       return ["rerank"];
     case "decision":
-      return ["systemone"];
+      return ["decisions"];
+    case "ocr":
+      return ["ocr"];
     case "audio": {
       const lower = model.id.toLowerCase();
       return lower.includes("asr") || lower.includes("filetrans")
@@ -673,6 +701,8 @@ export function dtmassApiFormat(model: DtmassCatalogModel): string | undefined {
       return "video";
     case "rerank":
       return "rerank";
+    case "ocr":
+      return "ocr";
     case "audio":
       return dtmassSupportedEndpoints(model)[0];
     default:
