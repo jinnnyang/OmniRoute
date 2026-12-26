@@ -1,12 +1,12 @@
 name: Main CI/CD (latest → production)
 
 # Fork pipeline for jinnnyang/OmniRoute.
-# Push to main: lint + typecheck + unit smoke → build :latest image → deploy to aptapi.dev.
+# Push to master: lint + typecheck + unit smoke → build :latest image → deploy to aptapi.dev.
 # Not a release: no version tag, no GitHub Release.
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   workflow_dispatch:
 
 permissions:
