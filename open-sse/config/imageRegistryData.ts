@@ -967,9 +967,9 @@ export const IMAGE_PROVIDERS: Record<string, ImageProviderConfig> = {
   // OpenAI 兼容形态，但图生图输入用 `image` 字段（单图字符串/多图数组）而非 image_url，
   // 且带火山专属 output_format/watermark 控制，故用专属 volcengine-image format
   // （见 imageGeneration.ts 的 handleVolcengineImageGeneration）。凭据复用
-  // volcengine-agent chat 连接（Agent Plan 专属 API Key）。
-  "volcengine-agent": {
-    id: "volcengine-agent",
+  // volcengine-agent-plan chat 连接（Agent Plan 专属 API Key）。
+  "volcengine-agent-plan": {
+    id: "volcengine-agent-plan",
     baseUrl: "https://ark.cn-beijing.volces.com/api/plan/v3/images/generations",
     authType: "apikey",
     authHeader: "bearer",

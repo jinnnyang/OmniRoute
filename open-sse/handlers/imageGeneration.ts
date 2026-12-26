@@ -1426,7 +1426,7 @@ function buildAgnesImageRequestBody(model, body) {
  * `image` field (single URL string or array of URLs) instead of `image_url`;
  * (2) it adds Volcengine-specific `output_format` (png/jpeg) and `watermark`
  * controls, which the generic OpenAI handler drops. So this dedicated handler
- * forwards both. Credentials reuse the volcengine-agent chat connection
+ * forwards both. Credentials reuse the volcengine-agent-plan chat connection
  * (Agent Plan-specific API key).
  */
 async function handleVolcengineImageGeneration({

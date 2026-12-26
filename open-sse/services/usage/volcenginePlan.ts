@@ -29,7 +29,9 @@ const CODING_PLAN_BASE_URL = "https://ark.cn-beijing.volces.com/api/coding/v3";
 const CONSOLE_TOP_BASE = "https://console.volcengine.com/api/top/ark/cn-beijing/2024-01-01";
 
 // First model probed for the Agent Plan chat-based validation (no /models endpoint).
-const AGENT_PLAN_PROBE_MODEL = "doubao-seed-2-0-pro-260215";
+// Fork calibration: the 2026-12-04 live probe measured doubao-seed-2.1-turbo on the
+// production Agent Plan; the dated doubao-seed-2-0-pro id is not in the plan catalog.
+const AGENT_PLAN_PROBE_MODEL = "doubao-seed-2.1-turbo";
 
 const CONSOLE_HINT_AGENT = "console.volcengine.com/ark → 订阅 Agent Plan";
 const CONSOLE_HINT_CODING = "console.volcengine.com/ark → 订阅 Coding Plan";

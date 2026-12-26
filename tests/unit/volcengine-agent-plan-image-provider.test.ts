@@ -19,18 +19,18 @@ const { getImageProvider, parseImageModel, getAllImageModels } =
   await import("../../open-sse/config/imageRegistry.ts");
 const { handleImageGeneration } = await import("../../open-sse/handlers/imageGeneration.ts");
 
-test("volcengine-agent is registered as an image provider with the volcengine-image format", () => {
-  const cfg = getImageProvider("volcengine-agent");
-  assert.ok(cfg, "expected an IMAGE_PROVIDERS entry for volcengine-agent");
-  assert.equal(cfg.id, "volcengine-agent");
+test("volcengine-agent-plan is registered as an image provider with the volcengine-image format", () => {
+  const cfg = getImageProvider("volcengine-agent-plan");
+  assert.ok(cfg, "expected an IMAGE_PROVIDERS entry for volcengine-agent-plan");
+  assert.equal(cfg.id, "volcengine-agent-plan");
   assert.equal(cfg.format, "volcengine-image", "must use the dedicated volcengine-image handler");
   assert.equal(cfg.authType, "apikey");
   assert.equal(cfg.authHeader, "bearer");
   assert.equal(cfg.baseUrl, "https://ark.cn-beijing.volces.com/api/plan/v3/images/generations");
 });
 
-test("volcengine-agent image provider exposes the Seedream 5.0 models", () => {
-  const cfg = getImageProvider("volcengine-agent");
+test("volcengine-agent-plan image provider exposes the Seedream 5.0 models", () => {
+  const cfg = getImageProvider("volcengine-agent-plan");
   const ids = (cfg?.models || []).map((m) => m.id);
   assert.ok(
     ids.includes("doubao-seedream-5.0-pro"),
@@ -47,11 +47,11 @@ test("volcengine-agent image provider exposes the Seedream 5.0 models", () => {
   }
 });
 
-test("volcengine-agent models are listed in the image catalog and parse with provider prefix", () => {
+test("volcengine-agent-plan models are listed in the image catalog and parse with provider prefix", () => {
   const catalogIds = getAllImageModels().map((m) => m.id);
-  assert.ok(catalogIds.includes("volcengine-agent/doubao-seedream-5.0-pro"));
-  const parsed = parseImageModel("volcengine-agent/doubao-seedream-5.0-pro");
-  assert.deepEqual(parsed, { provider: "volcengine-agent", model: "doubao-seedream-5.0-pro" });
+  assert.ok(catalogIds.includes("volcengine-agent-plan/doubao-seedream-5.0-pro"));
+  const parsed = parseImageModel("volcengine-agent-plan/doubao-seedream-5.0-pro");
+  assert.deepEqual(parsed, { provider: "volcengine-agent-plan", model: "doubao-seedream-5.0-pro" });
 });
 
 test("volcengine-image handler forwards text-to-image params incl. watermark/output_format", async () => {
@@ -76,7 +76,7 @@ test("volcengine-image handler forwards text-to-image params incl. watermark/out
   try {
     const result = await handleImageGeneration({
       body: {
-        model: "volcengine-agent/doubao-seedream-5.0-pro",
+        model: "volcengine-agent-plan/doubao-seedream-5.0-pro",
         prompt: "a lighthouse at dusk",
         size: "2K",
         n: 1,
@@ -121,7 +121,7 @@ test("volcengine-image handler maps single image input to the upstream image fie
   try {
     const result = await handleImageGeneration({
       body: {
-        model: "volcengine-agent/doubao-seedream-5.0-lite",
+        model: "volcengine-agent-plan/doubao-seedream-5.0-lite",
         prompt: "keep the pose, change fabric to glass",
         image_url: "https://example.com/source.png",
         size: "2K",
@@ -153,7 +153,7 @@ test("volcengine-image handler maps multi-image input to an upstream image array
   try {
     const result = await handleImageGeneration({
       body: {
-        model: "volcengine-agent/doubao-seedream-5.0-pro",
+        model: "volcengine-agent-plan/doubao-seedream-5.0-pro",
         prompt: "merge outfit from both references",
         imageUrls: ["https://example.com/a.png", "https://example.com/b.png"],
       },
@@ -173,7 +173,7 @@ test("volcengine-image handler maps multi-image input to an upstream image array
 
 test("volcengine-image handler rejects requests without credentials", async () => {
   const result = await handleImageGeneration({
-    body: { model: "volcengine-agent/doubao-seedream-5.0-pro", prompt: "hello" },
+    body: { model: "volcengine-agent-plan/doubao-seedream-5.0-pro", prompt: "hello" },
     credentials: {},
     log: null,
   });

@@ -18,7 +18,8 @@ What this fork is, relative to the code it forked:
   accounts is out of scope; connections are created from provider keys.
 - **Trimmed providers.** Kiro and AI Horde are gone, as is the LLMLingua SLM compression engine.
 - **Two locales.** `en` and `zh-CN`. The i18n machinery stays; the other locale catalogs do not.
-- **Fork-only capabilities.** `volcengine-agent` (with the measured vision matrix), Volcengine
+- **Fork-only capabilities.** the calibrated `volcengine-agent-plan` model list (measured vision
+  matrix), Volcengine
   Seedream image generation, vision-aware auto-combo scoring with the health gate, and the
   mixed-combo `skip` policy for image requests.
 

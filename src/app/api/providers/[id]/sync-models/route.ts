@@ -487,13 +487,19 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     // Volcano Ark plan providers: discover models live from the console API
     // (cookie+csrf captured at bind time). The chat API has no /models
     // endpoint, so the default discovery path below cannot serve them.
-    const volcPlanKind = providerToVolcPlanKind(logProvider);
+    const volcPlanPsd =
+      connection.providerSpecificData && typeof connection.providerSpecificData === "object"
+        ? (connection.providerSpecificData as JsonRecord)
+        : {};
+    const volcPlanCookie = toNonEmptyString(volcPlanPsd.volcConsoleCookie) || "";
+    // Console model discovery needs the console cookie captured by plan binding.
+    // An API-key-only plan connection has none: only take the console branch when
+    // the cookie is present, otherwise fall through to the normal local-catalog
+    // discovery path (the Plan API has no /models endpoint).
+    const volcPlanKind = volcPlanCookie ? providerToVolcPlanKind(logProvider) : null;
     if (volcPlanKind) {
-      const psd =
-        connection.providerSpecificData && typeof connection.providerSpecificData === "object"
-          ? (connection.providerSpecificData as JsonRecord)
-          : {};
-      const cookie = toNonEmptyString(psd.volcConsoleCookie) || "";
+      const psd = volcPlanPsd;
+      const cookie = volcPlanCookie;
       const csrf = toNonEmptyString(psd.volcCsrfToken) || "";
       const duration = Date.now() - start;
       let discovered;

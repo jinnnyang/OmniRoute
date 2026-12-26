@@ -246,7 +246,9 @@ test("shared set size includes live REGISTRY and retired Designer + Felo + Qwen 
   // measured by the prefix probe.
   // MartLLM adds its canonical id and the mll alias (+2: 485 -> 487).
   // AntDigital DTMaaS reserves its id/alias 'dtmass' (measured 486 on this tree).
-  assert.equal(RESERVED_PREFIX_COUNT, 486);
+  // Fork: retiring the fork-only volcengine-agent registry entry (folded into
+  // volcengine-agent-plan) drops its one prefix (-1: 486 -> 485).
+  assert.equal(RESERVED_PREFIX_COUNT, 485);
   for (const id of ["gizmo", "kiosapi", "plugsky", "septor"]) {
     assert.equal(RESERVED_PROVIDER_PREFIXES.has(id), true, id);
   }
